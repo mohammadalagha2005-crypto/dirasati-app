@@ -34,7 +34,20 @@ jobs:
 
       - name: Add notification permissions to AndroidManifest
         run: |
-          python3 -c 'from pathlib import Path; p=Path("android/app/src/main/AndroidManifest.xml"); t=p.read_text(encoding="utf-8"); perms=["<uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />","<uses-permission android:name=\"android.permission.SCHEDULE_EXACT_ALARM\" />","<uses-permission android:name=\"android.permission.RECEIVE_BOOT_COMPLETED\" />"]; t=t.replace("<application","\n    ".join([x for x in perms if x not in t])+"\n    <application",1); p.write_text(t,encoding="utf-8")'
+          python3 - << 'EOF'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          txt = p.read_text(encoding="utf-8")
+          perms = [
+              '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
+              '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />',
+              '<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />',
+          ]
+          missing = [x for x in perms if x not in txt]
+          if missing:
+              txt = txt.replace("<application", "\n    ".join(missing) + "\n    <application", 1)
+              p.write_text(txt, encoding="utf-8")
+          EOF
 
       - name: Sync web assets to Android
         run: npx cap sync android
