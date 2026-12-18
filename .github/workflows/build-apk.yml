@@ -24,11 +24,17 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies & Local Notifications
+        run: |
+          npm install
+          npm install @capacitor/local-notifications
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Add notification permissions to AndroidManifest
+        run: |
+          python3 -c 'from pathlib import Path; p=Path("android/app/src/main/AndroidManifest.xml"); t=p.read_text(encoding="utf-8"); perms=["<uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />","<uses-permission android:name=\"android.permission.SCHEDULE_EXACT_ALARM\" />","<uses-permission android:name=\"android.permission.RECEIVE_BOOT_COMPLETED\" />"]; t=t.replace("<application","\n    ".join([x for x in perms if x not in t])+"\n    <application",1); p.write_text(t,encoding="utf-8")'
 
       - name: Sync web assets to Android
         run: npx cap sync android
@@ -44,4 +50,3 @@ jobs:
         with:
           name: dirasati-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
