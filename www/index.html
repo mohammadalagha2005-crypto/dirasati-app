@@ -141,7 +141,7 @@
           <button id="btn-test-conn" type="button" class="text-[11px] font-extrabold underline" style="color:var(--primary);">فحص اتصال موقع الجامعة</button>
         </div>
         <select id="login-uni" class="input-base w-full px-3 py-2.5 text-sm font-semibold">
-          <option value="https://elearning.ucas.edu.ps">الكلية الجامعية للعلوم التطبيقية (UCAS)</option>
+          <option value="https://moodle.ucas.edu.ps">الكلية الجامعية للعلوم التطبيقية (UCAS)</option>
           <option value="https://moodle.iugaza.edu.ps">الجامعة الإسلامية - غزة (IUG)</option>
           <option value="https://elearning.alazhar.edu.ps">جامعة الأزهر - غزة (AUG)</option>
           <option value="https://moodle.alaqsa.edu.ps">جامعة الأقصى</option>
@@ -170,7 +170,7 @@
         <p id="login-err-msg" class="text-xs leading-relaxed font-semibold" style="color:var(--danger);"></p>
         <div class="flex flex-wrap items-center gap-2">
           <button id="login-retry" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-white" style="background:var(--danger);">إعادة المحاولة (3×)</button>
-          <a id="login-open-official" href="https://elearning.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold surface-2">فتح موقع الجامعة الرسمي ↗</a>
+          <a id="login-open-official" href="https://moodle.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold surface-2">فتح موقع الجامعة الرسمي ↗</a>
           <button id="login-apk-guide" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold surface-2">كيف أشغله كـ APK؟</button>
         </div>
       </div>
@@ -220,7 +220,7 @@
             <div class="min-w-0">
               <p class="text-[11px] text-blue-100">مرحباً بك في نسختك المحفوظة،</p>
               <h2 id="dash-student-name" class="text-lg font-extrabold truncate">طالب غزة (معاينة)</h2>
-              <p id="dash-student-uni" class="text-xs text-blue-100 truncate">الجامعة الإسلامية - غزة</p>
+              <p id="dash-student-uni" class="text-xs text-blue-100 truncate">الكلية الجامعية للعلوم التطبيقية (UCAS)</p>
             </div>
             <div class="text-center rounded-xl px-3 py-1.5 bg-white/15 shrink-0">
               <p class="text-[10px] text-blue-100">التراكمي</p>
@@ -228,8 +228,8 @@
             </div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/15">
-            <span class="text-[11px] text-blue-100">توفير باقة الإنترنت</span>
-            <button id="btn-text-only-sync" class="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-[11px] font-bold active:scale-95 transition">⚡ تحديث نصي فقط (~15 KB)</button>
+            <a id="dash-open-moodle" href="https://moodle.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-white text-blue-700 text-[11px] font-extrabold active:scale-95 transition">فتح مودل الرسمي ↗</a>
+            <button id="btn-text-only-sync" class="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-[11px] font-bold active:scale-95 transition">⚡ تحديث نصي (~15 KB)</button>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2">
@@ -543,8 +543,8 @@
           { name: 'تسجيل مراجعة الميدتيرم (ملف كبير).pdf', sizeMB: 7.8, progress: 0 }
         ],
         tasks: [
-          { id: 't1', title: 'تسليم مخطط Use Case للمشروع', dueHours: 2, status: 'غير مسلّم', url: 'https://elearning.ucas.edu.ps' },
-          { id: 't2', title: 'تقرير اختبار البرمجيات', dueHours: 140, status: 'تم التسليم (18/20)', done: true, url: 'https://elearning.ucas.edu.ps' }
+          { id: 't1', title: 'تسليم مخطط Use Case للمشروع', dueHours: 2, status: 'غير مسلّم', url: 'https://moodle.ucas.edu.ps' },
+          { id: 't2', title: 'تقرير اختبار البرمجيات', dueHours: 140, status: 'تم التسليم (18/20)', done: true, url: 'https://moodle.ucas.edu.ps' }
         ]
       },
       {
@@ -555,14 +555,14 @@
           { name: 'تطبيق عملي Packet Tracer.zip', sizeMB: 0.8, progress: 40 }
         ],
         tasks: [
-          { id: 't3', title: 'واجب عنونة الشبكات Subnetting', dueHours: 20, status: 'غير مسلّم', url: 'https://elearning.ucas.edu.ps' }
+          { id: 't3', title: 'واجب عنونة الشبكات Subnetting', dueHours: 20, status: 'غير مسلّم', url: 'https://moodle.ucas.edu.ps' }
         ]
       },
       {
         id: 'c3', code: 'CSCI 3310', name: 'قواعد البيانات المتقدمة', instructor: 'أ. هالة الفرا',
         cachedSize: '0.9 MB', grade: '89 / 100', time: 'الثلاثاء والخميس • 9:00 ص',
         files: [{ name: 'شرح Indexing و Transactions.pdf', sizeMB: 1.8, progress: 100 }],
-        tasks: [{ id: 't4', title: 'اختبار قصير رقم 2', dueHours: 5, status: 'غير مسلّم', url: 'https://elearning.ucas.edu.ps' }]
+        tasks: [{ id: 't4', title: 'اختبار قصير رقم 2', dueHours: 5, status: 'غير مسلّم', url: 'https://moodle.ucas.edu.ps' }]
       },
       {
         id: 'c4', code: 'MATH 2302', name: 'الاحتمالات والإحصاء', instructor: 'د. خليل الأسطل',
@@ -881,7 +881,7 @@
     $('login-retry').onclick = doLiveLogin;
 
     $('btn-demo-login').onclick = () => {
-      setJSON(STORE.SESSION, { mode: 'demo', name: 'أحمد محمود (معاينة)', uni: 'الكلية الجامعية للعلوم التطبيقية (UCAS)', url: 'https://elearning.ucas.edu.ps' });
+      setJSON(STORE.SESSION, { mode: 'demo', name: 'أحمد محمود (معاينة)', uni: 'الكلية الجامعية للعلوم التطبيقية (UCAS)', url: 'https://moodle.ucas.edu.ps' });
       setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
       enterApp();
       toast('أهلاً بك في وضع المعاينة بدون نت');
@@ -904,7 +904,8 @@
     function renderDashboard() {
       const s = getJSON(STORE.SESSION, {});
       $('dash-student-name').textContent = s.name || 'طالب غزة';
-      $('dash-student-uni').textContent = s.uni || 'الجامعة الإسلامية - غزة';
+      $('dash-student-uni').textContent = s.uni || 'الكلية الجامعية للعلوم التطبيقية (UCAS)';
+      if (s.url) $('dash-open-moodle').href = s.url;
       $('top-sync-time').textContent = `آخر تحديث: ${getJSON(STORE.SYNC, 'الآن')} (محفوظ محلياً)`;
 
       const tasks = [];
