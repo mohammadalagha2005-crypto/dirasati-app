@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>دراستي v3.2 | بوابة مودل الكاملة</title>
+  <title>دراستي v3.3 | بوابة مودل الكاملة</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,28 +93,13 @@
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinning { animation: spin 0.7s linear infinite; }
-    .flashcard-wrap { perspective: 1000px; }
-    .flashcard-inner { position: relative; width: 100%; min-height: 150px; transition: transform 0.45s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; cursor: pointer; }
-    .flashcard-inner.flipped { transform: rotateY(180deg); }
-    .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem; text-align: center; border-radius: 1rem; border: 1px solid var(--border); }
-    .flashcard-back { transform: rotateY(180deg); background-color: var(--surface-2); }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
 <body class="font-cairo antialiased">
 
   <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] hidden pointer-events-none">
     <div id="toast-text" class="px-4 py-2.5 rounded-full text-xs font-bold shadow-xl border" style="background:var(--text); color:var(--bg); border-color:var(--border);"></div>
-  </div>
-
-  <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="card max-w-sm w-full p-5 shadow-2xl fade-in">
-      <h3 id="confirm-title" class="text-base font-extrabold mb-2">تأكيد</h3>
-      <p id="confirm-desc" class="text-sm text-muted leading-relaxed mb-5"></p>
-      <div class="flex items-center justify-end gap-2">
-        <button id="confirm-cancel" class="px-4 py-2 rounded-xl text-xs font-bold surface-2">إلغاء</button>
-        <button id="confirm-ok" class="px-4 py-2 rounded-xl text-xs font-bold text-white" style="background:var(--danger);">تأكيد</button>
-      </div>
-    </div>
   </div>
 
   <div id="login-screen" class="min-h-screen flex flex-col justify-center p-4 sm:p-6 max-w-md mx-auto w-full fade-in">
@@ -125,7 +110,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5c-2.305 0-4.47-.65-6.16-1.922L12 14z"/>
         </svg>
       </div>
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1" style="background:var(--primary-soft); color:var(--primary);">v3.2 • سحب كامل (المواد، الملفات، الواجبات، الدرجات، التقويم)</div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1" style="background:var(--primary-soft); color:var(--primary);">v3.3 • معاينة PDF + الإعلانات + الواجبات النشطة</div>
       <h1 class="text-2xl font-extrabold tracking-tight">دراستي</h1>
       <p class="text-xs text-muted mt-1 leading-relaxed">بوابة مودل السريعة لطلاب غزة</p>
     </div>
@@ -222,7 +207,7 @@
 
         <div id="urgent-tasks-section" class="space-y-2">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold">المهام ومواعيد التسليم العاجلة</h3>
+            <h3 class="text-sm font-extrabold">الواجبات المطلوبة (غير المسلّمة)</h3>
             <span id="tasks-count-pill" class="text-[10px] text-muted"></span>
           </div>
           <div id="dash-tasks-list" class="space-y-2"></div>
@@ -265,8 +250,8 @@
               <span id="cd-grade" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold surface-2"></span>
             </div>
             <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface-2">
-              <button data-csub="files" class="csub-btn py-2 rounded-lg text-[11px] font-bold">المحتوى والملفات</button>
-              <button data-csub="tasks" class="csub-btn py-2 rounded-lg text-[11px] font-bold">الواجبات والدرجات</button>
+              <button data-csub="files" class="csub-btn py-2 rounded-lg text-[11px] font-bold">المحتوى والإعلانات</button>
+              <button data-csub="tasks" class="csub-btn py-2 rounded-lg text-[11px] font-bold">الواجبات المطلوبة</button>
               <button data-csub="notes" class="csub-btn py-2 rounded-lg text-[11px] font-bold">ملاحظاتي</button>
             </div>
           </div>
@@ -388,6 +373,7 @@
     }
     $('quick-theme-btn').onclick = () => { const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' }); const o = ['dark', 'amoled', 'light']; p.theme = o[(o.indexOf(p.theme || 'dark') + 1) % o.length]; setJSON(STORE.PREFS, p); applyPrefs(); };
     $('quick-font-btn').onclick = () => { const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' }); const o = ['sm', 'md', 'lg']; p.font = o[(o.indexOf(p.font || 'md') + 1) % o.length]; setJSON(STORE.PREFS, p); applyPrefs(); };
+    $('login-uni').onchange = e => { $('custom-url-box').classList.toggle('hidden', e.target.value !== 'custom'); };
 
     async function smartFetch(url, timeoutMs = 12000, maxRetries = 2, options = {}) {
       let lastErr = null;
@@ -414,29 +400,47 @@
 
         const coursesData = await (await smartFetch(`${base}&wsfunction=core_enrol_get_users_courses&userid=${info.userid}`)).json();
 
-        // الواجبات
+        // 1. الواجبات المطلوبة فقط (استبعاد المسلّمة والمنتهية)
         let assignMap = {};
         try {
           const aRes = await (await smartFetch(`${base}&wsfunction=mod_assign_get_assignments`, 12000, 1)).json();
           if (aRes && Array.isArray(aRes.courses)) {
-            aRes.courses.forEach(ac => {
-              assignMap[String(ac.id)] = (ac.assignments || []).map(a => {
+            for (const ac of aRes.courses) {
+              const list = [];
+              for (const a of (ac.assignments || [])) {
                 const dueMs = (a.duedate || 0) * 1000;
                 const hrs = dueMs > 0 ? Math.round((dueMs - Date.now()) / 3600000) : null;
-                return {
+                if (dueMs > 0 && hrs < 0) continue;
+
+                let isSubmitted = false;
+                try {
+                  const st = await (await smartFetch(`${base}&wsfunction=mod_assign_get_submission_status&assignid=${a.id}`, 6000, 1)).json();
+                  if (st?.lastattempt?.submission?.status === 'submitted') isSubmitted = true;
+                } catch (e) {}
+                if (isSubmitted) continue;
+
+                const attach = (a.introattachments || []).map(f => ({
+                  name: f.filename || 'مرفق',
+                  url: `${f.fileurl}${f.fileurl.includes('?') ? '&' : '?'}token=${encodeURIComponent(s.token)}`
+                }));
+
+                list.push({
                   id: String(a.id),
                   title: a.name || 'واجب',
+                  desc: (a.intro || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+                  files: attach,
                   dueHours: hrs,
-                  status: dueMs > 0 ? (hrs < 0 ? 'انتهى الموعد' : (hrs >= 24 ? `متبقي ${Math.ceil(hrs/24)} يوم` : `متبقي ${hrs} ساعة`)) : 'مفتوح',
+                  status: dueMs > 0 ? (hrs >= 24 ? `متبقي ${Math.ceil(hrs / 24)} يوم` : `متبقي ${hrs} ساعة`) : 'مطلوب تسليمه',
                   url: `${s.url}/mod/assign/view.php?id=${a.cmid || ''}`
-                };
-              });
-            });
+                });
+              }
+              assignMap[String(ac.id)] = list;
+            }
           }
-          addConnLog('تم سحب الواجبات.');
+          addConnLog('تم سحب الواجبات المطلوبة فقط.');
         } catch (e) { addConnLog('تنبيه واجبات: ' + e.message); }
 
-        // التقويم / الامتحانات
+        // 2. التقويم / الامتحانات
         try {
           const cal = await (await smartFetch(`${base}&wsfunction=core_calendar_get_calendar_upcoming_view`, 10000, 1)).json();
           if (cal && Array.isArray(cal.events) && cal.events.length) {
@@ -445,20 +449,55 @@
           }
         } catch (e) {}
 
-        // الملفات والدرجات لكل مادة
+        // 3. الملفات، الروابط الخارجية، الإعلانات، والدرجات لكل مادة
         if (Array.isArray(coursesData)) {
           const mapped = await Promise.all(coursesData.map(async c => {
-            let files = [], gradeStr = '--';
+            let files = [], forumIds = [], gradeStr = '--';
             try {
               const secs = await (await smartFetch(`${base}&wsfunction=core_course_get_contents&courseid=${c.id}`, 10000, 1)).json();
               if (Array.isArray(secs)) {
                 secs.forEach(sec => (sec.modules || []).forEach(mod => {
+                  if ((mod.modname === 'label' || mod.modname === 'page') && mod.description) {
+                    const cleanText = mod.description.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                    if (cleanText) {
+                      files.push({
+                        name: mod.name || 'ملاحظة / إعلان',
+                        section: sec.name || '',
+                        type: 'announcement',
+                        text: cleanText
+                      });
+                    }
+                    return;
+                  }
+                  if (mod.modname === 'forum' && mod.instance) {
+                    forumIds.push({ id: mod.instance, name: mod.name || 'إعلانات المادة' });
+                    return;
+                  }
+                  if (mod.modname === 'url') {
+                    const rawUrl = (mod.contents && mod.contents[0] && mod.contents[0].fileurl) ? mod.contents[0].fileurl : mod.url;
+                    if (rawUrl) {
+                      const isYT = /youtube\.com|youtu\.be/i.test(rawUrl);
+                      const isDrive = /drive\.google\.com|docs\.google\.com/i.test(rawUrl);
+                      files.push({
+                        name: mod.name || 'رابط محاضرة',
+                        section: sec.name || '',
+                        type: 'link',
+                        label: isYT ? '▶️ يوتيوب' : (isDrive ? '📁 درايف' : '🔗 رابط'),
+                        sizeMB: isYT ? 'فيديو' : (isDrive ? 'ملف سحابي' : 'رابط خارجي'),
+                        url: rawUrl
+                      });
+                    }
+                    return;
+                  }
                   (mod.contents || []).forEach(f => {
                     if (f.fileurl) {
                       const sep = f.fileurl.includes('?') ? '&' : '?';
+                      const fname = f.filename || mod.name || 'ملف';
                       files.push({
-                        name: f.filename || mod.name || 'ملف',
+                        name: fname,
                         section: sec.name || '',
+                        type: 'file',
+                        isPdf: /\.pdf$/i.test(fname),
                         sizeMB: f.filesize ? (f.filesize / 1048576).toFixed(2) : '0.1',
                         url: `${f.fileurl}${sep}token=${encodeURIComponent(s.token)}`
                       });
@@ -467,6 +506,26 @@
                 }));
               }
             } catch (e) {}
+
+            // سحب الإعلانات من المنتدى
+            for (const fm of forumIds) {
+              try {
+                const fRes = await (await smartFetch(`${base}&wsfunction=mod_forum_get_forum_discussions&forumid=${fm.id}&perpage=5`, 8000, 1)).json();
+                if (fRes && Array.isArray(fRes.discussions)) {
+                  fRes.discussions.forEach(d => {
+                    const cleanMsg = (d.message || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                    files.unshift({
+                      name: `📢 ${d.subject || d.name || 'إعلان'}`,
+                      section: fm.name,
+                      type: 'announcement',
+                      text: cleanMsg || 'إعلان بدون نص إضافي',
+                      date: d.created ? new Date(d.created * 1000).toLocaleDateString('ar-EG') : ''
+                    });
+                  });
+                }
+              } catch (e) {}
+            }
+
             try {
               const gr = await (await smartFetch(`${base}&wsfunction=gradereport_user_get_grade_items&courseid=${c.id}&userid=${info.userid}`, 10000, 1)).json();
               if (gr && gr.usergrades && gr.usergrades[0] && Array.isArray(gr.usergrades[0].gradeitems)) {
@@ -474,6 +533,7 @@
                 if (totalItem && totalItem.gradeformatted && totalItem.gradeformatted !== '-') gradeStr = totalItem.gradeformatted.replace(/<[^>]+>/g, '');
               }
             } catch (e) {}
+
             return {
               id: String(c.id), code: c.shortname || `ID-${c.id}`, name: c.fullname || 'مادة',
               instructor: 'مودل الجامعة', grade: gradeStr,
@@ -481,13 +541,14 @@
               files, tasks: assignMap[String(c.id)] || []
             };
           }));
+
           setJSON(STORE.COURSES, mapped);
           setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
           banner.classList.add('hidden');
           const totalFiles = mapped.reduce((n, x) => n + x.files.length, 0);
           const totalTasks = mapped.reduce((n, x) => n + x.tasks.length, 0);
-          addConnLog(`تم سحب ${mapped.length} مادة، ${totalFiles} ملف، ${totalTasks} واجب.`);
-          if (!silent) toast(`تم تحديث ${mapped.length} مادة، ${totalFiles} ملف، ${totalTasks} واجب ✓`);
+          addConnLog(`تم سحب ${mapped.length} مادة، ${totalFiles} عنصر، ${totalTasks} واجب مطلوب.`);
+          if (!silent) toast(`تم تحديث ${mapped.length} مادة و${totalTasks} واجب مطلوب ✓`);
         }
       } catch (err) {
         banner.classList.remove('hidden'); banner.textContent = 'تنبيه: ' + err.message;
@@ -497,6 +558,18 @@
         renderDashboard(); renderCourses();
       }
     }
+
+    $('btn-test-conn').onclick = async () => {
+      const url = ($('login-uni').value === 'custom' ? $('login-custom-url').value.trim() : $('login-uni').value).replace(/\/$/, '');
+      const box = $('conn-test-status');
+      box.classList.remove('hidden'); box.style.background = 'var(--primary-soft)'; box.style.color = 'var(--primary)'; box.textContent = 'جاري الفحص...';
+      try {
+        await smartFetch(`${url}/login/token.php`, 8000, 1);
+        box.style.background = 'var(--success-soft)'; box.style.color = 'var(--success)'; box.textContent = 'السيرفر مستجيب وجاهز ✓';
+      } catch {
+        box.style.background = 'var(--danger-soft)'; box.style.color = 'var(--danger)'; box.textContent = 'تعذر الاتصال من المتصفح.';
+      }
+    };
 
     $('btn-live-login').onclick = async () => {
       const url = ($('login-uni').value === 'custom' ? $('login-custom-url').value.trim() : $('login-uni').value).replace(/\/$/, '');
@@ -536,14 +609,24 @@
 
       const courses = getJSON(STORE.COURSES, []);
       const tasks = [];
-      courses.forEach(c => (c.tasks || []).forEach(t => tasks.push({ ...t, courseName: c.name })));
-      $('tasks-count-pill').textContent = `${tasks.length} واجب`;
+      courses.forEach(c => (c.tasks || []).forEach(t => tasks.push({ ...t, courseName: c.name, courseId: c.id })));
+      $('tasks-count-pill').textContent = `${tasks.length} واجب مطلوب`;
       $('dash-tasks-list').innerHTML = tasks.length
-        ? tasks.map(t => `<a href="${t.url}" target="_blank" class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-sm font-bold truncate">${t.title}</p><p class="text-[11px] text-muted truncate">${t.courseName}</p></div><span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:var(--primary-soft); color:var(--primary);">${t.status}</span></a>`).join('')
-        : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات حالياً في موادك.</div>`;
+        ? tasks.map(t => `
+          <div onclick="switchTab('courses');openCourse('${t.courseId}');switchCourseSub('tasks');" class="cursor-pointer card p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-bold truncate">${t.title}</p>
+                <p class="text-[11px] text-muted truncate">${t.courseName}</p>
+              </div>
+              <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:var(--primary-soft); color:var(--primary);">${t.status}</span>
+            </div>
+            ${t.desc ? `<p class="text-[11px] text-muted line-clamp-2 leading-relaxed">${t.desc}</p>` : ''}
+          </div>`).join('')
+        : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات مطلوبة حالياً 🎉</div>`;
 
       const abs = getJSON(STORE.ABSENCE, {});
-      $('dash-schedule-list').innerHTML = courses.map(c => `<div onclick="switchTab('courses');openCourse('${c.id}')" class="cursor-pointer flex items-center justify-between text-xs p-2 rounded-xl surface-2"><div class="min-w-0"><p class="font-bold truncate">${c.name}</p><p class="text-[10px] text-muted">${(c.files||[]).length} ملف • ${(c.tasks||[]).length} واجب</p></div><span class="shrink-0 font-bold px-2 py-0.5 rounded-lg" style="background:var(--primary-soft); color:var(--primary);">غياب: ${abs[c.id]||0}</span></div>`).join('');
+      $('dash-schedule-list').innerHTML = courses.map(c => `<div onclick="switchTab('courses');openCourse('${c.id}')" class="cursor-pointer flex items-center justify-between text-xs p-2 rounded-xl surface-2"><div class="min-w-0"><p class="font-bold truncate">${c.name}</p><p class="text-[10px] text-muted">${(c.files||[]).length} عنصر • ${(c.tasks||[]).length} واجب مطلوب</p></div><span class="shrink-0 font-bold px-2 py-0.5 rounded-lg" style="background:var(--primary-soft); color:var(--primary);">غياب: ${abs[c.id]||0}</span></div>`).join('');
       renderExams();
     }
 
@@ -553,7 +636,7 @@
       $('courses-grid').innerHTML = courses.map(c => `
         <div class="card p-4 space-y-2.5">
           <div onclick="openCourse('${c.id}')" class="cursor-pointer flex items-start justify-between gap-2">
-            <div class="min-w-0"><span class="text-[10px] font-bold" style="color:var(--primary);">${c.code}</span><h3 class="text-base font-extrabold truncate">${c.name}</h3><p class="text-xs text-muted">${(c.files||[]).length} ملف • ${(c.tasks||[]).length} واجب</p></div>
+            <div class="min-w-0"><span class="text-[10px] font-bold" style="color:var(--primary);">${c.code}</span><h3 class="text-base font-extrabold truncate">${c.name}</h3><p class="text-xs text-muted">${(c.files||[]).length} عنصر • ${(c.tasks||[]).length} واجب مطلوب</p></div>
             <span class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold surface-2">${c.grade || '--'}</span>
           </div>
           <div class="flex items-center justify-between pt-2 border-t text-xs" style="border-color:var(--border);">
@@ -569,12 +652,68 @@
       const c = getJSON(STORE.COURSES, []).find(x => x.id === cid); if (!c) return;
       $('courses-list-wrap').classList.add('hidden'); $('course-detail-wrap').classList.remove('hidden');
       $('cd-code').textContent = c.code; $('cd-name').textContent = c.name; $('cd-grade').textContent = c.grade || '--';
+
       $('csub-files').innerHTML = (c.files && c.files.length)
-        ? c.files.map(f => `<div class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xs font-bold truncate">${f.name}</p><p class="text-[10px] text-muted">${f.section ? f.section+' • ':''}${f.sizeMB} MB</p></div><a href="${f.url}" target="_blank" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a></div>`).join('')
-        : `<div class="card p-4 text-center text-xs text-muted">لا توجد ملفات مرفوعة في هذه المادة.</div>`;
+        ? c.files.map(f => {
+            if (f.type === 'announcement') {
+              return `
+              <div class="card p-3.5 space-y-1.5" style="border-right: 3px solid var(--primary);">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-xs font-extrabold">${f.name}</p>
+                  ${f.date ? `<span class="text-[10px] text-muted shrink-0">${f.date}</span>` : ''}
+                </div>
+                <p class="text-[11px] leading-relaxed">${f.text}</p>
+                ${f.section ? `<span class="inline-block text-[10px] text-muted">${f.section}</span>` : ''}
+              </div>`;
+            }
+            if (f.type === 'link') {
+              return `
+              <div class="card p-3.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold truncate">${f.label} ${f.name}</p>
+                  <p class="text-[10px] text-muted mt-0.5">${f.section ? f.section + ' • ' : ''}${f.sizeMB}</p>
+                </div>
+                <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:#059669;">فتح ↗</a>
+              </div>`;
+            }
+            const previewUrl = f.isPdf
+              ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}`
+              : f.url;
+            return `
+            <div class="card p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold truncate">${f.name}</p>
+                <p class="text-[10px] text-muted mt-0.5">${f.section ? f.section + ' • ' : ''}${f.sizeMB} MB</p>
+              </div>
+              <div class="shrink-0 flex items-center gap-1.5">
+                ${f.isPdf ? `<a href="${previewUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold surface-2">معاينة 👁</a>` : ''}
+                <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a>
+              </div>
+            </div>`;
+          }).join('')
+        : `<div class="card p-4 text-center text-xs text-muted">لا توجد ملفات أو إعلانات في هذه المادة.</div>`;
+
       $('csub-tasks').innerHTML = (c.tasks && c.tasks.length)
-        ? c.tasks.map(t => `<div class="card p-3.5 space-y-2"><div class="flex justify-between gap-2"><p class="text-xs font-bold">${t.title}</p><span class="text-[10px] font-bold" style="color:var(--primary);">${t.status}</span></div><a href="${t.url}" target="_blank" class="block w-full py-2 rounded-xl text-center text-xs font-bold surface-2">فتح وتسليم الواجب ↗</a></div>`).join('')
-        : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات في هذه المادة.</div>`;
+        ? c.tasks.map(t => `
+          <div class="card p-3.5 space-y-2">
+            <div class="flex justify-between gap-2">
+              <p class="text-xs font-bold">${t.title}</p>
+              <span class="shrink-0 text-[10px] font-bold" style="color:var(--primary);">${t.status}</span>
+            </div>
+            ${t.desc ? `<p class="text-[11px] text-muted leading-relaxed">${t.desc}</p>` : ''}
+            ${(t.files || []).map(f => {
+              const isPdf = /\.pdf$/i.test(f.name);
+              const pUrl = isPdf ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}` : f.url;
+              return `<div class="flex items-center gap-2 pt-1">
+                <span class="text-[11px] truncate flex-1">${f.name}</span>
+                ${isPdf ? `<a href="${pUrl}" target="_blank" class="px-2 py-1 rounded-lg text-[10px] font-bold surface-2">معاينة 👁</a>` : ''}
+                <a href="${f.url}" target="_blank" class="px-2 py-1 rounded-lg text-[10px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a>
+              </div>`;
+            }).join('')}
+            <a href="${t.url}" target="_blank" class="block w-full py-2 rounded-xl text-center text-xs font-bold surface-2">فتح وتسليم الواجب في مودل الرسمي ↗</a>
+          </div>`).join('')
+        : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات مطلوبة في هذه المادة حالياً 🎉</div>`;
+
       $('cd-note-area').value = getJSON(STORE.NOTES, {})[cid] || '';
       switchCourseSub('files');
     };
