@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>دراستي v3.4 | بوابة مودل الكاملة</title>
+  <title>دراستي v3.5 | بوابة مودل الكاملة</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,7 +110,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5c-2.305 0-4.47-.65-6.16-1.922L12 14z"/>
         </svg>
       </div>
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1" style="background:var(--primary-soft); color:var(--primary);">v3.4 • تسليم من التطبيق + معاينة PDF + إعلانات</div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1" style="background:var(--primary-soft); color:var(--primary);">v3.5 • إشعارات تلقائية + تسليم + معاينة PDF</div>
       <h1 class="text-2xl font-extrabold tracking-tight">دراستي</h1>
       <p class="text-xs text-muted mt-1 leading-relaxed">بوابة مودل السريعة لطلاب غزة</p>
     </div>
@@ -179,6 +179,15 @@
 
     <main class="flex-1 p-3.5 space-y-4">
       <section id="tab-dashboard" class="space-y-4 fade-in">
+        <!-- شريط التنبيهات الداخلية عند فتح التطبيق -->
+        <div id="inapp-alerts-box" class="hidden rounded-2xl p-3.5 space-y-1.5 fade-in" style="background:var(--primary-soft); border:1px solid var(--primary);">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-extrabold" style="color:var(--primary);">🔔 تنبيهات جديدة</p>
+            <button onclick="dismissInAppAlerts()" class="text-[10px] font-bold text-muted">إخفاء</button>
+          </div>
+          <div id="inapp-alerts-list" class="space-y-1 text-[11px] font-semibold"></div>
+        </div>
+
         <div class="rounded-2xl p-4 text-white shadow-sm space-y-3" style="background: linear-gradient(135deg, #1d4ed8, #2563eb);">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
@@ -312,6 +321,28 @@
       </section>
 
       <section id="tab-settings" class="hidden space-y-3 fade-in">
+        <!-- إعدادات الإشعارات والتذكير -->
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-extrabold">🔔 إعدادات الإشعارات والتذكير</h3>
+          <label class="flex items-center justify-between text-xs gap-2">
+            <span>إشعار عند نزول واجب / محاضرة / فيديو / إعلان جديد</span>
+            <input id="pref-notif-new" type="checkbox" class="w-4 h-4 accent-blue-600 shrink-0" checked>
+          </label>
+          <label class="flex items-center justify-between text-xs gap-2">
+            <span>تذكير قبل انتهاء موعد الواجب</span>
+            <input id="pref-notif-due" type="checkbox" class="w-4 h-4 accent-blue-600 shrink-0" checked>
+          </label>
+          <div class="space-y-1">
+            <label class="block text-[11px] text-muted">المدة قبل موعد التسليم:</label>
+            <select id="pref-notif-hours" class="input-base w-full px-3 py-2 text-xs font-bold">
+              <option value="2">قبل ساعتين</option>
+              <option value="6">قبل 6 ساعات</option>
+              <option value="24" selected>قبل يوم واحد (24 ساعة)</option>
+              <option value="48">قبل يومين (48 ساعة)</option>
+            </select>
+          </div>
+        </div>
+
         <div class="card p-4 space-y-2.5">
           <h3 class="text-sm font-extrabold">سجل الاتصال والمزامنة</h3>
           <div id="conn-log-list" class="space-y-1.5 max-h-56 overflow-y-auto text-[11px]"></div>
@@ -362,7 +393,10 @@
       GPA: 'dirasati_v2_gpa',
       EXAMS: 'dirasati_v2_exams',
       LOG: 'dirasati_v2_conn_log',
-      SYNC: 'dirasati_v2_last_sync'
+      SYNC: 'dirasati_v2_last_sync',
+      NOTIF_PREFS: 'dirasati_v3_notif_prefs',
+      KNOWN_ITEMS: 'dirasati_v3_known_items',
+      ALERTS: 'dirasati_v3_inapp_alerts'
     };
 
     let activeCourseId = null;
@@ -407,6 +441,114 @@
       throw lastErr;
     }
 
+    // ===== نظام الإشعارات التلقائي (في الجوال + داخل التطبيق) =====
+    function getNotifPrefs() {
+      return getJSON(STORE.NOTIF_PREFS, { enabledNew: true, enabledDue: true, hoursBefore: 24 });
+    }
+    async function ensureNotifPermission() {
+      try {
+        if (window.Capacitor?.Plugins?.LocalNotifications) {
+          await window.Capacitor.Plugins.LocalNotifications.requestPermissions();
+        } else if ('Notification' in window && Notification.permission === 'default') {
+          await Notification.requestPermission();
+        }
+      } catch (e) {}
+    }
+    async function pushPhoneNotification(title, body, id = null, scheduleAt = null) {
+      try {
+        const LN = window.Capacitor?.Plugins?.LocalNotifications;
+        const notifId = id || Math.floor(Math.random() * 100000);
+        if (LN) {
+          const payload = { id: notifId, title, body };
+          if (scheduleAt) payload.schedule = { at: scheduleAt };
+          await LN.schedule({ notifications: [payload] });
+          return;
+        }
+        if (!scheduleAt && 'Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body });
+        }
+      } catch (e) {}
+    }
+    function renderInAppAlerts() {
+      const alerts = getJSON(STORE.ALERTS, []);
+      const box = $('inapp-alerts-box');
+      if (!box) return;
+      if (!alerts.length) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      $('inapp-alerts-list').innerHTML = alerts.slice(0, 6).map(a => `<div>• ${a}</div>`).join('');
+    }
+    window.dismissInAppAlerts = () => { setJSON(STORE.ALERTS, []); renderInAppAlerts(); };
+
+    function checkNewAndScheduleReminders(courses) {
+      const prefs = getNotifPrefs();
+      const known = new Set(getJSON(STORE.KNOWN_ITEMS, []));
+      const currentKeys = [];
+      const isFirstRun = known.size === 0;
+      const newAlerts = [];
+
+      courses.forEach(c => {
+        (c.files || []).forEach(f => {
+          const key = `f:${c.id}:${f.name}`;
+          currentKeys.push(key);
+          if (!isFirstRun && !known.has(key) && prefs.enabledNew) {
+            const kind = f.type === 'announcement' ? 'إعلان جديد' : (f.type === 'link' ? 'رابط / فيديو جديد' : 'محاضرة / ملف جديد');
+            const msg = `${kind} (${c.code}): ${f.name}`;
+            newAlerts.push(msg);
+            pushPhoneNotification(`${kind} — ${c.code}`, f.name);
+          }
+        });
+        (c.tasks || []).forEach(t => {
+          const key = `t:${c.id}:${t.id}`;
+          currentKeys.push(key);
+          if (!isFirstRun && !known.has(key) && prefs.enabledNew) {
+            const msg = `واجب جديد (${c.code}): ${t.title}`;
+            newAlerts.push(msg);
+            pushPhoneNotification(`واجب جديد — ${c.code}`, `${t.title} (${t.status})`);
+          }
+          if (prefs.enabledDue && t.dueHours != null && t.dueHours > 0) {
+            if (t.dueHours <= prefs.hoursBefore) {
+              newAlerts.push(`⏰ تذكير (${c.code}): ${t.title} — ${t.status}`);
+            }
+            const dueMs = Date.now() + t.dueHours * 3600000;
+            const remindMs = dueMs - prefs.hoursBefore * 3600000;
+            if (remindMs > Date.now()) {
+              pushPhoneNotification(
+                `تذكير تسليم واجب — ${c.code}`,
+                `متبقي ${prefs.hoursBefore} ساعة على تسليم: ${t.title}`,
+                Number(t.id) || null,
+                new Date(remindMs)
+              );
+            }
+          }
+        });
+      });
+
+      setJSON(STORE.KNOWN_ITEMS, currentKeys);
+      if (newAlerts.length) {
+        const old = getJSON(STORE.ALERTS, []);
+        setJSON(STORE.ALERTS, [...new Set([...newAlerts, ...old])].slice(0, 10));
+        toast(`🔔 وصلت ${newAlerts.length} تنبيهات جديدة!`);
+      }
+      renderInAppAlerts();
+    }
+
+    function initNotifSettingsUI() {
+      const p = getNotifPrefs();
+      if ($('pref-notif-new')) {
+        $('pref-notif-new').checked = p.enabledNew;
+        $('pref-notif-due').checked = p.enabledDue;
+        $('pref-notif-hours').value = String(p.hoursBefore);
+        const save = () => setJSON(STORE.NOTIF_PREFS, {
+          enabledNew: $('pref-notif-new').checked,
+          enabledDue: $('pref-notif-due').checked,
+          hoursBefore: Number($('pref-notif-hours').value) || 24
+        });
+        $('pref-notif-new').onchange = save;
+        $('pref-notif-due').onchange = save;
+        $('pref-notif-hours').onchange = save;
+      }
+    }
+
     async function fetchRealMoodleData(silent = false) {
       const s = getJSON(STORE.SESSION, null);
       const banner = $('api-status-banner');
@@ -422,7 +564,6 @@
 
         const coursesData = await (await smartFetch(`${base}&wsfunction=core_enrol_get_users_courses&userid=${info.userid}`)).json();
 
-        // 1. الواجبات المطلوبة فقط (استبعاد المسلّمة والمنتهية)
         let assignMap = {};
         try {
           const aRes = await (await smartFetch(`${base}&wsfunction=mod_assign_get_assignments`, 12000, 1)).json();
@@ -462,7 +603,6 @@
           addConnLog('تم سحب الواجبات المطلوبة فقط.');
         } catch (e) { addConnLog('تنبيه واجبات: ' + e.message); }
 
-        // 2. التقويم / الامتحانات
         try {
           const cal = await (await smartFetch(`${base}&wsfunction=core_calendar_get_calendar_upcoming_view`, 10000, 1)).json();
           if (cal && Array.isArray(cal.events) && cal.events.length) {
@@ -471,7 +611,6 @@
           }
         } catch (e) {}
 
-        // 3. الملفات، الروابط الخارجية، الإعلانات، والدرجات لكل مادة
         if (Array.isArray(coursesData)) {
           const mapped = await Promise.all(coursesData.map(async c => {
             let files = [], forumIds = [], gradeStr = '--';
@@ -529,7 +668,6 @@
               }
             } catch (e) {}
 
-            // سحب الإعلانات من المنتدى
             for (const fm of forumIds) {
               try {
                 const fRes = await (await smartFetch(`${base}&wsfunction=mod_forum_get_forum_discussions&forumid=${fm.id}&perpage=5`, 8000, 1)).json();
@@ -566,6 +704,7 @@
 
           setJSON(STORE.COURSES, mapped);
           setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
+          checkNewAndScheduleReminders(mapped);
           banner.classList.add('hidden');
           const totalFiles = mapped.reduce((n, x) => n + x.files.length, 0);
           const totalTasks = mapped.reduce((n, x) => n + x.tasks.length, 0);
@@ -581,76 +720,41 @@
       }
     }
 
-    // تسليم الواجب مباشرة من التطبيق
     window.submitHomeworkFromApp = async (assignId, courseId, inputId) => {
       const input = $(inputId);
       const file = input && input.files && input.files[0];
       if (!file) { toast('اختَر ملف الحل (PDF أو صورة) أولاً'); return; }
-
       const s = getJSON(STORE.SESSION, null);
       if (!s || !s.token || !s.url) { toast('يجب تسجيل الدخول أولاً'); return; }
       if (!navigator.onLine) { toast('أنت بدون نت — لا يمكن الرفع الآن'); return; }
-
-      const btn = $(`btn-sub-${assignId}`);
-      const statusEl = $(`sub-status-${assignId}`);
+      const btn = $(`btn-sub-${assignId}`), statusEl = $(`sub-status-${assignId}`);
       if (btn) { btn.disabled = true; btn.textContent = 'جاري الرفع...'; }
-      if (statusEl) {
-        statusEl.classList.remove('hidden');
-        statusEl.style.color = 'var(--primary)';
-        statusEl.textContent = '1/3 جاري رفع الملف لسيرفر الجامعة...';
-      }
-
+      if (statusEl) { statusEl.classList.remove('hidden'); statusEl.style.color = 'var(--primary)'; statusEl.textContent = '1/3 جاري رفع الملف...'; }
       try {
-        const fd = new FormData();
-        fd.append('file_1', file, file.name);
-        const upRes = await smartFetch(`${s.url}/webservice/upload.php?token=${encodeURIComponent(s.token)}&filearea=draft&itemid=0`, 30000, 1, {
-          method: 'POST',
-          body: fd
-        });
+        const fd = new FormData(); fd.append('file_1', file, file.name);
+        const upRes = await smartFetch(`${s.url}/webservice/upload.php?token=${encodeURIComponent(s.token)}&filearea=draft&itemid=0`, 30000, 1, { method: 'POST', body: fd });
         const upData = await upRes.json();
-        if (!Array.isArray(upData) || !upData[0] || !upData[0].itemid) {
-          throw new Error(upData?.error || 'الجامعة لا تسمح برفع الملفات عبر الـ API');
-        }
-        const itemid = upData[0].itemid;
-
-        if (statusEl) statusEl.textContent = '2/3 جاري حفظ الواجب...';
+        if (!Array.isArray(upData) || !upData[0] || !upData[0].itemid) throw new Error(upData?.error || 'الجامعة لا تسمح برفع الملفات عبر الـ API');
         const base = `${s.url}/webservice/rest/server.php?wstoken=${encodeURIComponent(s.token)}&moodlewsrestformat=json`;
-        const saveUrl = `${base}&wsfunction=mod_assign_save_submission&assignmentid=${encodeURIComponent(assignId)}&plugindata[files_filemanager]=${encodeURIComponent(itemid)}`;
-        const saveRes = await (await smartFetch(saveUrl, 15000, 1)).json();
-        if (saveRes && saveRes.exception) {
-          throw new Error(saveRes.message || saveRes.errorcode || 'تعذر حفظ التسليم');
-        }
-
-        if (statusEl) statusEl.textContent = '3/3 جاري تأكيد التسليم النهائي...';
-        const subUrl = `${base}&wsfunction=mod_assign_submit_for_grading&assignmentid=${encodeURIComponent(assignId)}&acceptsubmissionstatement=1`;
-        await smartFetch(subUrl, 15000, 1);
-
+        if (statusEl) statusEl.textContent = '2/3 جاري حفظ الواجب...';
+        const saveRes = await (await smartFetch(`${base}&wsfunction=mod_assign_save_submission&assignmentid=${encodeURIComponent(assignId)}&plugindata[files_filemanager]=${encodeURIComponent(upData[0].itemid)}`, 15000, 1)).json();
+        if (saveRes && saveRes.exception) throw new Error(saveRes.message || saveRes.errorcode);
+        if (statusEl) statusEl.textContent = '3/3 جاري تأكيد التسليم...';
+        await smartFetch(`${base}&wsfunction=mod_assign_submit_for_grading&assignmentid=${encodeURIComponent(assignId)}&acceptsubmissionstatement=1`, 15000, 1);
         toast('تم تسليم الواجب بنجاح! 🎉');
-        addConnLog(`تم تسليم الواجب رقم ${assignId} بنجاح من التطبيق.`);
         fetchRealMoodleData(false);
       } catch (err) {
-        const msg = err?.message || 'رفض السيرفر التسليم المباشر';
-        if (statusEl) {
-          statusEl.style.color = 'var(--danger)';
-          statusEl.textContent = `تعذر التسليم المباشر: ${msg} — استخدم زر "فتح في مودل ↗".`;
-        }
-        addConnLog(`تعذر تسليم واجب ${assignId}: ${msg}`);
+        if (statusEl) { statusEl.style.color = 'var(--danger)'; statusEl.textContent = `تعذر التسليم المباشر: ${err?.message || 'رفض السيرفر'} — استخدم زر "فتح في مودل ↗".`; }
         toast('تعذر الرفع المباشر — جرّب مودل الرسمي');
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '📤 تسليم من التطبيق'; }
-      }
+      } finally { if (btn) { btn.disabled = false; btn.textContent = '📤 تسليم من التطبيق'; } }
     };
 
     $('btn-test-conn').onclick = async () => {
       const url = ($('login-uni').value === 'custom' ? $('login-custom-url').value.trim() : $('login-uni').value).replace(/\/$/, '');
       const box = $('conn-test-status');
       box.classList.remove('hidden'); box.style.background = 'var(--primary-soft)'; box.style.color = 'var(--primary)'; box.textContent = 'جاري الفحص...';
-      try {
-        await smartFetch(`${url}/login/token.php`, 8000, 1);
-        box.style.background = 'var(--success-soft)'; box.style.color = 'var(--success)'; box.textContent = 'السيرفر مستجيب وجاهز ✓';
-      } catch {
-        box.style.background = 'var(--danger-soft)'; box.style.color = 'var(--danger)'; box.textContent = 'تعذر الاتصال من المتصفح.';
-      }
+      try { await smartFetch(`${url}/login/token.php`, 8000, 1); box.style.background = 'var(--success-soft)'; box.style.color = 'var(--success)'; box.textContent = 'السيرفر مستجيب وجاهز ✓'; }
+      catch { box.style.background = 'var(--danger-soft)'; box.style.color = 'var(--danger)'; box.textContent = 'تعذر الاتصال من المتصفح.'; }
     };
 
     $('btn-live-login').onclick = async () => {
@@ -667,9 +771,7 @@
         if (data && data.token) {
           setJSON(STORE.SESSION, { mode: 'live', name: user, uni: $('login-uni').selectedOptions[0].text, url, token: data.token });
           enterApp();
-        } else {
-          $('login-err').classList.remove('hidden'); $('login-err-msg').textContent = data.error || 'بيانات خاطئة';
-        }
+        } else { $('login-err').classList.remove('hidden'); $('login-err-msg').textContent = data.error || 'بيانات خاطئة'; }
       } catch { $('login-err').classList.remove('hidden'); $('login-err-msg').textContent = 'تعذر الاتصال بالسيرفر'; }
       finally { $('btn-live-login').disabled = false; $('btn-live-login').textContent = 'دخول ذكي عبر مودل الجامعة'; }
     };
@@ -688,6 +790,7 @@
       $('dash-student-uni').textContent = s.uni || '';
       if (s.url) $('dash-open-moodle').href = s.url;
       $('top-sync-time').textContent = `آخر تحديث: ${getJSON(STORE.SYNC, 'الآن')}`;
+      renderInAppAlerts();
 
       const courses = getJSON(STORE.COURSES, []);
       const tasks = [];
@@ -734,73 +837,21 @@
       const c = getJSON(STORE.COURSES, []).find(x => x.id === cid); if (!c) return;
       $('courses-list-wrap').classList.add('hidden'); $('course-detail-wrap').classList.remove('hidden');
       $('cd-code').textContent = c.code; $('cd-name').textContent = c.name; $('cd-grade').textContent = c.grade || '--';
-
       $('csub-files').innerHTML = (c.files && c.files.length)
         ? c.files.map(f => {
             if (f.type === 'announcement') {
-              return `
-              <div class="card p-3.5 space-y-1.5" style="border-right: 3px solid var(--primary);">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-xs font-extrabold">${f.name}</p>
-                  ${f.date ? `<span class="text-[10px] text-muted shrink-0">${f.date}</span>` : ''}
-                </div>
-                <p class="text-[11px] leading-relaxed">${f.text}</p>
-                ${f.section ? `<span class="inline-block text-[10px] text-muted">${f.section}</span>` : ''}
-              </div>`;
+              return `<div class="card p-3.5 space-y-1.5" style="border-right: 3px solid var(--primary);"><div class="flex items-center justify-between gap-2"><p class="text-xs font-extrabold">${f.name}</p>${f.date ? `<span class="text-[10px] text-muted shrink-0">${f.date}</span>` : ''}</div><p class="text-[11px] leading-relaxed">${f.text}</p>${f.section ? `<span class="inline-block text-[10px] text-muted">${f.section}</span>` : ''}</div>`;
             }
             if (f.type === 'link') {
-              return `
-              <div class="card p-3.5 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-xs font-bold truncate">${f.label} ${f.name}</p>
-                  <p class="text-[10px] text-muted mt-0.5">${f.section ? f.section + ' • ' : ''}${f.sizeMB}</p>
-                </div>
-                <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:#059669;">فتح ↗</a>
-              </div>`;
+              return `<div class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xs font-bold truncate">${f.label} ${f.name}</p><p class="text-[10px] text-muted mt-0.5">${f.section ? f.section + ' • ' : ''}${f.sizeMB}</p></div><a href="${f.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:#059669;">فتح ↗</a></div>`;
             }
-            const previewUrl = f.isPdf
-              ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}`
-              : f.url;
-            return `
-            <div class="card p-3.5 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <p class="text-xs font-bold truncate">${f.name}</p>
-                <p class="text-[10px] text-muted mt-0.5">${f.section ? f.section + ' • ' : ''}${f.sizeMB} MB</p>
-              </div>
-              <div class="shrink-0 flex items-center gap-1.5">
-                ${f.isPdf ? `<a href="${previewUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold surface-2">معاينة 👁</a>` : ''}
-                <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a>
-              </div>
-            </div>`;
+            const previewUrl = f.isPdf ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}` : f.url;
+            return `<div class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xs font-bold truncate">${f.name}</p><p class="text-[10px] text-muted mt-0.5">${f.section ? f.section + ' • ' : ''}${f.sizeMB} MB</p></div><div class="shrink-0 flex items-center gap-1.5">${f.isPdf ? `<a href="${previewUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold surface-2">معاينة 👁</a>` : ''}<a href="${f.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a></div></div>`;
           }).join('')
         : `<div class="card p-4 text-center text-xs text-muted">لا توجد ملفات أو إعلانات في هذه المادة.</div>`;
 
       $('csub-tasks').innerHTML = (c.tasks && c.tasks.length)
-        ? c.tasks.map(t => `
-          <div class="card p-3.5 space-y-2.5">
-            <div class="flex justify-between gap-2">
-              <p class="text-xs font-bold">${t.title}</p>
-              <span class="shrink-0 text-[10px] font-bold" style="color:var(--primary);">${t.status}</span>
-            </div>
-            ${t.desc ? `<p class="text-[11px] text-muted leading-relaxed">${t.desc}</p>` : ''}
-            ${(t.files || []).map(f => {
-              const isPdf = /\.pdf$/i.test(f.name);
-              const pUrl = isPdf ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}` : f.url;
-              return `<div class="flex items-center gap-2 pt-1">
-                <span class="text-[11px] truncate flex-1">${f.name}</span>
-                ${isPdf ? `<a href="${pUrl}" target="_blank" class="px-2 py-1 rounded-lg text-[10px] font-bold surface-2">معاينة 👁</a>` : ''}
-                <a href="${f.url}" target="_blank" class="px-2 py-1 rounded-lg text-[10px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a>
-              </div>`;
-            }).join('')}
-            <div class="pt-2 border-t space-y-2" style="border-color:var(--border);">
-              <input id="file-in-${t.id}" type="file" accept=".pdf,.doc,.docx,image/*" class="block w-full text-[11px] text-muted file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-600 file:text-white">
-              <p id="sub-status-${t.id}" class="hidden text-[11px] font-bold leading-relaxed"></p>
-              <div class="grid grid-cols-2 gap-2">
-                <button id="btn-sub-${t.id}" onclick="submitHomeworkFromApp('${t.id}','${c.id}','file-in-${t.id}')" class="py-2 rounded-xl text-center text-xs font-bold text-white" style="background:#059669;">📤 تسليم من التطبيق</button>
-                <a href="${t.url}" target="_blank" class="py-2 rounded-xl text-center text-xs font-bold surface-2">فتح في مودل ↗</a>
-              </div>
-            </div>
-          </div>`).join('')
+        ? c.tasks.map(t => `<div class="card p-3.5 space-y-2.5"><div class="flex justify-between gap-2"><p class="text-xs font-bold">${t.title}</p><span class="shrink-0 text-[10px] font-bold" style="color:var(--primary);">${t.status}</span></div>${t.desc ? `<p class="text-[11px] text-muted leading-relaxed">${t.desc}</p>` : ''}${(t.files || []).map(f => { const isPdf = /\.pdf$/i.test(f.name); const pUrl = isPdf ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}` : f.url; return `<div class="flex items-center gap-2 pt-1"><span class="text-[11px] truncate flex-1">${f.name}</span>${isPdf ? `<a href="${pUrl}" target="_blank" class="px-2 py-1 rounded-lg text-[10px] font-bold surface-2">معاينة 👁</a>` : ''}<a href="${f.url}" target="_blank" class="px-2 py-1 rounded-lg text-[10px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a></div>`; }).join('')}<div class="pt-2 border-t space-y-2" style="border-color:var(--border);"><input id="file-in-${t.id}" type="file" accept=".pdf,.doc,.docx,image/*" class="block w-full text-[11px] text-muted file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-600 file:text-white"><p id="sub-status-${t.id}" class="hidden text-[11px] font-bold leading-relaxed"></p><div class="grid grid-cols-2 gap-2"><button id="btn-sub-${t.id}" onclick="submitHomeworkFromApp('${t.id}','${c.id}','file-in-${t.id}')" class="py-2 rounded-xl text-center text-xs font-bold text-white" style="background:#059669;">📤 تسليم من التطبيق</button><a href="${t.url}" target="_blank" class="py-2 rounded-xl text-center text-xs font-bold surface-2">فتح في مودل ↗</a></div></div></div>`).join('')
         : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات مطلوبة في هذه المادة حالياً 🎉</div>`;
 
       $('cd-note-area').value = getJSON(STORE.NOTES, {})[cid] || '';
@@ -853,7 +904,8 @@
 
     function enterApp() {
       $('login-screen').classList.add('hidden'); $('app-shell').classList.remove('hidden');
-      updateNetUI(); renderDashboard(); renderCourses(); renderGPA(); switchTab('dashboard');
+      updateNetUI(); initNotifSettingsUI(); ensureNotifPermission();
+      renderDashboard(); renderCourses(); renderGPA(); switchTab('dashboard');
       fetchRealMoodleData(true);
     }
     window.addEventListener('DOMContentLoaded', () => { applyPrefs(); if (getJSON(STORE.SESSION, null)) enterApp(); });
