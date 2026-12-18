@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies & Local Notifications
         run: |
           npm install
-          npm install @capacitor/local-notifications
+          npm install @capacitor/local-notifications@6
 
       - name: Add Android platform
         run: npx cap add android
