@@ -159,11 +159,11 @@
       </div>
 
       <div>
-        <label class="block text-xs font-bold mb-1.5">الرقم الجامعي / اسم المستخدم</label>
-        <input id="login-user" type="text" placeholder="مثال: 120210450" autocomplete="username" class="input-base w-full px-3 py-2.5 text-sm">
+        <label class="block text-xs font-bold mb-1.5">الرقم الجامعي / اسم المستخدم (أو التوكن مباشرة)</label>
+        <input id="login-user" type="text" placeholder="مثال: 120210450 أو مفتاح الأمان (32 خانة)" autocomplete="username" class="input-base w-full px-3 py-2.5 text-sm">
       </div>
       <div>
-        <label class="block text-xs font-bold mb-1.5">كلمة المرور</label>
+        <label class="block text-xs font-bold mb-1.5">كلمة المرور (اختيارية عند الدخول بالتوكن)</label>
         <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" class="input-base w-full px-3 py-2.5 text-sm">
       </div>
       <div id="login-err" class="hidden rounded-xl p-3 space-y-2.5" style="background:var(--danger-soft); border:1px solid var(--danger);">
@@ -582,7 +582,6 @@
     let examTimer = null;
     let pomoTimer = null;
 
-    /* ====== CORE HELPERS (تمت إضافتها لتشغيل جميع الأزرار) ====== */
     const $ = id => document.getElementById(id);
     let pomoSeconds = 25 * 60;
     let pomoRunning = false;
@@ -814,9 +813,20 @@
       const url = getSelectedUniUrl();
       const user = $('login-user').value.trim();
       const pass = $('login-pass').value;
-      if (!url || !user || !pass) {
+
+      // الدخول المباشر بالتوكن (32 خانة) وتجاوز login/token.php نهائياً
+      if (url && /^[a-f0-9]{32}$/i.test(user)) {
+        $('login-err').classList.add('hidden');
+        setJSON(STORE.SESSION, { mode: 'live', name: 'طالب UCAS', uni: $('login-uni').selectedOptions[0].text, url, token: user });
+        setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
+        addConnLog('تم تسجيل الدخول بنجاح باستخدام التوكن مباشرة.');
+        enterApp();
+        return;
+      }
+
+      if (!url || !user || (!pass && !/^[a-f0-9]{32}$/i.test(user))) {
         $('login-err').classList.remove('hidden');
-        $('login-err-msg').textContent = 'يرجى إدخال رابط الجامعة والرقم الجامعي وكلمة المرور.';
+        $('login-err-msg').textContent = 'يرجى إدخال رابط الجامعة والرقم الجامعي وكلمة المرور (أو لصق التوكن المكون من 32 خانة).';
         return;
       }
       $('login-open-official').href = url;
