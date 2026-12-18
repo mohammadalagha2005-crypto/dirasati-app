@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>دراستي v3.1 | بوابة مودل الخفيفة لطلاب غزة</title>
+  <title>دراستي v3.2 | بوابة مودل الكاملة</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,6 @@
       --text: #0f172a;
       --text-muted: #64748b;
       --primary: #2563eb;
-      --primary-hover: #1d4ed8;
       --primary-soft: rgba(37, 99, 235, 0.12);
       --success: #059669;
       --success-soft: rgba(5, 150, 105, 0.12);
@@ -46,7 +45,6 @@
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --primary: #3b82f6;
-      --primary-hover: #60a5fa;
       --primary-soft: rgba(59, 130, 246, 0.16);
       --success: #10b981;
       --success-soft: rgba(16, 185, 129, 0.16);
@@ -63,7 +61,6 @@
       --text: #ffffff;
       --text-muted: #a1a1aa;
       --primary: #3b82f6;
-      --primary-hover: #60a5fa;
       --primary-soft: rgba(59, 130, 246, 0.2);
       --success: #10b981;
       --success-soft: rgba(16, 185, 129, 0.2);
@@ -83,11 +80,10 @@
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
     .surface-2 { background-color: var(--surface-2); border: 1px solid var(--border); }
-    .input-base { background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 0.75rem; outline: none; transition: border-color 0.15s ease; }
+    .input-base { background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 0.75rem; outline: none; }
     .input-base:focus { border-color: var(--primary); }
     .text-muted { color: var(--text-muted); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -129,16 +125,16 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5c-2.305 0-4.47-.65-6.16-1.922L12 14z"/>
         </svg>
       </div>
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1" style="background:var(--primary-soft); color:var(--primary);">v3.1 • سحب تلقائي للمواد + عمل بدون نت</div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1" style="background:var(--primary-soft); color:var(--primary);">v3.2 • سحب كامل (المواد، الملفات، الواجبات، الدرجات، التقويم)</div>
       <h1 class="text-2xl font-extrabold tracking-tight">دراستي</h1>
-      <p class="text-xs text-muted mt-1 leading-relaxed">بوابة مودل السريعة لطلاب غزة — مصممة للجوالات القديمة والنت الضعيف</p>
+      <p class="text-xs text-muted mt-1 leading-relaxed">بوابة مودل السريعة لطلاب غزة</p>
     </div>
 
     <div class="card p-5 space-y-4 shadow-sm">
       <div>
         <div class="flex items-center justify-between mb-1.5">
           <label class="block text-xs font-bold">الجامعة</label>
-          <button id="btn-test-conn" type="button" class="text-[11px] font-extrabold underline" style="color:var(--primary);">فحص اتصال موقع الجامعة</button>
+          <button id="btn-test-conn" type="button" class="text-[11px] font-extrabold underline" style="color:var(--primary);">فحص الاتصال</button>
         </div>
         <select id="login-uni" class="input-base w-full px-3 py-2.5 text-sm font-semibold">
           <option value="https://moodle.ucas.edu.ps">الكلية الجامعية للعلوم التطبيقية (UCAS)</option>
@@ -150,7 +146,7 @@
           <option value="https://elearning.israa.edu.ps">جامعة الإسراء</option>
           <option value="custom">رابط جامعة آخر (مخصص)</option>
         </select>
-        <div id="conn-test-status" class="hidden mt-2 px-3 py-2 rounded-xl text-[11px] font-bold leading-relaxed"></div>
+        <div id="conn-test-status" class="hidden mt-2 px-3 py-2 rounded-xl text-[11px] font-bold"></div>
       </div>
 
       <div id="custom-url-box" class="hidden">
@@ -166,29 +162,13 @@
         <label class="block text-xs font-bold mb-1.5">كلمة المرور</label>
         <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" class="input-base w-full px-3 py-2.5 text-sm">
       </div>
-      <div id="login-err" class="hidden rounded-xl p-3 space-y-2.5" style="background:var(--danger-soft); border:1px solid var(--danger);">
-        <p id="login-err-msg" class="text-xs leading-relaxed font-semibold" style="color:var(--danger);"></p>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="login-retry" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-white" style="background:var(--danger);">إعادة المحاولة</button>
-          <a id="login-open-official" href="https://moodle.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold surface-2">فتح موقع الجامعة الرسمي ↗</a>
-        </div>
+      <div id="login-err" class="hidden rounded-xl p-3 space-y-2" style="background:var(--danger-soft); border:1px solid var(--danger);">
+        <p id="login-err-msg" class="text-xs font-semibold" style="color:var(--danger);"></p>
+        <a id="login-open-official" href="https://moodle.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg text-[11px] font-extrabold surface-2">فتح موقع الجامعة الرسمي ↗</a>
       </div>
 
-      <button id="btn-live-login" class="w-full py-3 rounded-xl text-white font-extrabold text-sm active:scale-[0.99] transition" style="background:var(--primary);">دخول ذكي عبر مودل الجامعة</button>
-
-      <div class="flex items-center gap-3 text-[11px] text-muted">
-        <div class="flex-1 h-px" style="background:var(--border);"></div>
-        <span>أو بدون اتصال</span>
-        <div class="flex-1 h-px" style="background:var(--border);"></div>
-      </div>
-
-      <button id="btn-demo-login" class="w-full py-3 rounded-xl surface-2 font-extrabold text-sm active:scale-[0.99] transition">تجربة التطبيق بدون نت (وضع المعاينة)</button>
+      <button id="btn-live-login" class="w-full py-3 rounded-xl text-white font-extrabold text-sm" style="background:var(--primary);">دخول ذكي عبر مودل الجامعة</button>
     </div>
-
-    <p class="text-center text-[11px] text-muted mt-5 leading-relaxed">
-      مستقل ومجاني 100% — غير تابع لشركة Moodle أو لأي جامعة.<br>
-      لأنه من حق كل طالب يكمل تعليمه، مهما كانت ظروفه.
-    </p>
   </div>
 
   <div id="app-shell" class="hidden min-h-screen flex flex-col max-w-2xl mx-auto w-full pb-24">
@@ -196,14 +176,14 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 id="top-title" class="text-base font-extrabold truncate">دراستي</h1>
-          <span id="net-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
+          <span id="net-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
         </div>
         <p id="top-sync-time" class="text-[10px] text-muted truncate mt-0.5">آخر تحديث: الآن</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="quick-font-btn" title="تغيير حجم الخط" class="w-9 h-9 rounded-xl surface-2 flex items-center justify-center text-xs font-extrabold">ع+</button>
-        <button id="quick-theme-btn" title="تغيير المظهر" class="w-9 h-9 rounded-xl surface-2 flex items-center justify-center text-sm">🌙</button>
-        <button id="btn-sync" title="تحديث من مودل" class="h-9 px-3 rounded-xl flex items-center gap-1.5 text-xs font-bold text-white active:scale-95 transition" style="background:var(--primary);">
+        <button id="quick-font-btn" class="w-9 h-9 rounded-xl surface-2 flex items-center justify-center text-xs font-extrabold">ع+</button>
+        <button id="quick-theme-btn" class="w-9 h-9 rounded-xl surface-2 flex items-center justify-center text-sm">🌙</button>
+        <button id="btn-sync" class="h-9 px-3 rounded-xl flex items-center gap-1.5 text-xs font-bold text-white" style="background:var(--primary);">
           <svg id="sync-spinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
@@ -227,30 +207,30 @@
             </div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/15">
-            <a id="dash-open-moodle" href="https://moodle.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white text-blue-700 text-[11px] font-extrabold active:scale-95 transition">فتح مودل الرسمي ↗</a>
-            <button id="btn-text-only-sync" class="px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-[11px] font-bold active:scale-95 transition">⚡ سحب المواد</button>
+            <a id="dash-open-moodle" href="https://moodle.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white text-blue-700 text-[11px] font-extrabold">فتح مودل الرسمي ↗</a>
+            <button id="btn-text-only-sync" class="px-3 py-1.5 rounded-lg bg-white/20 text-[11px] font-bold">⚡ سحب كل البيانات</button>
           </div>
         </div>
 
         <div id="api-status-banner" class="hidden rounded-xl p-3 text-xs leading-relaxed font-semibold" style="background:var(--warning-soft); border:1px solid var(--warning); color:var(--warning);"></div>
 
         <div class="grid grid-cols-3 gap-2">
-          <button onclick="scrollToNearestTask()" class="card p-3 flex flex-col items-center gap-1 text-center active:scale-95 transition"><span class="text-lg">⏰</span><span class="text-[11px] font-bold">أقرب تسليم</span></button>
-          <button onclick="openQuickNoteAction()" class="card p-3 flex flex-col items-center gap-1 text-center active:scale-95 transition"><span class="text-lg">📝</span><span class="text-[11px] font-bold">ملاحظة سريعة</span></button>
-          <button onclick="switchTab('tools', 'compress')" class="card p-3 flex flex-col items-center gap-1 text-center active:scale-95 transition"><span class="text-lg">🗜️</span><span class="text-[11px] font-bold">ضغط صورة واجب</span></button>
+          <button onclick="scrollToNearestTask()" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">⏰</span><span class="text-[11px] font-bold">أقرب تسليم</span></button>
+          <button onclick="openQuickNoteAction()" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">📝</span><span class="text-[11px] font-bold">ملاحظة سريعة</span></button>
+          <button onclick="switchTab('tools', 'compress')" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">🗜️</span><span class="text-[11px] font-bold">ضغط صورة واجب</span></button>
         </div>
 
         <div id="urgent-tasks-section" class="space-y-2">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold">المهام ومواعيد التسليم العاجلة</h3>
-            <span class="text-[10px] text-muted">تذكير محلي بدون نت</span>
+            <span id="tasks-count-pill" class="text-[10px] text-muted"></span>
           </div>
           <div id="dash-tasks-list" class="space-y-2"></div>
         </div>
 
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold">العدّاد التنازلي للامتحانات</h3>
+            <h3 class="text-sm font-extrabold">العدّاد التنازلي للامتحانات والأحداث</h3>
             <button onclick="switchTab('tools', 'exams')" class="text-xs font-bold" style="color:var(--primary);">إدارة</button>
           </div>
           <div id="dash-exams-grid" class="grid grid-cols-2 gap-2"></div>
@@ -263,18 +243,13 @@
           </div>
           <div id="dash-schedule-list" class="space-y-2"></div>
         </div>
-
-        <div class="space-y-2">
-          <h3 class="text-sm font-extrabold">أحدث إشعارات ورسائل مودل</h3>
-          <div id="dash-notifs-list" class="card divide-y" style="--tw-divide-opacity:1;"></div>
-        </div>
       </section>
 
       <section id="tab-courses" class="hidden space-y-3 fade-in">
         <div id="courses-list-wrap" class="space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-extrabold">موادي المسجلة</h2>
-            <span id="courses-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--success-soft); color:var(--success);">محفوظة بدون نت</span>
+            <span id="courses-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--success-soft); color:var(--success);"></span>
           </div>
           <div id="courses-grid" class="space-y-2.5"></div>
         </div>
@@ -292,7 +267,7 @@
             <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface-2">
               <button data-csub="files" class="csub-btn py-2 rounded-lg text-[11px] font-bold">المحتوى والملفات</button>
               <button data-csub="tasks" class="csub-btn py-2 rounded-lg text-[11px] font-bold">الواجبات والدرجات</button>
-              <button data-csub="notes" class="csub-btn py-2 rounded-lg text-[11px] font-bold">ملاحظاتي والمسودات</button>
+              <button data-csub="notes" class="csub-btn py-2 rounded-lg text-[11px] font-bold">ملاحظاتي</button>
             </div>
           </div>
           <div id="csub-files" class="space-y-2"></div>
@@ -303,21 +278,7 @@
                 <h3 class="text-sm font-extrabold">ملاحظاتي ومسودات الواجبات</h3>
                 <span id="cd-note-status" class="text-[10px] font-bold" style="color:var(--success);">حفظ تلقائي بدون نت</span>
               </div>
-              <div class="flex flex-wrap gap-1.5">
-                <button onclick="appendTag('#مهم')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold surface-2">#مهم</button>
-                <button onclick="appendTag('#امتحان_نصفي')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold surface-2">#امتحان_نصفي</button>
-                <button onclick="appendTag('#ملخص')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold surface-2">#ملخص</button>
-                <button onclick="appendTag('#مسودة_واجب')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold surface-2">#مسودة_واجب</button>
-              </div>
-              <textarea id="cd-note-area" rows="6" placeholder="اكتب ملخصاتك، مسودة إجابة الواجب، أو أرقام الصفحات..." class="input-base w-full p-3 text-sm leading-relaxed"></textarea>
-            </div>
-            <div class="card p-4 space-y-3">
-              <h3 class="text-sm font-extrabold">دفتر الأسئلة المعلّقة للدكتور</h3>
-              <div class="flex gap-2">
-                <input id="cd-q-input" type="text" placeholder="اكتب سؤالاً لتسأله عند عودة النت..." class="input-base flex-1 px-3 py-2 text-xs">
-                <button id="cd-q-add" class="px-3 py-2 rounded-xl text-xs font-bold text-white shrink-0" style="background:var(--primary);">إضافة</button>
-              </div>
-              <div id="cd-q-list" class="space-y-1.5"></div>
+              <textarea id="cd-note-area" rows="6" placeholder="اكتب ملخصاتك..." class="input-base w-full p-3 text-sm"></textarea>
             </div>
           </div>
         </div>
@@ -328,185 +289,58 @@
           <button data-tool="compress" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">🗜️ ضغط الصور</button>
           <button data-tool="gpa" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">📊 حاسبة المعدل</button>
           <button data-tool="exams" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">⏳ الامتحانات</button>
-          <button data-tool="study" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">🧠 مراجعة وبومودورو</button>
-          <button data-tool="search" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">🔍 بحث شامل</button>
-          <button data-tool="excuse" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">📄 تقرير عذر</button>
+          <button data-tool="study" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">🧠 بومودورو</button>
         </div>
-        <div id="tool-compress" class="card p-4 space-y-3.5">
-          <div>
-            <h3 class="text-sm font-extrabold">ضغط وتصغير صور الواجبات قبل الرفع</h3>
-            <p class="text-[11px] text-muted mt-0.5 leading-relaxed">يحوّل صور الدفتر الثقيلة (3-5 MB) إلى حجم خفيف جداً (~250 KB) لتنرفع بسرعة على النت الضعيف.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="comp-label" type="text" placeholder="اسم المادة/الواجب (مثال: واجب_برمجة)" class="input-base px-3 py-2 text-xs">
-            <div class="flex items-center gap-2 surface-2 px-3 py-2 rounded-xl">
-              <span class="text-[11px] font-bold shrink-0">الجودة: <span id="comp-q-val">60</span>%</span>
-              <input id="comp-quality" type="range" min="20" max="90" value="60" class="w-full accent-blue-600">
-            </div>
-          </div>
-          <label class="block w-full py-5 border-2 border-dashed rounded-2xl text-center cursor-pointer transition" style="border-color:var(--border);">
+        <div id="tool-compress" class="card p-4 space-y-3">
+          <h3 class="text-sm font-extrabold">ضغط وتصغير صور الواجبات</h3>
+          <input id="comp-quality" type="range" min="20" max="90" value="60" class="w-full accent-blue-600">
+          <label class="block w-full py-5 border-2 border-dashed rounded-2xl text-center cursor-pointer" style="border-color:var(--border);">
             <input id="comp-file-input" type="file" accept="image/*" class="hidden">
-            <span class="text-2xl block mb-1">📷</span>
-            <span class="text-xs font-extrabold block">اضغط هنا لاختيار صورة أو تصوير الواجب</span>
-            <span class="text-[10px] text-muted">تتم المعالجة على جوالك 100% بدون نت</span>
+            <span class="text-xs font-extrabold">اضغط لاختيار صورة الواجب</span>
           </label>
-          <div id="comp-result-box" class="hidden space-y-3">
-            <div class="grid grid-cols-2 gap-2 text-center">
-              <div class="p-2.5 rounded-xl surface-2"><p class="text-[10px] text-muted">الحجم الأصلي</p><p id="comp-before" class="text-sm font-extrabold">--</p></div>
-              <div class="p-2.5 rounded-xl" style="background:var(--success-soft);"><p class="text-[10px]" style="color:var(--success);">بعد الضغط</p><p id="comp-after" class="text-sm font-extrabold" style="color:var(--success);">--</p></div>
-            </div>
-            <img id="comp-preview" class="w-full max-h-56 object-contain rounded-xl border" style="border-color:var(--border);" alt="معاينة الصورة المضغوطة">
-            <a id="comp-download" class="block w-full py-3 rounded-xl text-center text-white text-xs font-extrabold" style="background:var(--primary);">تحميل الصورة الجاهزة للرفع على مودل</a>
+          <div id="comp-result-box" class="hidden space-y-2">
+            <p class="text-xs text-center"><span id="comp-before"></span> ← <b id="comp-after" style="color:var(--success);"></b></p>
+            <img id="comp-preview" class="w-full max-h-48 object-contain rounded-xl">
+            <a id="comp-download" class="block w-full py-2.5 rounded-xl text-center text-white text-xs font-extrabold" style="background:var(--primary);">تحميل الصورة</a>
           </div>
         </div>
-        <div id="tool-gpa" class="hidden card p-4 space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold">حاسبة المعدل الفصلي والتراكمي</h3>
-            <select id="gpa-scale" class="input-base px-2.5 py-1 text-[11px] font-bold">
-              <option value="100">نظام مئوي (100%)</option>
-              <option value="4">نظام نقاط (4.0)</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-2 p-3 rounded-xl surface-2">
-            <div><label class="block text-[10px] text-muted mb-1">المعدل التراكمي السابق</label><input id="gpa-prev-val" type="number" step="0.01" class="input-base w-full px-2.5 py-1.5 text-sm font-bold"></div>
-            <div><label class="block text-[10px] text-muted mb-1">الساعات المقطوعة السابقة</label><input id="gpa-prev-hrs" type="number" class="input-base w-full px-2.5 py-1.5 text-sm font-bold"></div>
-          </div>
+        <div id="tool-gpa" class="hidden card p-4 space-y-3">
+          <h3 class="text-sm font-extrabold">حاسبة المعدل</h3>
           <div id="gpa-rows" class="space-y-2"></div>
           <button id="gpa-add-btn" class="w-full py-2 rounded-xl surface-2 text-xs font-extrabold">+ إضافة مادة</button>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t" style="border-color:var(--border);">
-            <div class="p-3 rounded-xl text-center" style="background:var(--primary-soft);"><p class="text-[10px] font-bold" style="color:var(--primary);">المعدل الفصلي</p><p id="gpa-sem-out" class="text-lg font-extrabold" style="color:var(--primary);">0.00</p></div>
-            <div class="p-3 rounded-xl text-center" style="background:var(--success-soft);"><p class="text-[10px] font-bold" style="color:var(--success);">التراكمي الجديد</p><p id="gpa-cum-out" class="text-lg font-extrabold" style="color:var(--success);">0.00</p></div>
-          </div>
+          <div class="p-3 rounded-xl text-center" style="background:var(--success-soft);"><p id="gpa-sem-out" class="text-lg font-extrabold" style="color:var(--success);">0.00</p></div>
         </div>
         <div id="tool-exams" class="hidden space-y-3">
-          <div class="card p-4 space-y-2.5">
-            <h3 class="text-sm font-extrabold">إضافة امتحان للعدّاد التنازلي</h3>
-            <input id="exam-title-in" type="text" placeholder="مثال: نصفي شبكات الحاسوب" class="input-base w-full px-3 py-2 text-xs">
+          <div class="card p-4 space-y-2">
+            <h3 class="text-sm font-extrabold">إضافة امتحان</h3>
+            <input id="exam-title-in" type="text" placeholder="اسم الامتحان" class="input-base w-full px-3 py-2 text-xs">
             <input id="exam-date-in" type="datetime-local" class="input-base w-full px-3 py-2 text-xs">
-            <button id="exam-add-btn" class="w-full py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">حفظ الامتحان</button>
+            <button id="exam-add-btn" class="w-full py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">حفظ</button>
           </div>
           <div id="exams-manage-list" class="space-y-2"></div>
         </div>
-        <div id="tool-study" class="hidden space-y-3">
-          <div class="card p-4 text-center space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold">مؤقت بومودورو للتركيز</h3>
-              <div class="flex gap-1">
-                <button onclick="setPomodoro(25)" class="px-2 py-1 rounded-lg text-[10px] font-bold surface-2">25 د دراسة</button>
-                <button onclick="setPomodoro(5)" class="px-2 py-1 rounded-lg text-[10px] font-bold surface-2">5 د راحة</button>
-              </div>
-            </div>
-            <div id="pomo-display" class="text-4xl font-extrabold tracking-widest py-2">25:00</div>
-            <div class="flex justify-center gap-2">
-              <button id="pomo-toggle" class="px-6 py-2 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">ابدأ</button>
-              <button id="pomo-reset" class="px-4 py-2 rounded-xl surface-2 text-xs font-bold">إعادة</button>
-            </div>
-          </div>
-          <div class="card p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold">بطاقات المراجعة السريعة</h3>
-              <span id="fc-counter" class="text-[10px] font-bold text-muted">1 / 2</span>
-            </div>
-            <div class="flashcard-wrap">
-              <div id="fc-inner" class="flashcard-inner">
-                <div class="flashcard-face surface-2"><span class="text-[10px] text-muted mb-1">السؤال (اضغط لقلب البطاقة)</span><p id="fc-front" class="text-sm font-extrabold leading-relaxed"></p></div>
-                <div class="flashcard-face flashcard-back"><span class="text-[10px] font-bold mb-1" style="color:var(--success);">الإجابة</span><p id="fc-back" class="text-sm font-bold leading-relaxed"></p></div>
-              </div>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <button id="fc-prev" class="flex-1 py-2 rounded-xl surface-2 text-xs font-bold">السابقة</button>
-              <button id="fc-next" class="flex-1 py-2 rounded-xl surface-2 text-xs font-bold">التالية</button>
-            </div>
-            <div class="pt-2 border-t space-y-2" style="border-color:var(--border);">
-              <input id="fc-new-q" type="text" placeholder="أضف سؤالاً جديداً للمراجعة..." class="input-base w-full px-3 py-2 text-xs">
-              <input id="fc-new-a" type="text" placeholder="الإجابة المختصرة..." class="input-base w-full px-3 py-2 text-xs">
-              <button id="fc-add-btn" class="w-full py-2 rounded-xl text-white text-xs font-bold" style="background:var(--primary);">إضافة بطاقة</button>
-            </div>
-          </div>
-        </div>
-        <div id="tool-search" class="hidden space-y-3">
-          <div class="card p-4 space-y-2">
-            <h3 class="text-sm font-extrabold">بحث شامل بكل المحفوظ بدون نت</h3>
-            <input id="global-search-in" type="search" placeholder="ابحث باسم مادة، واجب، ملف، وسم #مهم، أو ملاحظة..." class="input-base w-full px-3.5 py-2.5 text-sm">
-          </div>
-          <div id="global-search-out" class="space-y-2"></div>
-        </div>
-        <div id="tool-excuse" class="hidden card p-4 space-y-3">
-          <div>
-            <h3 class="text-sm font-extrabold">بطاقة حالة الطالب (تقرير عذر جاهز للأستاذ)</h3>
-            <p class="text-[11px] text-muted mt-0.5">يولّد رسالة احترافية موثّقة من سجل المحاولات لتبعتها للدكتور عند انقطاع النت أو الكهرباء.</p>
-          </div>
-          <input id="excuse-course" type="text" placeholder="اسم المادة" class="input-base w-full px-3 py-2 text-xs">
-          <select id="excuse-lang" class="input-base w-full px-3 py-2 text-xs font-bold">
-            <option value="ar">باللغة العربية</option>
-            <option value="en">English</option>
-          </select>
-          <button id="excuse-gen-btn" class="w-full py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">توليد الرسالة</button>
-          <textarea id="excuse-output" rows="6" readonly class="input-base w-full p-3 text-xs leading-relaxed"></textarea>
-          <button id="excuse-copy-btn" class="w-full py-2.5 rounded-xl surface-2 text-xs font-extrabold">نسخ الرسالة</button>
+        <div id="tool-study" class="hidden card p-4 text-center space-y-3">
+          <h3 class="text-sm font-extrabold">مؤقت بومودورو</h3>
+          <div id="pomo-display" class="text-4xl font-extrabold py-2">25:00</div>
+          <button id="pomo-toggle" class="px-6 py-2 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">ابدأ</button>
         </div>
       </section>
 
       <section id="tab-settings" class="hidden space-y-3 fade-in">
-        <div class="card p-4 space-y-4">
-          <div>
-            <h3 class="text-sm font-extrabold mb-2">المظهر وتوفير البطارية</h3>
-            <div class="grid grid-cols-3 gap-2">
-              <button data-settheme="light" class="theme-opt py-2.5 rounded-xl text-xs font-bold surface-2">☀️ نهاري</button>
-              <button data-settheme="dark" class="theme-opt py-2.5 rounded-xl text-xs font-bold surface-2">🌙 ليلي</button>
-              <button data-settheme="amoled" class="theme-opt py-2.5 rounded-xl text-xs font-bold surface-2">🔋 AMOLED</button>
-            </div>
-          </div>
-          <div>
-            <h3 class="text-sm font-extrabold mb-2">حجم الخط</h3>
-            <div class="grid grid-cols-3 gap-2">
-              <button data-setfont="sm" class="font-opt py-2 rounded-xl text-xs font-bold surface-2">صغير</button>
-              <button data-setfont="md" class="font-opt py-2 rounded-xl text-xs font-bold surface-2">عادي</button>
-              <button data-setfont="lg" class="font-opt py-2 rounded-xl text-xs font-bold surface-2">كبير</button>
-            </div>
-          </div>
-        </div>
-        <div class="card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold">مُنظّف الذاكرة الذكي</h3>
-            <span id="storage-total" class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg surface-2">0 KB</span>
-          </div>
-          <div id="storage-breakdown" class="space-y-1.5 text-xs text-muted"></div>
-          <button id="btn-clean-cache" class="w-full py-2.5 rounded-xl surface-2 text-xs font-extrabold">🧹 مسح الملفات المؤقتة فقط</button>
-        </div>
         <div class="card p-4 space-y-2.5">
-          <h3 class="text-sm font-extrabold">سجل الاتصال المفهوم</h3>
-          <div id="conn-log-list" class="space-y-1.5 max-h-40 overflow-y-auto text-[11px]"></div>
+          <h3 class="text-sm font-extrabold">سجل الاتصال والمزامنة</h3>
+          <div id="conn-log-list" class="space-y-1.5 max-h-56 overflow-y-auto text-[11px]"></div>
         </div>
-        <div class="card p-4 space-y-2.5">
-          <h3 class="text-sm font-extrabold">نسخة احتياطية لملاحظاتك ومعدلك</h3>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-export-backup" class="py-2.5 rounded-xl surface-2 text-xs font-extrabold">⬇️ تصدير (.json)</button>
-            <label class="py-2.5 rounded-xl surface-2 text-xs font-extrabold text-center cursor-pointer">⬆️ استيراد ملف<input id="import-backup-input" type="file" accept=".json" class="hidden"></label>
-          </div>
-        </div>
-        <button id="btn-logout-wipe" class="w-full py-3.5 rounded-2xl text-white text-sm font-extrabold shadow-sm" style="background:var(--danger);">تسجيل الخروج ومسح جميع البيانات من الجوال</button>
+        <button id="btn-logout-wipe" class="w-full py-3.5 rounded-2xl text-white text-sm font-extrabold" style="background:var(--danger);">تسجيل الخروج ومسح البيانات</button>
       </section>
     </main>
 
     <nav class="fixed bottom-0 left-0 right-0 z-40 safe-bottom" style="background:var(--surface); border-top:1px solid var(--border);">
       <div class="max-w-2xl mx-auto grid grid-cols-4">
-        <button data-tab="dashboard" class="bnav-btn py-2.5 flex flex-col items-center gap-0.5 font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          <span class="text-[11px]">الرئيسية</span>
-        </button>
-        <button data-tab="courses" class="bnav-btn py-2.5 flex flex-col items-center gap-0.5 font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          <span class="text-[11px]">المواد</span>
-        </button>
-        <button data-tab="tools" class="bnav-btn py-2.5 flex flex-col items-center gap-0.5 font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
-          <span class="text-[11px]">الأدوات</span>
-        </button>
-        <button data-tab="settings" class="bnav-btn py-2.5 flex flex-col items-center gap-0.5 font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span class="text-[11px]">الإعدادات</span>
-        </button>
+        <button data-tab="dashboard" class="bnav-btn py-2.5 flex flex-col items-center gap-0.5 font-bold"><span class="text-xs">الرئيسية</span></button>
+        <button data-tab="courses" class="bnav-btn py-2.5 flex flex-col items-center gap-0.5 font-bold"><span class="text-xs">المواد</span></button>
+        <button data-tab="tools" class="bnav-btn py-2.5 flex flex-col items-center gap-0.5 font-bold"><span class="text-xs">الأدوات</span></button>
+        <button data-tab="settings" class="bnav-btn py-2.5 flex flex-col items-center gap-0.5 font-bold"><span class="text-xs">الإعدادات</span></button>
       </div>
     </nav>
   </div>
@@ -517,589 +351,284 @@
       PREFS: 'dirasati_v2_prefs',
       COURSES: 'dirasati_v3_real_courses',
       NOTES: 'dirasati_v2_notes',
-      QUESTIONS: 'dirasati_v2_questions',
       ABSENCE: 'dirasati_v2_absence',
       GPA: 'dirasati_v2_gpa',
       EXAMS: 'dirasati_v2_exams',
-      FLASHCARDS: 'dirasati_v2_flashcards',
       LOG: 'dirasati_v2_conn_log',
-      CACHE: 'dirasati_v2_file_cache',
       SYNC: 'dirasati_v2_last_sync'
     };
 
-    const SAMPLE_COURSES = [
-      {
-        id: 'c1', code: 'CSCI 3301', name: 'هندسة البرمجيات (معاينة)', instructor: 'د. محمد أبو عودة',
-        cachedSize: '1.4 MB', grade: '91 / 100', time: 'الأحد والثلاثاء • 10:00 ص',
-        files: [{ name: 'محاضرة 1 - دورة حياة البرمجيات.pdf', sizeMB: 1.2, progress: 100 }],
-        tasks: [{ id: 't1', title: 'تسليم مخطط Use Case للمشروع', dueHours: 2, status: 'غير مسلّم', url: 'https://moodle.ucas.edu.ps' }]
-      },
-      {
-        id: 'c2', code: 'CSCI 3305', name: 'شبكات الحاسوب (معاينة)', instructor: 'د. سائد المصري',
-        cachedSize: '2.1 MB', grade: '86 / 100', time: 'الإثنين والأربعاء • 12:00 ظ',
-        files: [{ name: 'الفصل الثالث - TCP و UDP.pdf', sizeMB: 3.1, progress: 100 }],
-        tasks: [{ id: 't3', title: 'واجب عنونة الشبكات Subnetting', dueHours: 20, status: 'غير مسلّم', url: 'https://moodle.ucas.edu.ps' }]
-      }
-    ];
-
-    const SAMPLE_NOTIFS = [
-      { title: 'اضغط على زر "تحديث" بالأعلى لسحب أحدث البيانات من مودل الجامعة.', course: 'دراستي', time: 'الآن' }
-    ];
-
     let activeCourseId = null;
-    let examTimer = null;
-    let pomoTimer = null;
-    let pomoSeconds = 25 * 60;
-    let pomoRunning = false;
-    let fcIndex = 0;
-
+    let pomoTimer = null, pomoSeconds = 25 * 60, pomoRunning = false;
     const $ = id => document.getElementById(id);
+    const getJSON = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+    const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-    function getJSON(key, fallback) {
-      try { const val = localStorage.getItem(key); return val ? JSON.parse(val) : fallback; }
-      catch { return fallback; }
-    }
-    function setJSON(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-    }
-
-    function getActiveCourses() {
-      const s = getJSON(STORE.SESSION, {});
-      if (s.mode === 'live') return getJSON(STORE.COURSES, []);
-      return SAMPLE_COURSES;
-    }
-
-    let toastTimer = null;
     function toast(msg) {
-      const box = $('toast'), txt = $('toast-text');
-      if (!box || !txt) return;
-      txt.textContent = msg; box.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+      $('toast-text').textContent = msg; $('toast').classList.remove('hidden');
+      setTimeout(() => $('toast').classList.add('hidden'), 2800);
     }
-
-    function showConfirm(title, desc, onOk) {
-      $('confirm-title').textContent = title;
-      $('confirm-desc').textContent = desc;
-      const modal = $('confirm-modal');
-      modal.classList.remove('hidden'); modal.classList.add('flex');
-      const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
-      $('confirm-cancel').onclick = close;
-      $('confirm-ok').onclick = () => { close(); if (onOk) onOk(); };
-    }
-
     function addConnLog(message) {
       const logs = getJSON(STORE.LOG, []);
       logs.unshift({ time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }), message });
-      setJSON(STORE.LOG, logs.slice(0, 25));
+      setJSON(STORE.LOG, logs.slice(0, 30));
     }
-
     function updateNetUI() {
-      const pill = $('net-pill'); if (!pill) return;
-      if (navigator.onLine) {
-        pill.style.background = 'var(--success-soft)'; pill.style.color = 'var(--success)'; pill.textContent = 'متصل';
-      } else {
-        pill.style.background = 'var(--warning-soft)'; pill.style.color = 'var(--warning)'; pill.textContent = 'بدون نت';
-      }
+      const p = $('net-pill'); if (!p) return;
+      p.style.background = navigator.onLine ? 'var(--success-soft)' : 'var(--warning-soft)';
+      p.style.color = navigator.onLine ? 'var(--success)' : 'var(--warning)';
+      p.textContent = navigator.onLine ? 'متصل' : 'بدون نت';
     }
-    window.addEventListener('online', updateNetUI);
-    window.addEventListener('offline', updateNetUI);
+    window.addEventListener('online', updateNetUI); window.addEventListener('offline', updateNetUI);
 
     function applyPrefs() {
       const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' });
       document.documentElement.setAttribute('data-theme', p.theme || 'dark');
       document.documentElement.setAttribute('data-font', p.font || 'md');
-      document.querySelectorAll('.theme-opt').forEach(b => {
-        const a = b.dataset.settheme === (p.theme || 'dark');
-        b.style.background = a ? 'var(--primary)' : 'var(--surface-2)'; b.style.color = a ? '#fff' : 'var(--text)';
-      });
-      document.querySelectorAll('.font-opt').forEach(b => {
-        const a = b.dataset.setfont === (p.font || 'md');
-        b.style.background = a ? 'var(--primary)' : 'var(--surface-2)'; b.style.color = a ? '#fff' : 'var(--text)';
-      });
-      const qb = $('quick-theme-btn');
-      if (qb) qb.textContent = p.theme === 'light' ? '☀️' : p.theme === 'amoled' ? '🔋' : '🌙';
     }
-
-    document.querySelectorAll('.theme-opt').forEach(b => b.onclick = () => { const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' }); p.theme = b.dataset.settheme; setJSON(STORE.PREFS, p); applyPrefs(); });
-    document.querySelectorAll('.font-opt').forEach(b => b.onclick = () => { const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' }); p.font = b.dataset.setfont; setJSON(STORE.PREFS, p); applyPrefs(); });
     $('quick-theme-btn').onclick = () => { const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' }); const o = ['dark', 'amoled', 'light']; p.theme = o[(o.indexOf(p.theme || 'dark') + 1) % o.length]; setJSON(STORE.PREFS, p); applyPrefs(); };
     $('quick-font-btn').onclick = () => { const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' }); const o = ['sm', 'md', 'lg']; p.font = o[(o.indexOf(p.font || 'md') + 1) % o.length]; setJSON(STORE.PREFS, p); applyPrefs(); };
 
-    function seedDefaults() {
-      if (!getJSON(STORE.GPA, null)) setJSON(STORE.GPA, { scale: '100', prevVal: 0, prevHrs: 0, rows: [] });
-      if (!getJSON(STORE.EXAMS, null)) setJSON(STORE.EXAMS, []);
-      if (!getJSON(STORE.FLASHCARDS, null)) setJSON(STORE.FLASHCARDS, [
-        { q: 'ما الفرق بين TCP و UDP؟', a: 'TCP موثوق ويضمن وصول البيانات بالترتيب، بينما UDP أسرع لكنه غير موثوق.' },
-        { q: 'ما هو نموذج Agile؟', a: 'منهجية تطوير برمجيات مرنة تعتمد على التسليم السريع والمتكرر (Sprints).' }
-      ]);
-    }
-
-    function getSelectedUniUrl() {
-      const val = $('login-uni').value;
-      return (val === 'custom' ? $('login-custom-url').value.trim() : val).replace(/\/$/, '');
-    }
-
-    $('login-uni').onchange = e => {
-      $('custom-url-box').classList.toggle('hidden', e.target.value !== 'custom');
-      $('conn-test-status').classList.add('hidden');
-      const u = getSelectedUniUrl(); if (u) $('login-open-official').href = u;
-    };
-
-    async function smartFetch(url, timeoutMs = 10000, maxRetries = 2, options = {}) {
+    async function smartFetch(url, timeoutMs = 12000, maxRetries = 2, options = {}) {
       let lastErr = null;
-      for (let attempt = 1; attempt <= maxRetries; attempt++) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-        try {
-          const res = await fetch(url, { ...options, signal: ctrl.signal });
-          clearTimeout(timer); return res;
-        } catch (err) {
-          clearTimeout(timer); lastErr = err;
-          if (attempt < maxRetries) await new Promise(r => setTimeout(r, 700 * attempt));
-        }
+      for (let i = 1; i <= maxRetries; i++) {
+        const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeoutMs);
+        try { const res = await fetch(url, { ...options, signal: ctrl.signal }); clearTimeout(t); return res; }
+        catch (e) { clearTimeout(t); lastErr = e; if (i < maxRetries) await new Promise(r => setTimeout(r, 700 * i)); }
       }
       throw lastErr;
     }
 
-    /* ====== REAL MOODLE DATA FETCHER ====== */
     async function fetchRealMoodleData(silent = false) {
       const s = getJSON(STORE.SESSION, null);
       const banner = $('api-status-banner');
-      if (!s || s.mode !== 'live' || !s.token || !s.url) return;
-
-      if (!navigator.onLine) {
-        if (!silent) toast('أنت بدون نت — عرض آخر نسخة محفوظة');
-        return;
-      }
-
+      if (!s || !s.token || !s.url) return;
+      if (!navigator.onLine) { if (!silent) toast('أنت بدون نت'); return; }
       if (!silent) $('sync-spinner').classList.add('spinning');
+
       try {
-        // 1. جلب بيانات الطالب (الاسم الكامل + userid)
-        const infoUrl = `${s.url}/webservice/rest/server.php?wstoken=${encodeURIComponent(s.token)}&wsfunction=core_webservice_get_site_info&moodlewsrestformat=json`;
-        const infoRes = await smartFetch(infoUrl, 12000, 2);
-        const info = await infoRes.json();
+        const base = `${s.url}/webservice/rest/server.php?wstoken=${encodeURIComponent(s.token)}&moodlewsrestformat=json`;
+        const info = await (await smartFetch(`${base}&wsfunction=core_webservice_get_site_info`)).json();
+        if (info && info.exception) throw new Error(info.message || info.errorcode);
+        s.name = info.fullname || s.name; s.userid = info.userid; setJSON(STORE.SESSION, s);
 
-        if (info && info.exception) {
-          throw new Error(info.errorcode || info.message || 'API Restricted');
-        }
+        const coursesData = await (await smartFetch(`${base}&wsfunction=core_enrol_get_users_courses&userid=${info.userid}`)).json();
 
-        if (info && info.userid) {
-          s.name = info.fullname || s.name;
-          s.userid = info.userid;
-          setJSON(STORE.SESSION, s);
-
-          // 2. جلب المواد المسجلة الحقيقية
-          const cUrl = `${s.url}/webservice/rest/server.php?wstoken=${encodeURIComponent(s.token)}&wsfunction=core_enrol_get_users_courses&userid=${encodeURIComponent(info.userid)}&moodlewsrestformat=json`;
-          const cRes = await smartFetch(cUrl, 12000, 2);
-          const coursesData = await cRes.json();
-
-          if (Array.isArray(coursesData)) {
-            const mapped = coursesData.map(c => ({
-              id: String(c.id),
-              code: c.shortname || `ID-${c.id}`,
-              name: c.fullname || c.displayname || 'مادة دراسية',
-              instructor: 'مودل الجامعة',
-              cachedSize: 'مباشر',
-              grade: '--',
-              time: c.progress != null ? `الإنجاز: ${Math.round(c.progress)}%` : 'مسجل لهذا الفصل',
-              url: `${s.url}/course/view.php?id=${c.id}`,
-              files: [],
-              tasks: []
-            }));
-            setJSON(STORE.COURSES, mapped);
-            setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
-            banner.classList.add('hidden');
-            addConnLog(`تم سحب ${mapped.length} مادة حقيقية بنجاح من مودل الجامعة.`);
-            if (!silent) toast(`تم تحديث ${mapped.length} مادة حقيقية ✓`);
+        // الواجبات
+        let assignMap = {};
+        try {
+          const aRes = await (await smartFetch(`${base}&wsfunction=mod_assign_get_assignments`, 12000, 1)).json();
+          if (aRes && Array.isArray(aRes.courses)) {
+            aRes.courses.forEach(ac => {
+              assignMap[String(ac.id)] = (ac.assignments || []).map(a => {
+                const dueMs = (a.duedate || 0) * 1000;
+                const hrs = dueMs > 0 ? Math.round((dueMs - Date.now()) / 3600000) : null;
+                return {
+                  id: String(a.id),
+                  title: a.name || 'واجب',
+                  dueHours: hrs,
+                  status: dueMs > 0 ? (hrs < 0 ? 'انتهى الموعد' : (hrs >= 24 ? `متبقي ${Math.ceil(hrs/24)} يوم` : `متبقي ${hrs} ساعة`)) : 'مفتوح',
+                  url: `${s.url}/mod/assign/view.php?id=${a.cmid || ''}`
+                };
+              });
+            });
           }
+          addConnLog('تم سحب الواجبات.');
+        } catch (e) { addConnLog('تنبيه واجبات: ' + e.message); }
+
+        // التقويم / الامتحانات
+        try {
+          const cal = await (await smartFetch(`${base}&wsfunction=core_calendar_get_calendar_upcoming_view`, 10000, 1)).json();
+          if (cal && Array.isArray(cal.events) && cal.events.length) {
+            const evs = cal.events.map(ev => ({ id: 'ev' + ev.id, title: ev.name, date: new Date(ev.timestart * 1000).toISOString() }));
+            setJSON(STORE.EXAMS, evs);
+          }
+        } catch (e) {}
+
+        // الملفات والدرجات لكل مادة
+        if (Array.isArray(coursesData)) {
+          const mapped = await Promise.all(coursesData.map(async c => {
+            let files = [], gradeStr = '--';
+            try {
+              const secs = await (await smartFetch(`${base}&wsfunction=core_course_get_contents&courseid=${c.id}`, 10000, 1)).json();
+              if (Array.isArray(secs)) {
+                secs.forEach(sec => (sec.modules || []).forEach(mod => {
+                  (mod.contents || []).forEach(f => {
+                    if (f.fileurl) {
+                      const sep = f.fileurl.includes('?') ? '&' : '?';
+                      files.push({
+                        name: f.filename || mod.name || 'ملف',
+                        section: sec.name || '',
+                        sizeMB: f.filesize ? (f.filesize / 1048576).toFixed(2) : '0.1',
+                        url: `${f.fileurl}${sep}token=${encodeURIComponent(s.token)}`
+                      });
+                    }
+                  });
+                }));
+              }
+            } catch (e) {}
+            try {
+              const gr = await (await smartFetch(`${base}&wsfunction=gradereport_user_get_grade_items&courseid=${c.id}&userid=${info.userid}`, 10000, 1)).json();
+              if (gr && gr.usergrades && gr.usergrades[0] && Array.isArray(gr.usergrades[0].gradeitems)) {
+                const totalItem = gr.usergrades[0].gradeitems.find(x => x.itemtype === 'course');
+                if (totalItem && totalItem.gradeformatted && totalItem.gradeformatted !== '-') gradeStr = totalItem.gradeformatted.replace(/<[^>]+>/g, '');
+              }
+            } catch (e) {}
+            return {
+              id: String(c.id), code: c.shortname || `ID-${c.id}`, name: c.fullname || 'مادة',
+              instructor: 'مودل الجامعة', grade: gradeStr,
+              url: `${s.url}/course/view.php?id=${c.id}`,
+              files, tasks: assignMap[String(c.id)] || []
+            };
+          }));
+          setJSON(STORE.COURSES, mapped);
+          setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
+          banner.classList.add('hidden');
+          const totalFiles = mapped.reduce((n, x) => n + x.files.length, 0);
+          const totalTasks = mapped.reduce((n, x) => n + x.tasks.length, 0);
+          addConnLog(`تم سحب ${mapped.length} مادة، ${totalFiles} ملف، ${totalTasks} واجب.`);
+          if (!silent) toast(`تم تحديث ${mapped.length} مادة، ${totalFiles} ملف، ${totalTasks} واجب ✓`);
         }
       } catch (err) {
-        const msg = err && err.message ? err.message : 'تعذر الوصول للـ API';
-        banner.classList.remove('hidden');
-        banner.innerHTML = `إدارة مودل الجامعة تقيّد سحب المواد عبر الـ API (${msg}). تم إخفاء المواد الوهمية — اضغط <b>"فتح مودل الرسمي ↗"</b> بالأعلى لرؤية موادك وواجباتك الحقيقية، مع بقاء كل أدوات دراستي شغالة بدون نت.`;
-        addConnLog(`تنبيه API: ${msg}`);
-        if (!silent) toast('الجامعة تقيّد سحب المواد — استخدم زر فتح مودل الرسمي');
+        banner.classList.remove('hidden'); banner.textContent = 'تنبيه: ' + err.message;
+        addConnLog('خطأ سحب: ' + err.message);
       } finally {
         $('sync-spinner').classList.remove('spinning');
-        renderDashboard();
-        renderCourses();
+        renderDashboard(); renderCourses();
       }
     }
 
-    $('btn-test-conn').onclick = async () => {
-      const url = getSelectedUniUrl(), box = $('conn-test-status');
-      if (!url) return;
-      box.classList.remove('hidden'); box.style.background = 'var(--primary-soft)'; box.style.color = 'var(--primary)';
-      box.textContent = 'جاري فحص اتصال سيرفر الجامعة...';
-      try {
-        const start = Date.now();
-        await smartFetch(`${url}/login/token.php`, 8000, 1);
-        const ms = Date.now() - start;
-        box.style.background = 'var(--success-soft)'; box.style.color = 'var(--success)';
-        box.textContent = `السيرفر مستجيب وجاهز (${ms}ms) ✓`;
-      } catch {
-        box.style.background = 'var(--danger-soft)'; box.style.color = 'var(--danger)';
-        box.textContent = 'تعذر الاتصال من المتصفح (يعمل داخل APK أو عبر فتح الموقع الرسمي).';
-      }
-    };
-
-    async function doLiveLogin() {
-      const url = getSelectedUniUrl();
-      const user = $('login-user').value.trim();
-      const pass = $('login-pass').value;
-
-      if (!url || !user || !pass) {
-        $('login-err').classList.remove('hidden');
-        $('login-err-msg').textContent = 'يرجى إدخال رابط الجامعة والرقم الجامعي وكلمة المرور.';
-        return;
-      }
-      $('login-open-official').href = url;
-      $('login-err').classList.add('hidden');
-      $('btn-live-login').disabled = true;
-      $('btn-live-login').textContent = 'جاري تسجيل الدخول...';
-
-      const bodyStr = `username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}&service=moodle_mobile_app`;
+    $('btn-live-login').onclick = async () => {
+      const url = ($('login-uni').value === 'custom' ? $('login-custom-url').value.trim() : $('login-uni').value).replace(/\/$/, '');
+      const user = $('login-user').value.trim(), pass = $('login-pass').value;
+      if (!url || !user || !pass) return;
+      $('btn-live-login').disabled = true; $('btn-live-login').textContent = 'جاري الدخول...';
       try {
         const res = await smartFetch(`${url}/login/token.php`, 10000, 2, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: bodyStr
+          method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}&service=moodle_mobile_app`
         });
         const data = await res.json();
-        $('login-pass').value = '';
         if (data && data.token) {
           setJSON(STORE.SESSION, { mode: 'live', name: user, uni: $('login-uni').selectedOptions[0].text, url, token: data.token });
-          setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
-          addConnLog('تم تسجيل الدخول بنجاح وجلب التوكن.');
           enterApp();
         } else {
-          $('login-err').classList.remove('hidden');
-          $('login-err-msg').textContent = (data && data.error) || 'بيانات الدخول غير صحيحة.';
+          $('login-err').classList.remove('hidden'); $('login-err-msg').textContent = data.error || 'بيانات خاطئة';
         }
-      } catch {
-        $('login-pass').value = '';
-        $('login-err').classList.remove('hidden');
-        $('login-err-msg').textContent = 'تعذر الاتصال المباشر. يمكنك فتح موقع الجامعة الرسمي أو الدخول بوضع المعاينة.';
-      } finally {
-        $('btn-live-login').disabled = false;
-        $('btn-live-login').textContent = 'دخول ذكي عبر مودل الجامعة';
-      }
-    }
-    $('btn-live-login').onclick = doLiveLogin;
-    $('login-retry').onclick = doLiveLogin;
-
-    $('btn-demo-login').onclick = () => {
-      setJSON(STORE.SESSION, { mode: 'demo', name: 'طالب غزة (معاينة)', uni: 'الكلية الجامعية للعلوم التطبيقية (UCAS)', url: 'https://moodle.ucas.edu.ps' });
-      setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
-      enterApp();
-      toast('أهلاً بك في وضع المعاينة');
+      } catch { $('login-err').classList.remove('hidden'); $('login-err-msg').textContent = 'تعذر الاتصال بالسيرفر'; }
+      finally { $('btn-live-login').disabled = false; $('btn-live-login').textContent = 'دخول ذكي عبر مودل الجامعة'; }
     };
 
-    function switchTab(tab, subTool) {
+    function switchTab(tab, sub) {
       ['dashboard', 'courses', 'tools', 'settings'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.bnav-btn').forEach(b => b.style.color = b.dataset.tab === tab ? 'var(--primary)' : 'var(--text-muted)');
-      const titles = { dashboard: 'دراستي', courses: 'المواد الدراسية', tools: 'الأدوات', settings: 'الإعدادات' };
-      $('top-title').textContent = titles[tab];
-      if (tab === 'tools' && subTool) switchTool(subTool);
-      if (tab === 'settings') { renderStorageBreakdown(); renderConnLog(); }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'tools' && sub) switchTool(sub);
+      if (tab === 'settings') $('conn-log-list').innerHTML = getJSON(STORE.LOG, []).map(l => `<div class="p-2 rounded-lg surface-2"><b>${l.time}:</b> ${l.message}</div>`).join('');
     }
     document.querySelectorAll('.bnav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-    window.scrollToNearestTask = () => $('urgent-tasks-section').scrollIntoView({ behavior: 'smooth' });
-    window.openQuickNoteAction = () => {
-      const list = getActiveCourses();
-      switchTab('courses');
-      if (list.length) { openCourse(list[0].id); switchCourseSub('notes'); }
-    };
-
     function renderDashboard() {
       const s = getJSON(STORE.SESSION, {});
-      $('dash-student-name').textContent = s.name || 'طالب غزة';
-      $('dash-student-uni').textContent = s.uni || 'الكلية الجامعية للعلوم التطبيقية (UCAS)';
+      $('dash-student-name').textContent = s.name || 'طالب';
+      $('dash-student-uni').textContent = s.uni || '';
       if (s.url) $('dash-open-moodle').href = s.url;
       $('top-sync-time').textContent = `آخر تحديث: ${getJSON(STORE.SYNC, 'الآن')}`;
 
-      const courses = getActiveCourses();
+      const courses = getJSON(STORE.COURSES, []);
       const tasks = [];
       courses.forEach(c => (c.tasks || []).forEach(t => tasks.push({ ...t, courseName: c.name })));
+      $('tasks-count-pill').textContent = `${tasks.length} واجب`;
       $('dash-tasks-list').innerHTML = tasks.length
-        ? tasks.map(t => `<div class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-sm font-bold truncate">${t.title}</p><p class="text-[11px] text-muted mt-0.5">${t.courseName}</p></div><span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:var(--primary-soft); color:var(--primary);">${t.status || 'مهمة'}</span></div>`).join('')
-        : `<div class="card p-4 text-center text-xs text-muted">لا توجد مهام مسحوبة حالياً — اضغط <b>"فتح مودل الرسمي ↗"</b> بالأعلى للاطلاع على واجباتك.</div>`;
+        ? tasks.map(t => `<a href="${t.url}" target="_blank" class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-sm font-bold truncate">${t.title}</p><p class="text-[11px] text-muted truncate">${t.courseName}</p></div><span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:var(--primary-soft); color:var(--primary);">${t.status}</span></a>`).join('')
+        : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات حالياً في موادك.</div>`;
 
       const abs = getJSON(STORE.ABSENCE, {});
-      $('dash-schedule-list').innerHTML = courses.length
-        ? courses.slice(0, 4).map(c => `<div class="flex items-center justify-between text-xs p-2 rounded-xl surface-2"><div class="min-w-0"><p class="font-bold truncate">${c.name}</p><p class="text-[10px] text-muted">${c.time || c.code}</p></div><span class="shrink-0 font-bold px-2 py-0.5 rounded-lg" style="background:var(--primary-soft); color:var(--primary);">غياب: ${abs[c.id] || 0}</span></div>`).join('')
-        : `<p class="text-xs text-muted text-center py-2">لا توجد مواد محفوظة بعد — اضغط "سحب المواد" بالأعلى.</p>`;
-
-      $('dash-notifs-list').innerHTML = SAMPLE_NOTIFS.map(n => `<div class="p-3.5" style="border-color:var(--border);"><p class="text-xs font-bold leading-relaxed">${n.title}</p><p class="text-[10px] text-muted mt-1">${n.course} • ${n.time}</p></div>`).join('');
+      $('dash-schedule-list').innerHTML = courses.map(c => `<div onclick="switchTab('courses');openCourse('${c.id}')" class="cursor-pointer flex items-center justify-between text-xs p-2 rounded-xl surface-2"><div class="min-w-0"><p class="font-bold truncate">${c.name}</p><p class="text-[10px] text-muted">${(c.files||[]).length} ملف • ${(c.tasks||[]).length} واجب</p></div><span class="shrink-0 font-bold px-2 py-0.5 rounded-lg" style="background:var(--primary-soft); color:var(--primary);">غياب: ${abs[c.id]||0}</span></div>`).join('');
       renderExams();
     }
 
     function renderCourses() {
-      const courses = getActiveCourses();
-      const abs = getJSON(STORE.ABSENCE, {});
-      const s = getJSON(STORE.SESSION, {});
-      $('courses-badge').textContent = s.mode === 'live' ? `${courses.length} مادة من مودل` : 'معاينة';
-
-      if (!courses.length) {
-        $('courses-grid').innerHTML = `<div class="card p-5 text-center space-y-3"><p class="text-xs text-muted leading-relaxed">لم يتم جلب موادك عبر الـ API بعد (أو أن الجامعة تقيّد السحب المباشر).</p><a href="${s.url || 'https://moodle.ucas.edu.ps'}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">فتح موادي في مودل الرسمي ↗</a></div>`;
-        return;
-      }
-
-      $('courses-grid').innerHTML = courses.map(c => {
-        const count = abs[c.id] || 0;
-        return `<div class="card p-4 space-y-3"><div onclick="openCourse('${c.id}')" class="cursor-pointer flex items-start justify-between gap-2"><div class="min-w-0"><span class="text-[10px] font-bold" style="color:var(--primary);">${c.code}</span><h3 class="text-base font-extrabold truncate">${c.name}</h3><p class="text-xs text-muted">${c.time || c.instructor}</p></div><span class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold surface-2">${c.grade}</span></div><div class="flex items-center justify-between pt-2 border-t text-xs" style="border-color:var(--border);"><span class="text-muted">عدّاد الغياب:</span><div class="flex items-center gap-2"><button onclick="changeAbsence('${c.id}', -1)" class="w-7 h-7 rounded-lg surface-2 font-extrabold">-</button><span class="font-extrabold w-5 text-center">${count}</span><button onclick="changeAbsence('${c.id}', 1)" class="w-7 h-7 rounded-lg surface-2 font-extrabold">+</button></div></div></div>`;
-      }).join('');
+      const courses = getJSON(STORE.COURSES, []), abs = getJSON(STORE.ABSENCE, {});
+      $('courses-badge').textContent = `${courses.length} مادة`;
+      $('courses-grid').innerHTML = courses.map(c => `
+        <div class="card p-4 space-y-2.5">
+          <div onclick="openCourse('${c.id}')" class="cursor-pointer flex items-start justify-between gap-2">
+            <div class="min-w-0"><span class="text-[10px] font-bold" style="color:var(--primary);">${c.code}</span><h3 class="text-base font-extrabold truncate">${c.name}</h3><p class="text-xs text-muted">${(c.files||[]).length} ملف • ${(c.tasks||[]).length} واجب</p></div>
+            <span class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold surface-2">${c.grade || '--'}</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t text-xs" style="border-color:var(--border);">
+            <span class="text-muted">الغياب:</span>
+            <div class="flex items-center gap-2"><button onclick="changeAbsence('${c.id}',-1)" class="w-7 h-7 rounded-lg surface-2 font-bold">-</button><b>${abs[c.id]||0}</b><button onclick="changeAbsence('${c.id}',1)" class="w-7 h-7 rounded-lg surface-2 font-bold">+</button></div>
+          </div>
+        </div>`).join('');
     }
-    window.changeAbsence = (cid, delta) => { const abs = getJSON(STORE.ABSENCE, {}); abs[cid] = Math.max(0, (abs[cid] || 0) + delta); setJSON(STORE.ABSENCE, abs); renderCourses(); renderDashboard(); };
+    window.changeAbsence = (id, d) => { const a = getJSON(STORE.ABSENCE, {}); a[id] = Math.max(0, (a[id]||0)+d); setJSON(STORE.ABSENCE, a); renderCourses(); renderDashboard(); };
 
     window.openCourse = cid => {
       activeCourseId = cid;
-      const c = getActiveCourses().find(x => x.id === cid);
-      if (!c) return;
-      $('courses-list-wrap').classList.add('hidden');
-      $('course-detail-wrap').classList.remove('hidden');
-      $('cd-code').textContent = c.code;
-      $('cd-name').textContent = c.name;
-      $('cd-instructor').textContent = c.instructor || 'مودل الجامعة';
-      $('cd-grade').textContent = c.grade || '--';
+      const c = getJSON(STORE.COURSES, []).find(x => x.id === cid); if (!c) return;
+      $('courses-list-wrap').classList.add('hidden'); $('course-detail-wrap').classList.remove('hidden');
+      $('cd-code').textContent = c.code; $('cd-name').textContent = c.name; $('cd-grade').textContent = c.grade || '--';
       $('csub-files').innerHTML = (c.files && c.files.length)
-        ? c.files.map(f => `<div class="card p-3.5 flex items-center justify-between"><span class="text-xs font-bold">${f.name}</span><span class="text-[10px] text-muted">${f.sizeMB} MB</span></div>`).join('')
-        : `<div class="card p-4 text-center space-y-2"><p class="text-xs text-muted">لعرض ملفات ومحاضرات هذه المادة:</p><a href="${c.url || 'https://moodle.ucas.edu.ps'}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl text-white text-xs font-bold" style="background:var(--primary);">فتح المادة في مودل الرسمي ↗</a></div>`;
-      $('csub-tasks').innerHTML = `<div class="card p-4 text-center space-y-2"><p class="text-xs text-muted">لعرض الواجبات والدرجات المباشرة:</p><a href="${c.url || 'https://moodle.ucas.edu.ps'}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl text-white text-xs font-bold" style="background:var(--primary);">فتح في مودل الرسمي ↗</a></div>`;
-      const notes = getJSON(STORE.NOTES, {});
-      $('cd-note-area').value = notes[cid] || '';
-      renderQuestions();
+        ? c.files.map(f => `<div class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xs font-bold truncate">${f.name}</p><p class="text-[10px] text-muted">${f.section ? f.section+' • ':''}${f.sizeMB} MB</p></div><a href="${f.url}" target="_blank" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a></div>`).join('')
+        : `<div class="card p-4 text-center text-xs text-muted">لا توجد ملفات مرفوعة في هذه المادة.</div>`;
+      $('csub-tasks').innerHTML = (c.tasks && c.tasks.length)
+        ? c.tasks.map(t => `<div class="card p-3.5 space-y-2"><div class="flex justify-between gap-2"><p class="text-xs font-bold">${t.title}</p><span class="text-[10px] font-bold" style="color:var(--primary);">${t.status}</span></div><a href="${t.url}" target="_blank" class="block w-full py-2 rounded-xl text-center text-xs font-bold surface-2">فتح وتسليم الواجب ↗</a></div>`).join('')
+        : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات في هذه المادة.</div>`;
+      $('cd-note-area').value = getJSON(STORE.NOTES, {})[cid] || '';
       switchCourseSub('files');
     };
     $('btn-back-courses').onclick = () => { $('course-detail-wrap').classList.add('hidden'); $('courses-list-wrap').classList.remove('hidden'); };
-
     function switchCourseSub(sub) {
-      ['files', 'tasks', 'notes'].forEach(s => $('csub-' + s).classList.toggle('hidden', s !== sub));
-      document.querySelectorAll('.csub-btn').forEach(b => {
-        const a = b.dataset.csub === sub;
-        b.style.background = a ? 'var(--surface)' : 'transparent';
-        b.style.color = a ? 'var(--text)' : 'var(--text-muted)';
-      });
+      ['files','tasks','notes'].forEach(s => $('csub-'+s).classList.toggle('hidden', s !== sub));
+      document.querySelectorAll('.csub-btn').forEach(b => { b.style.background = b.dataset.csub === sub ? 'var(--surface)' : 'transparent'; b.style.color = b.dataset.csub === sub ? 'var(--text)' : 'var(--text-muted)'; });
     }
     document.querySelectorAll('.csub-btn').forEach(b => b.onclick = () => switchCourseSub(b.dataset.csub));
+    $('cd-note-area').oninput = e => { const n = getJSON(STORE.NOTES, {}); n[activeCourseId] = e.target.value; setJSON(STORE.NOTES, n); };
 
-    $('cd-note-area').oninput = e => {
-      if (!activeCourseId) return;
-      const notes = getJSON(STORE.NOTES, {}); notes[activeCourseId] = e.target.value; setJSON(STORE.NOTES, notes);
-      $('cd-note-status').textContent = 'تم الحفظ تلقائياً ✓';
-    };
-    window.appendTag = tag => { if (!activeCourseId) return; const area = $('cd-note-area'); area.value = (area.value ? area.value + ' ' : '') + tag + ' '; area.dispatchEvent(new Event('input')); area.focus(); };
-
-    function renderQuestions() {
-      const qs = getJSON(STORE.QUESTIONS, {})[activeCourseId] || [];
-      $('cd-q-list').innerHTML = qs.map((q, i) => `<div class="flex items-center justify-between gap-2 p-2 rounded-xl surface-2 text-xs"><span class="truncate ${q.done ? 'line-through text-muted' : ''}" onclick="toggleQuestion(${i})" style="cursor:pointer;">${q.done ? '✅' : '⬜'} ${q.text}</span><button onclick="delQuestion(${i})" class="text-[11px] font-bold" style="color:var(--danger);">حذف</button></div>`).join('');
-    }
-    $('cd-q-add').onclick = () => {
-      const txt = $('cd-q-input').value.trim(); if (!txt || !activeCourseId) return;
-      const all = getJSON(STORE.QUESTIONS, {}); all[activeCourseId] = all[activeCourseId] || [];
-      all[activeCourseId].push({ text: txt, done: false }); setJSON(STORE.QUESTIONS, all);
-      $('cd-q-input').value = ''; renderQuestions();
-    };
-    window.toggleQuestion = i => { const all = getJSON(STORE.QUESTIONS, {}); all[activeCourseId][i].done = !all[activeCourseId][i].done; setJSON(STORE.QUESTIONS, all); renderQuestions(); };
-    window.delQuestion = i => { const all = getJSON(STORE.QUESTIONS, {}); all[activeCourseId].splice(i, 1); setJSON(STORE.QUESTIONS, all); renderQuestions(); };
-
-    function switchTool(tool) {
-      ['compress', 'gpa', 'exams', 'study', 'search', 'excuse'].forEach(t => $('tool-' + t).classList.toggle('hidden', t !== tool));
-      document.querySelectorAll('.tool-pill').forEach(b => {
-        const a = b.dataset.tool === tool;
-        b.style.background = a ? 'var(--primary)' : 'var(--surface-2)';
-        b.style.color = a ? '#fff' : 'var(--text)';
-      });
-    }
-    document.querySelectorAll('.tool-pill').forEach(b => b.onclick = () => switchTool(b.dataset.tool));
-
-    let lastSelectedFile = null;
-    $('comp-quality').oninput = e => { $('comp-q-val').textContent = e.target.value; if (lastSelectedFile) compressImageFile(lastSelectedFile); };
-    $('comp-file-input').onchange = e => { const file = e.target.files[0]; if (!file) return; lastSelectedFile = file; compressImageFile(file); };
-    function formatBytes(b) { if (b < 1024) return b + ' B'; if (b < 1048576) return (b / 1024).toFixed(0) + ' KB'; return (b / 1048576).toFixed(2) + ' MB'; }
-    function compressImageFile(file) {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 1280; let w = img.width, h = img.height;
-          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-          canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', Number($('comp-quality').value) / 100);
-          $('comp-before').textContent = formatBytes(file.size);
-          $('comp-after').textContent = formatBytes(Math.round((dataUrl.length - 22) * 3 / 4));
-          $('comp-preview').src = dataUrl;
-          const dl = $('comp-download'); dl.href = dataUrl;
-          dl.download = `${($('comp-label').value.trim() || 'واجب_دراستي').replace(/\s+/g, '_')}.jpg`;
-          $('comp-result-box').classList.remove('hidden');
-          toast('تم ضغط الصورة بنجاح');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function renderGPA() {
-      const g = getJSON(STORE.GPA, { scale: '100', prevVal: 0, prevHrs: 0, rows: [] });
-      $('gpa-scale').value = g.scale; $('gpa-prev-val').value = g.prevVal; $('gpa-prev-hrs').value = g.prevHrs;
-      $('gpa-rows').innerHTML = g.rows.map((r, i) => `<div class="grid grid-cols-12 gap-1.5 items-center"><input value="${r.name}" data-i="${i}" data-f="name" class="gpain input-base col-span-5 px-2 py-1.5 text-xs" placeholder="المادة"><input type="number" value="${r.hours}" data-i="${i}" data-f="hours" class="gpain input-base col-span-2 px-1 py-1.5 text-xs text-center font-bold" placeholder="س"><input type="number" step="0.01" value="${r.grade}" data-i="${i}" data-f="grade" class="gpain input-base col-span-3 px-1 py-1.5 text-xs text-center font-bold" placeholder="الدرجة"><button onclick="delGpaRow(${i})" class="col-span-2 py-1.5 rounded-lg text-[11px] font-bold" style="background:var(--danger-soft); color:var(--danger);">حذف</button></div>`).join('');
-      document.querySelectorAll('.gpain').forEach(inp => inp.oninput = () => {
-        const d = getJSON(STORE.GPA, { scale: '100', prevVal: 0, prevHrs: 0, rows: [] });
-        d.rows[Number(inp.dataset.i)][inp.dataset.f] = inp.dataset.f === 'name' ? inp.value : (Number(inp.value) || 0);
-        setJSON(STORE.GPA, d); calcGPA(d);
-      });
-      calcGPA(g);
-    }
-    function calcGPA(d) {
-      let sp = 0, sh = 0;
-      d.rows.forEach(r => { sp += (Number(r.grade) || 0) * (Number(r.hours) || 0); sh += Number(r.hours) || 0; });
-      const sem = sh > 0 ? sp / sh : 0, ph = Number(d.prevHrs) || 0;
-      const cum = (ph + sh) > 0 ? ((Number(d.prevVal) || 0) * ph + sp) / (ph + sh) : 0;
-      const suf = d.scale === '100' ? '%' : '';
-      $('gpa-sem-out').textContent = sem.toFixed(2) + suf;
-      $('gpa-cum-out').textContent = cum.toFixed(2) + suf;
-      $('dash-gpa-pill').textContent = (ph + sh > 0) ? (cum.toFixed(1) + suf) : '--';
-    }
-    $('gpa-scale').onchange = e => { const d = getJSON(STORE.GPA, { rows: [] }); d.scale = e.target.value; setJSON(STORE.GPA, d); renderGPA(); };
-    $('gpa-prev-val').oninput = e => { const d = getJSON(STORE.GPA, { rows: [] }); d.prevVal = Number(e.target.value) || 0; setJSON(STORE.GPA, d); calcGPA(d); };
-    $('gpa-prev-hrs').oninput = e => { const d = getJSON(STORE.GPA, { rows: [] }); d.prevHrs = Number(e.target.value) || 0; setJSON(STORE.GPA, d); calcGPA(d); };
-    $('gpa-add-btn').onclick = () => { const d = getJSON(STORE.GPA, { scale: '100', prevVal: 0, prevHrs: 0, rows: [] }); d.rows.push({ name: 'مادة جديدة', hours: 3, grade: d.scale === '4' ? 3.5 : 85 }); setJSON(STORE.GPA, d); renderGPA(); };
-    window.delGpaRow = i => { const d = getJSON(STORE.GPA, { rows: [] }); d.rows.splice(i, 1); setJSON(STORE.GPA, d); renderGPA(); };
-
-    function formatLeft(ms) {
-      const diff = ms - Date.now(); if (diff <= 0) return 'بدأ / انتهى';
-      const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000);
-      return d > 0 ? `${d}ي ${h}س ${m}د` : `${h}س ${m}د`;
-    }
     function renderExams() {
-      const exams = getJSON(STORE.EXAMS, []).sort((a, b) => new Date(a.date) - new Date(b.date));
-      $('dash-exams-grid').innerHTML = exams.length
-        ? exams.slice(0, 2).map(e => `<div class="card p-3"><p class="text-xs font-bold truncate">${e.title}</p><p class="text-sm font-extrabold mt-1" style="color:var(--primary);">${formatLeft(new Date(e.date).getTime())}</p></div>`).join('')
-        : `<div class="card p-3 col-span-2 text-center text-xs text-muted">لا توجد امتحانات مضافة — اضغط "إدارة" لإضافة امتحاناتك.</div>`;
-      $('exams-manage-list').innerHTML = exams.map(e => `<div class="card p-3 flex items-center justify-between gap-2"><div><p class="text-xs font-bold">${e.title}</p><p class="text-xs font-extrabold mt-0.5" style="color:var(--primary);">${formatLeft(new Date(e.date).getTime())}</p></div><button onclick="delExam('${e.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold" style="background:var(--danger-soft); color:var(--danger);">حذف</button></div>`).join('');
+      const ex = getJSON(STORE.EXAMS, []).sort((a,b) => new Date(a.date) - new Date(b.date));
+      const fmt = ms => { const d = ms - Date.now(); if (d <= 0) return 'انتهى'; const dy = Math.floor(d/86400000), h = Math.floor((d%86400000)/3600000); return dy > 0 ? `${dy}ي ${h}س` : `${h}س`; };
+      $('dash-exams-grid').innerHTML = ex.length ? ex.slice(0,4).map(e => `<div class="card p-3"><p class="text-xs font-bold truncate">${e.title}</p><p class="text-sm font-extrabold mt-1" style="color:var(--primary);">${fmt(new Date(e.date).getTime())}</p></div>`).join('') : `<div class="card p-3 col-span-2 text-center text-xs text-muted">لا توجد أحداث قادمة.</div>`;
+      $('exams-manage-list').innerHTML = ex.map(e => `<div class="card p-3 flex justify-between"><div><p class="text-xs font-bold">${e.title}</p><p class="text-[11px]" style="color:var(--primary);">${fmt(new Date(e.date).getTime())}</p></div></div>`).join('');
     }
-    $('exam-add-btn').onclick = () => {
-      const title = $('exam-title-in').value.trim(), dt = $('exam-date-in').value;
-      if (!title || !dt) { toast('أدخل اسم الامتحان والموعد'); return; }
-      const ex = getJSON(STORE.EXAMS, []); ex.push({ id: 'ex' + Date.now(), title, date: new Date(dt).toISOString() });
-      setJSON(STORE.EXAMS, ex); $('exam-title-in').value = ''; $('exam-date-in').value = '';
-      renderExams(); toast('تمت إضافة الامتحان');
-    };
-    window.delExam = id => { setJSON(STORE.EXAMS, getJSON(STORE.EXAMS, []).filter(x => x.id !== id)); renderExams(); };
+    $('exam-add-btn').onclick = () => { const t = $('exam-title-in').value.trim(), d = $('exam-date-in').value; if (!t || !d) return; const ex = getJSON(STORE.EXAMS, []); ex.push({ id: 'ex'+Date.now(), title: t, date: new Date(d).toISOString() }); setJSON(STORE.EXAMS, ex); renderExams(); toast('تم الحفظ'); };
 
-    function updatePomoUI() { $('pomo-display').textContent = `${String(Math.floor(pomoSeconds / 60)).padStart(2, '0')}:${String(pomoSeconds % 60).padStart(2, '0')}`; }
-    window.setPomodoro = mins => { clearInterval(pomoTimer); pomoRunning = false; $('pomo-toggle').textContent = 'ابدأ'; pomoSeconds = mins * 60; updatePomoUI(); };
+    function switchTool(tool) { ['compress','gpa','exams','study'].forEach(t => $('tool-'+t).classList.toggle('hidden', t !== tool)); }
+    document.querySelectorAll('.tool-pill').forEach(b => b.onclick = () => switchTool(b.dataset.tool));
+    $('comp-file-input').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => {
+        const c = document.createElement('canvas'); c.width = Math.min(img.width, 1280); c.height = Math.round(img.height * (c.width / img.width));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const url = c.toDataURL('image/jpeg', Number($('comp-quality').value)/100);
+        $('comp-before').textContent = (f.size/1024).toFixed(0)+'KB'; $('comp-after').textContent = Math.round((url.length-22)*3/4/1024)+'KB';
+        $('comp-preview').src = url; $('comp-download').href = url; $('comp-download').download = 'hw.jpg'; $('comp-result-box').classList.remove('hidden');
+      }; img.src = ev.target.result; }; r.readAsDataURL(f);
+    };
+    $('gpa-add-btn').onclick = () => { const d = getJSON(STORE.GPA, { rows: [] }); d.rows.push({ name: 'مادة', hours: 3, grade: 85 }); setJSON(STORE.GPA, d); renderGPA(); };
+    function renderGPA() {
+      const g = getJSON(STORE.GPA, { rows: [] });
+      $('gpa-rows').innerHTML = g.rows.map((r,i) => `<div class="grid grid-cols-3 gap-1"><input value="${r.name}" class="input-base p-1 text-xs"><input type="number" value="${r.hours}" class="input-base p-1 text-xs"><input type="number" value="${r.grade}" class="input-base p-1 text-xs"></div>`).join('');
+    }
     $('pomo-toggle').onclick = () => {
       if (pomoRunning) { clearInterval(pomoTimer); pomoRunning = false; $('pomo-toggle').textContent = 'استكمال'; return; }
-      pomoRunning = true; $('pomo-toggle').textContent = 'إيقاف مؤقت';
-      pomoTimer = setInterval(() => {
-        if (pomoSeconds > 0) { pomoSeconds--; updatePomoUI(); }
-        else { clearInterval(pomoTimer); pomoRunning = false; $('pomo-toggle').textContent = 'ابدأ'; toast('انتهى وقت الجلسة! أحسنت 👏'); }
-      }, 1000);
-    };
-    $('pomo-reset').onclick = () => setPomodoro(25);
-
-    function renderFlashcard() {
-      const list = getJSON(STORE.FLASHCARDS, []); if (!list.length) return;
-      fcIndex = ((fcIndex % list.length) + list.length) % list.length;
-      $('fc-inner').classList.remove('flipped');
-      $('fc-front').textContent = list[fcIndex].q; $('fc-back').textContent = list[fcIndex].a;
-      $('fc-counter').textContent = `${fcIndex + 1} / ${list.length}`;
-    }
-    $('fc-inner').onclick = () => $('fc-inner').classList.toggle('flipped');
-    $('fc-prev').onclick = () => { fcIndex--; renderFlashcard(); };
-    $('fc-next').onclick = () => { fcIndex++; renderFlashcard(); };
-    $('fc-add-btn').onclick = () => {
-      const q = $('fc-new-q').value.trim(), a = $('fc-new-a').value.trim(); if (!q || !a) { toast('اكتب السؤال والإجابة'); return; }
-      const list = getJSON(STORE.FLASHCARDS, []); list.push({ q, a }); setJSON(STORE.FLASHCARDS, list);
-      fcIndex = list.length - 1; $('fc-new-q').value = ''; $('fc-new-a').value = '';
-      renderFlashcard(); toast('تمت إضافة بطاقة مراجعة');
+      pomoRunning = true; $('pomo-toggle').textContent = 'إيقاف';
+      pomoTimer = setInterval(() => { if (pomoSeconds > 0) { pomoSeconds--; $('pomo-display').textContent = `${String(Math.floor(pomoSeconds/60)).padStart(2,'0')}:${String(pomoSeconds%60).padStart(2,'0')}`; } }, 1000);
     };
 
-    $('global-search-in').oninput = e => {
-      const q = e.target.value.trim().toLowerCase(), box = $('global-search-out');
-      if (!q) { box.innerHTML = ''; return; }
-      const notes = getJSON(STORE.NOTES, {}), hits = [];
-      getActiveCourses().forEach(c => {
-        if ((c.name || '').toLowerCase().includes(q) || (c.code || '').toLowerCase().includes(q)) hits.push({ type: 'مادة', title: c.name, sub: c.code, go: () => { switchTab('courses'); openCourse(c.id); } });
-        if ((notes[c.id] || '').toLowerCase().includes(q)) hits.push({ type: 'ملاحظة', title: `ملاحظة في ${c.name}`, sub: notes[c.id].slice(0, 60), go: () => { switchTab('courses'); openCourse(c.id); switchCourseSub('notes'); } });
-      });
-      box.innerHTML = hits.length ? hits.map((h, i) => `<div data-hi="${i}" class="ghit card p-3 cursor-pointer"><span class="px-2 py-0.5 rounded text-[10px] font-bold" style="background:var(--primary-soft); color:var(--primary);">${h.type}</span><p class="text-xs font-bold mt-1">${h.title}</p><p class="text-[10px] text-muted truncate">${h.sub}</p></div>`).join('') : '<p class="text-xs text-center text-muted py-4">لا توجد نتائج.</p>';
-      box.querySelectorAll('.ghit').forEach(el => el.onclick = () => hits[Number(el.dataset.hi)].go());
-    };
-
-    $('excuse-gen-btn').onclick = () => {
-      const course = $('excuse-course').value.trim() || 'المادة الدراسية';
-      const lang = $('excuse-lang').value;
-      const lastLog = (getJSON(STORE.LOG, [])[0] || {}).time || new Date().toLocaleTimeString('ar-EG');
-      const s = getJSON(STORE.SESSION, { name: 'طالب' });
-      $('excuse-output').value = lang === 'ar'
-        ? `السلام عليكم دكتورنا الفاضل،\n\nأود إبلاغكم بأنني واجهت انقطاعاً في الإنترنت/الكهرباء أثناء محاولتي رفع واجب مادة "${course}" (آخر محاولة موثّقة الساعة ${lastLog}).\nسأقوم برفع الحل فور استقرار الاتصال بإذن الله.\n\nالطالب: ${s.name}`
-        : `Dear Professor,\n\nI experienced an internet/power outage while trying to submit the assignment for "${course}" (last attempt at ${lastLog}).\nI will upload my submission as soon as the connection stabilizes.\n\nStudent: ${s.name}`;
-      toast('تم توليد رسالة العذر');
-    };
-    $('excuse-copy-btn').onclick = () => { const out = $('excuse-output'); if (!out.value) return; out.select(); document.execCommand('copy'); toast('تم نسخ الرسالة ✓'); };
-
+    window.scrollToNearestTask = () => $('urgent-tasks-section').scrollIntoView({ behavior: 'smooth' });
+    window.openQuickNoteAction = () => { const c = getJSON(STORE.COURSES, []); if (c.length) { switchTab('courses'); openCourse(c[0].id); switchCourseSub('notes'); } };
     $('btn-sync').onclick = () => fetchRealMoodleData(false);
     $('btn-text-only-sync').onclick = () => fetchRealMoodleData(false);
-
-    function renderStorageBreakdown() {
-      const sizeOf = k => (((localStorage.getItem(k) || '').length * 2) / 1024).toFixed(1);
-      const total = Object.keys(localStorage).reduce((sum, k) => sum + ((localStorage.getItem(k) || '').length * 2), 0) / 1024;
-      $('storage-total').textContent = total.toFixed(1) + ' KB';
-      $('storage-breakdown').innerHTML = `<div class="flex justify-between"><span>المواد والملاحظات:</span><span class="font-bold">${(Number(sizeOf(STORE.COURSES)) + Number(sizeOf(STORE.NOTES))).toFixed(1)} KB</span></div><div class="flex justify-between"><span>الأدوات:</span><span class="font-bold">${(Number(sizeOf(STORE.GPA)) + Number(sizeOf(STORE.EXAMS)) + Number(sizeOf(STORE.FLASHCARDS))).toFixed(1)} KB</span></div>`;
-    }
-    $('btn-clean-cache').onclick = () => { localStorage.removeItem(STORE.CACHE); renderStorageBreakdown(); toast('تم تنظيف الذاكرة المؤقتة ✓'); };
-    function renderConnLog() { $('conn-log-list').innerHTML = getJSON(STORE.LOG, []).map(l => `<div class="p-2 rounded-lg surface-2"><span class="font-bold" style="color:var(--primary);">${l.time}:</span> ${l.message}</div>`).join(''); }
-
-    $('btn-export-backup').onclick = () => {
-      const dump = { notes: getJSON(STORE.NOTES, {}), gpa: getJSON(STORE.GPA, {}), exams: getJSON(STORE.EXAMS, []), flashcards: getJSON(STORE.FLASHCARDS, []), absence: getJSON(STORE.ABSENCE, {}) };
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' }));
-      a.download = 'dirasati-backup.json'; a.click(); toast('تم تحميل النسخة الاحتياطية');
-    };
-    $('import-backup-input').onchange = e => {
-      const file = e.target.files[0]; if (!file) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const d = JSON.parse(ev.target.result);
-          if (d.notes) setJSON(STORE.NOTES, d.notes);
-          if (d.gpa) setJSON(STORE.GPA, d.gpa);
-          if (d.exams) setJSON(STORE.EXAMS, d.exams);
-          if (d.flashcards) setJSON(STORE.FLASHCARDS, d.flashcards);
-          if (d.absence) setJSON(STORE.ABSENCE, d.absence);
-          renderDashboard(); renderCourses(); renderGPA(); renderFlashcard(); toast('تم الاستيراد ✓');
-        } catch { toast('ملف غير صالح'); }
-      };
-      r.readAsText(file);
-    };
-
-    $('btn-logout-wipe').onclick = () => {
-      showConfirm('تسجيل الخروج ومسح كل البيانات', 'سيتم مسح جميع البيانات نهائياً من هذا الجوال.', () => {
-        localStorage.clear(); clearInterval(examTimer); clearInterval(pomoTimer);
-        $('app-shell').classList.add('hidden'); $('login-screen').classList.remove('hidden');
-        toast('تم تسجيل الخروج');
-      });
-    };
+    $('btn-logout-wipe').onclick = () => { localStorage.clear(); location.reload(); };
 
     function enterApp() {
-      seedDefaults();
-      $('login-screen').classList.add('hidden');
-      $('app-shell').classList.remove('hidden');
-      updateNetUI(); renderDashboard(); renderCourses(); renderGPA(); renderFlashcard();
-      switchTab('dashboard'); switchTool('compress');
-      clearInterval(examTimer); examTimer = setInterval(renderExams, 30000);
+      $('login-screen').classList.add('hidden'); $('app-shell').classList.remove('hidden');
+      updateNetUI(); renderDashboard(); renderCourses(); renderGPA(); switchTab('dashboard');
       fetchRealMoodleData(true);
     }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      applyPrefs();
-      if (getJSON(STORE.SESSION, null)) enterApp();
-    });
+    window.addEventListener('DOMContentLoaded', () => { applyPrefs(); if (getJSON(STORE.SESSION, null)) enterApp(); });
   </script>
 </body>
 </html>
