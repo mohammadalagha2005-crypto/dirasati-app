@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>دراستي v3.5 | بوابة مودل الكاملة</title>
+  <title>دراستي v4.0 | بوابة مودل الذكية</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -22,52 +22,55 @@
   </script>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #eef2ff;
       --surface: #ffffff;
-      --surface-2: #eef2f7;
-      --border: #e2e8f0;
+      --surface-2: #f1f5f9;
+      --border: #dbe3f0;
       --text: #0f172a;
       --text-muted: #64748b;
       --primary: #2563eb;
+      --primary-2: #06b6d4;
       --primary-soft: rgba(37, 99, 235, 0.12);
       --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
+      --success-soft: rgba(5, 150, 105, 0.14);
       --warning: #d97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
+      --warning-soft: rgba(217, 119, 6, 0.14);
       --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
+      --danger-soft: rgba(220, 38, 38, 0.14);
     }
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1c2742;
-      --border: #253352;
-      --text: #f1f5f9;
+      --bg: #070c18;
+      --surface: #0f172a;
+      --surface-2: #17223b;
+      --border: #263659;
+      --text: #f8fafc;
       --text-muted: #94a3b8;
       --primary: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-2: #22d3ee;
+      --primary-soft: rgba(59, 130, 246, 0.18);
       --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-soft: rgba(16, 185, 129, 0.18);
       --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.16);
+      --warning-soft: rgba(245, 158, 11, 0.18);
       --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.16);
+      --danger-soft: rgba(239, 68, 68, 0.18);
     }
     [data-theme="amoled"] {
       --bg: #000000;
-      --surface: #0a0a0a;
-      --surface-2: #141414;
-      --border: #242424;
+      --surface: #090d16;
+      --surface-2: #111827;
+      --border: #1f2937;
       --text: #ffffff;
       --text-muted: #a1a1aa;
       --primary: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.2);
+      --primary-2: #38bdf8;
+      --primary-soft: rgba(59, 130, 246, 0.22);
       --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.2);
+      --success-soft: rgba(16, 185, 129, 0.22);
       --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.2);
+      --warning-soft: rgba(245, 158, 11, 0.22);
       --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.2);
+      --danger-soft: rgba(239, 68, 68, 0.22);
     }
     html[data-font="sm"] { font-size: 13.5px; }
     html[data-font="md"] { font-size: 15.5px; }
@@ -75,53 +78,121 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
-      background-color: var(--bg);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(37, 99, 235, 0.16), transparent 42%),
+        radial-gradient(circle at 10% 18%, rgba(6, 182, 212, 0.12), transparent 38%),
+        var(--bg);
       color: var(--text);
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
     }
-    .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
+    .card {
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.45);
+    }
     .surface-2 { background-color: var(--surface-2); border: 1px solid var(--border); }
-    .input-base { background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 0.75rem; outline: none; }
+    .input-base { background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 0.85rem; outline: none; transition: border-color 0.15s; }
     .input-base:focus { border-color: var(--primary); }
     .text-muted { color: var(--text-muted); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
+    .safe-bottom { padding-bottom: max(0.55rem, env(safe-area-inset-bottom)); }
+    .hero-grad { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #0891b2 100%); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .spinning { animation: spin 0.7s linear infinite; }
+    .spinning { animation: spin 0.75s linear infinite; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Switch toggle */
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); transition: .2s; border-radius: 999px; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; right: 3px; bottom: 3px; background: #fff; transition: .2s; border-radius: 50%; }
+    input:checked + .slider { background: var(--primary); }
+    input:checked + .slider:before { transform: translateX(-20px); }
+
+    /* Gemini Bubble */
+    #gemini-bubble {
+      position: fixed;
+      right: 18px;
+      bottom: 94px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 14px 32px rgba(29, 78, 216, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      z-index: 9999;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    #gemini-bubble:active { cursor: grabbing; transform: scale(0.96); }
+    #gemini-chat-panel {
+      position: fixed;
+      right: 12px;
+      left: 12px;
+      bottom: 164px;
+      max-width: 450px;
+      margin-inline-start: auto;
+      height: min(70vh, 560px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9998;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6);
+    }
+    #gemini-chat-header { padding: 11px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 13px; }
+    #gemini-quick-prompts { display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--bg); }
+    .g-chip { white-space: nowrap; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); cursor: pointer; border: 0; }
+    #gemini-chat-messages { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .g-msg { padding: 9px 12px; border-radius: 12px; max-width: 90%; white-space: pre-wrap; line-height: 1.6; }
+    .g-user { background: var(--primary); color: #fff; align-self: flex-start; }
+    .g-ai { background: var(--surface-2); border: 1px solid var(--border); align-self: flex-end; }
+    #gemini-key-bar { padding: 8px 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; gap: 6px; align-items: center; }
+    #gemini-chat-form { display: flex; gap: 6px; padding: 10px; background: var(--surface-2); border-top: 1px solid var(--border); }
   </style>
 </head>
 <body class="font-cairo antialiased">
 
   <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] hidden pointer-events-none">
-    <div id="toast-text" class="px-4 py-2.5 rounded-full text-xs font-bold shadow-xl border" style="background:var(--text); color:var(--bg); border-color:var(--border);"></div>
+    <div id="toast-text" class="px-4 py-2.5 rounded-full text-xs font-extrabold shadow-xl border" style="background:var(--text); color:var(--bg); border-color:var(--border);"></div>
   </div>
 
+  <!-- شاشة الدخول -->
   <div id="login-screen" class="min-h-screen flex flex-col justify-center p-4 sm:p-6 max-w-md mx-auto w-full fade-in">
     <div class="text-center mb-6">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl text-white shadow-lg mb-3" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl text-white shadow-2xl mb-3 hero-grad">
+        <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5c-2.305 0-4.47-.65-6.16-1.922L12 14z"/>
         </svg>
       </div>
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1" style="background:var(--primary-soft); color:var(--primary);">v3.5 • إشعارات تلقائية + تسليم + معاينة PDF</div>
-      <h1 class="text-2xl font-extrabold tracking-tight">دراستي</h1>
-      <p class="text-xs text-muted mt-1 leading-relaxed">بوابة مودل السريعة لطلاب غزة</p>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold mb-1" style="background:var(--primary-soft); color:var(--primary);">v4.0 • بوابة مودل الذكية</div>
+      <h1 class="text-3xl font-black tracking-tight">دراستي</h1>
+      <p class="text-xs text-muted mt-1 leading-relaxed">مساعدك الجامعي المتكامل: مودل، رسائل، جداول، وامتحانات</p>
     </div>
 
-    <div class="card p-5 space-y-4 shadow-sm">
+    <div class="card p-5 space-y-4">
       <div>
         <div class="flex items-center justify-between mb-1.5">
-          <label class="block text-xs font-bold">الجامعة</label>
+          <label class="block text-xs font-extrabold">الجامعة أو رابط مودل</label>
           <button id="btn-test-conn" type="button" class="text-[11px] font-extrabold underline" style="color:var(--primary);">فحص الاتصال</button>
         </div>
-        <select id="login-uni" class="input-base w-full px-3 py-2.5 text-sm font-semibold">
+        <select id="login-uni" class="input-base w-full px-3 py-2.5 text-sm font-bold">
           <option value="https://moodle.ucas.edu.ps">الكلية الجامعية للعلوم التطبيقية (UCAS)</option>
           <option value="https://moodle.iugaza.edu.ps">الجامعة الإسلامية - غزة (IUG)</option>
           <option value="https://elearning.alazhar.edu.ps">جامعة الأزهر - غزة (AUG)</option>
@@ -129,58 +200,72 @@
           <option value="https://elearning.qou.edu">جامعة القدس المفتوحة (QOU)</option>
           <option value="https://moodle.up.edu.ps">جامعة فلسطين (UP)</option>
           <option value="https://elearning.israa.edu.ps">جامعة الإسراء</option>
-          <option value="custom">رابط جامعة آخر (مخصص)</option>
+          <option value="custom">أي رابط مودل آخر في العالم (مخصص)</option>
         </select>
         <div id="conn-test-status" class="hidden mt-2 px-3 py-2 rounded-xl text-[11px] font-bold"></div>
       </div>
 
-      <div id="custom-url-box" class="hidden">
-        <label class="block text-xs font-bold mb-1.5">رابط مودل الجامعة</label>
-        <input id="login-custom-url" type="url" dir="ltr" placeholder="https://moodle.university.edu" class="input-base w-full px-3 py-2.5 text-sm text-left">
+      <div id="custom-url-box" class="hidden space-y-1.5">
+        <label class="block text-xs font-extrabold">رابط مودل الجامعة</label>
+        <input id="login-custom-url" type="url" dir="ltr" placeholder="https://moodle.example.edu" class="input-base w-full px-3 py-2.5 text-sm text-left">
+        <button id="btn-open-any-moodle" type="button" class="w-full py-2 rounded-xl surface-2 text-xs font-extrabold" style="color:var(--primary);">فتح صفحة هذا الرابط مباشرة ↗</button>
       </div>
 
       <div>
-        <label class="block text-xs font-bold mb-1.5">الرقم الجامعي / اسم المستخدم</label>
+        <label class="block text-xs font-extrabold mb-1.5">الرقم الجامعي / اسم المستخدم</label>
         <input id="login-user" type="text" placeholder="مثال: 120252809" autocomplete="username" class="input-base w-full px-3 py-2.5 text-sm">
       </div>
       <div>
-        <label class="block text-xs font-bold mb-1.5">كلمة المرور</label>
+        <label class="block text-xs font-extrabold mb-1.5">كلمة المرور</label>
         <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" class="input-base w-full px-3 py-2.5 text-sm">
       </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <div>
+          <p class="text-xs font-extrabold">حفظ بيانات الدخول</p>
+          <p class="text-[10px] text-muted">يحفظ رابط الجامعة، المستخدم، وكلمة المرور محلياً</p>
+        </div>
+        <label class="switch">
+          <input id="login-remember" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+
       <div id="login-err" class="hidden rounded-xl p-3 space-y-2" style="background:var(--danger-soft); border:1px solid var(--danger);">
         <p id="login-err-msg" class="text-xs font-semibold" style="color:var(--danger);"></p>
         <a id="login-open-official" href="https://moodle.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg text-[11px] font-extrabold surface-2">فتح موقع الجامعة الرسمي ↗</a>
       </div>
 
-      <button id="btn-live-login" class="w-full py-3 rounded-xl text-white font-extrabold text-sm" style="background:var(--primary);">دخول ذكي عبر مودل الجامعة</button>
+      <button id="btn-live-login" class="w-full py-3.5 rounded-xl text-white font-black text-sm hero-grad shadow-lg">دخول ذكي عبر مودل</button>
     </div>
   </div>
 
+  <!-- التطبيق الرئيسي -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col max-w-2xl mx-auto w-full pb-24">
-    <header class="sticky top-0 z-30 backdrop-blur-md px-3.5 py-2.5 flex items-center justify-between gap-2" style="background: color-mix(in srgb, var(--surface) 92%, transparent); border-bottom:1px solid var(--border);">
+    <header class="sticky top-0 z-30 backdrop-blur-xl px-3.5 py-2.5 flex items-center justify-between gap-2" style="background: color-mix(in srgb, var(--surface) 88%, transparent); border-bottom:1px solid var(--border);">
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h1 id="top-title" class="text-base font-extrabold truncate">دراستي</h1>
-          <span id="net-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
+          <h1 class="text-base font-black truncate">دراستي</h1>
+          <span id="net-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold"></span>
         </div>
         <p id="top-sync-time" class="text-[10px] text-muted truncate mt-0.5">آخر تحديث: الآن</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="quick-font-btn" class="w-9 h-9 rounded-xl surface-2 flex items-center justify-center text-xs font-extrabold">ع+</button>
+        <button id="quick-font-btn" class="w-9 h-9 rounded-xl surface-2 flex items-center justify-center text-xs font-black">ع+</button>
         <button id="quick-theme-btn" class="w-9 h-9 rounded-xl surface-2 flex items-center justify-center text-sm">🌙</button>
-        <button id="btn-sync" class="h-9 px-3 rounded-xl flex items-center gap-1.5 text-xs font-bold text-white" style="background:var(--primary);">
+        <button id="btn-sync" class="h-9 px-3 rounded-xl flex items-center gap-1.5 text-xs font-extrabold text-white hero-grad">
           <svg id="sync-spinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
-          <span>تحديث</span>
+          <span>مزامنة</span>
         </button>
       </div>
     </header>
 
     <main class="flex-1 p-3.5 space-y-4">
+      <!-- الرئيسية -->
       <section id="tab-dashboard" class="space-y-4 fade-in">
-        <!-- شريط التنبيهات الداخلية عند فتح التطبيق -->
-        <div id="inapp-alerts-box" class="hidden rounded-2xl p-3.5 space-y-1.5 fade-in" style="background:var(--primary-soft); border:1px solid var(--primary);">
+        <div id="inapp-alerts-box" class="hidden rounded-2xl p-3.5 space-y-1.5" style="background:var(--primary-soft); border:1px solid var(--primary);">
           <div class="flex items-center justify-between">
             <p class="text-xs font-extrabold" style="color:var(--primary);">🔔 تنبيهات جديدة</p>
             <button onclick="dismissInAppAlerts()" class="text-[10px] font-bold text-muted">إخفاء</button>
@@ -188,232 +273,337 @@
           <div id="inapp-alerts-list" class="space-y-1 text-[11px] font-semibold"></div>
         </div>
 
-        <div class="rounded-2xl p-4 text-white shadow-sm space-y-3" style="background: linear-gradient(135deg, #1d4ed8, #2563eb);">
+        <div class="rounded-3xl p-4 text-white hero-grad shadow-xl space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-[11px] text-blue-100">مرحباً بك في نسختك المحفوظة،</p>
-              <h2 id="dash-student-name" class="text-lg font-extrabold truncate">طالب غزة</h2>
-              <p id="dash-student-uni" class="text-xs text-blue-100 truncate">الكلية الجامعية للعلوم التطبيقية (UCAS)</p>
+              <p class="text-[11px] text-blue-100">أهلاً بك في بوابة دراستي</p>
+              <h2 id="dash-student-name" class="text-xl font-black truncate">طالب</h2>
+              <p id="dash-student-uni" class="text-xs text-blue-100 truncate"></p>
             </div>
-            <div class="text-center rounded-xl px-3 py-1.5 bg-white/15 shrink-0">
-              <p class="text-[10px] text-blue-100">التراكمي</p>
-              <p id="dash-gpa-pill" class="text-sm font-extrabold">--</p>
+            <div class="text-center rounded-2xl px-3 py-2 bg-white/15 shrink-0">
+              <p class="text-[10px] text-blue-100">المواد</p>
+              <p id="dash-courses-count" class="text-base font-black">0</p>
             </div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/15">
-            <a id="dash-open-moodle" href="https://moodle.ucas.edu.ps" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white text-blue-700 text-[11px] font-extrabold">فتح مودل الرسمي ↗</a>
-            <button id="btn-text-only-sync" class="px-3 py-1.5 rounded-lg bg-white/20 text-[11px] font-bold">⚡ سحب كل البيانات</button>
+            <a id="dash-open-moodle" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white text-blue-700 text-[11px] font-extrabold">فتح مودل ↗</a>
+            <button id="btn-share-summary" class="px-3 py-1.5 rounded-xl bg-white/20 text-[11px] font-bold">📋 نسخ ملخص اليوم</button>
           </div>
         </div>
 
         <div id="api-status-banner" class="hidden rounded-xl p-3 text-xs leading-relaxed font-semibold" style="background:var(--warning-soft); border:1px solid var(--warning); color:var(--warning);"></div>
 
+        <!-- مصفوفة الأولويات السريعة -->
         <div class="grid grid-cols-3 gap-2">
-          <button onclick="scrollToNearestTask()" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">⏰</span><span class="text-[11px] font-bold">أقرب تسليم</span></button>
-          <button onclick="openQuickNoteAction()" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">📝</span><span class="text-[11px] font-bold">ملاحظة سريعة</span></button>
-          <button onclick="switchTab('tools', 'compress')" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">🗜️</span><span class="text-[11px] font-bold">ضغط صورة واجب</span></button>
+          <button onclick="scrollToNearestTask()" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">⚡</span><span class="text-[11px] font-extrabold">الأولوية الآن</span></button>
+          <button onclick="switchTab('inbox')" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">✉️</span><span class="text-[11px] font-extrabold">رسائل مودل</span></button>
+          <button onclick="switchTab('tools', 'exams')" class="card p-3 flex flex-col items-center gap-1"><span class="text-lg">📅</span><span class="text-[11px] font-extrabold">الامتحانات</span></button>
         </div>
 
+        <!-- عناصر مجدولة بانتظار الفتح -->
+        <div id="scheduled-section" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold">⏳ مواد وواجبات مجدولة (عدّاد الفتح)</h3>
+            <span id="scheduled-count" class="text-[10px] text-muted"></span>
+          </div>
+          <div id="dash-scheduled-list" class="space-y-2"></div>
+        </div>
+
+        <!-- الواجبات والكويزات -->
         <div id="urgent-tasks-section" class="space-y-2">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold">الواجبات المطلوبة (غير المسلّمة)</h3>
+            <h3 class="text-sm font-extrabold">الواجبات والكويزات (حالة الإنجاز والتقييم)</h3>
             <span id="tasks-count-pill" class="text-[10px] text-muted"></span>
           </div>
           <div id="dash-tasks-list" class="space-y-2"></div>
         </div>
 
+        <!-- الامتحانات -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold">العدّاد التنازلي للامتحانات والأحداث</h3>
-            <button onclick="switchTab('tools', 'exams')" class="text-xs font-bold" style="color:var(--primary);">إدارة</button>
+            <h3 class="text-sm font-extrabold">جدول الامتحانات القريبة</h3>
+            <button onclick="switchTab('tools', 'exams')" class="text-xs font-extrabold" style="color:var(--primary);">إدارة الجدول</button>
           </div>
           <div id="dash-exams-grid" class="grid grid-cols-2 gap-2"></div>
         </div>
-
-        <div class="card p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold">جدول المواد ومُلخص الغياب</h3>
-            <button onclick="switchTab('courses')" class="text-xs font-bold" style="color:var(--primary);">تفاصيل المواد</button>
-          </div>
-          <div id="dash-schedule-list" class="space-y-2"></div>
-        </div>
       </section>
 
+      <!-- المواد -->
       <section id="tab-courses" class="hidden space-y-3 fade-in">
         <div id="courses-list-wrap" class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold">موادي المسجلة</h2>
-            <span id="courses-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--success-soft); color:var(--success);"></span>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-black">المساقات الدراسية</h2>
+            <span id="courses-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:var(--success-soft); color:var(--success);"></span>
           </div>
+          <input id="course-search" type="text" placeholder="ابحث عن مساق أو ملف أو إعلان..." class="input-base w-full px-3.5 py-2.5 text-xs">
           <div id="courses-grid" class="space-y-2.5"></div>
         </div>
+
         <div id="course-detail-wrap" class="hidden space-y-3 fade-in">
-          <button id="btn-back-courses" class="inline-flex items-center gap-1 text-xs font-extrabold" style="color:var(--primary);"><span>→</span> العودة لقائمة المواد</button>
+          <button id="btn-back-courses" class="inline-flex items-center gap-1 text-xs font-extrabold" style="color:var(--primary);"><span>→</span> العودة للمساقات</button>
           <div class="card p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <span id="cd-code" class="text-[11px] font-bold" style="color:var(--primary);"></span>
-                <h2 id="cd-name" class="text-lg font-extrabold leading-tight"></h2>
-                <p id="cd-instructor" class="text-xs text-muted mt-0.5"></p>
+                <span id="cd-code" class="text-[11px] font-extrabold" style="color:var(--primary);"></span>
+                <h2 id="cd-name" class="text-lg font-black leading-tight"></h2>
               </div>
               <span id="cd-grade" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold surface-2"></span>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface-2">
-              <button data-csub="files" class="csub-btn py-2 rounded-lg text-[11px] font-bold">المحتوى والإعلانات</button>
-              <button data-csub="tasks" class="csub-btn py-2 rounded-lg text-[11px] font-bold">الواجبات المطلوبة</button>
-              <button data-csub="notes" class="csub-btn py-2 rounded-lg text-[11px] font-bold">ملاحظاتي</button>
+
+            <!-- ترتيب المحتوى -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] font-bold text-muted">ترتيب المحتوى:</span>
+              <div class="flex gap-1 p-1 rounded-xl surface-2">
+                <button data-sort="moodle" class="sort-btn px-2.5 py-1 rounded-lg text-[10px] font-extrabold">المودل الرسمي</button>
+                <button data-sort="newest" class="sort-btn px-2.5 py-1 rounded-lg text-[10px] font-extrabold">الأحدث أولاً</button>
+                <button data-sort="oldest" class="sort-btn px-2.5 py-1 rounded-lg text-[10px] font-extrabold">الأقدم أولاً</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1 p-1 rounded-xl surface-2">
+              <button data-csub="files" class="csub-btn py-2 rounded-lg text-[10px] font-extrabold">المحتوى</button>
+              <button data-csub="tasks" class="csub-btn py-2 rounded-lg text-[10px] font-extrabold">الواجبات</button>
+              <button data-csub="notes" class="csub-btn py-2 rounded-lg text-[10px] font-extrabold">ملاحظاتي</button>
+              <button data-csub="cards" class="csub-btn py-2 rounded-lg text-[10px] font-extrabold">بطاقات</button>
             </div>
           </div>
+
           <div id="csub-files" class="space-y-2"></div>
           <div id="csub-tasks" class="hidden space-y-2"></div>
-          <div id="csub-notes" class="hidden space-y-3">
-            <div class="card p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-extrabold">ملاحظاتي ومسودات الواجبات</h3>
-                <span id="cd-note-status" class="text-[10px] font-bold" style="color:var(--success);">حفظ تلقائي بدون نت</span>
-              </div>
-              <textarea id="cd-note-area" rows="6" placeholder="اكتب ملخصاتك..." class="input-base w-full p-3 text-sm"></textarea>
+          <div id="csub-notes" class="hidden card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold">ملاحظات المساق</h3>
+              <button id="btn-gen-cards" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold text-white" style="background:var(--primary);">توليد بطاقات مراجعة</button>
             </div>
+            <textarea id="cd-note-area" rows="6" placeholder="اكتب ملخصاتك وأفكارك..." class="input-base w-full p-3 text-sm"></textarea>
           </div>
+          <div id="csub-cards" class="hidden space-y-2"></div>
         </div>
       </section>
 
+      <!-- الرسائل والإشعارات -->
+      <section id="tab-inbox" class="hidden space-y-3 fade-in">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">رسائل وإشعارات مودل</h2>
+          <button id="btn-refresh-inbox" class="px-3 py-1.5 rounded-xl text-xs font-extrabold surface-2" style="color:var(--primary);">تحديث</button>
+        </div>
+        <div class="card p-4 space-y-2.5">
+          <h3 class="text-xs font-extrabold" style="color:var(--primary);">💬 الرسائل</h3>
+          <div id="moodle-messages-list" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="card p-4 space-y-2.5">
+          <h3 class="text-xs font-extrabold" style="color:var(--success);">🔔 إشعارات المنصة</h3>
+          <div id="moodle-notifs-list" class="space-y-2 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- الأدوات -->
       <section id="tab-tools" class="hidden space-y-3 fade-in">
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button data-tool="compress" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">🗜️ ضغط الصور</button>
-          <button data-tool="gpa" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">📊 حاسبة المعدل</button>
-          <button data-tool="exams" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">⏳ الامتحانات</button>
-          <button data-tool="study" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold surface-2">🧠 بومودورو</button>
+          <button data-tool="compress" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold surface-2">🗜️ ضغط صور وملفات</button>
+          <button data-tool="exams" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold surface-2">📅 جدول الامتحانات</button>
+          <button data-tool="study" class="tool-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold surface-2">🧠 مؤقت التركيز</button>
         </div>
+
+        <!-- ضغط الصور والملفات -->
         <div id="tool-compress" class="card p-4 space-y-3">
-          <h3 class="text-sm font-extrabold">ضغط وتصغير صور الواجبات</h3>
-          <input id="comp-quality" type="range" min="20" max="90" value="60" class="w-full accent-blue-600">
+          <h3 class="text-sm font-black">ضغط وتجميع الصور والملفات</h3>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-bold text-muted">
+              <span>جودة ضغط الصور</span>
+              <span id="comp-quality-val">65%</span>
+            </div>
+            <input id="comp-quality" type="range" min="25" max="90" value="65" class="w-full accent-blue-600">
+          </div>
           <label class="block w-full py-5 border-2 border-dashed rounded-2xl text-center cursor-pointer" style="border-color:var(--border);">
-            <input id="comp-file-input" type="file" accept="image/*" class="hidden">
-            <span class="text-xs font-extrabold">اضغط لاختيار صورة الواجب</span>
+            <input id="comp-file-input" type="file" accept="image/*,.pdf,.txt,.doc,.docx" multiple class="hidden">
+            <span class="text-xs font-extrabold">اختر صورة أو عدة صور/ملفات للضغط أو الدمج في PDF</span>
           </label>
-          <div id="comp-result-box" class="hidden space-y-2">
+          <div id="comp-result-box" class="hidden space-y-2.5">
             <p class="text-xs text-center"><span id="comp-before"></span> ← <b id="comp-after" style="color:var(--success);"></b></p>
-            <img id="comp-preview" class="w-full max-h-48 object-contain rounded-xl">
-            <a id="comp-download" class="block w-full py-2.5 rounded-xl text-center text-white text-xs font-extrabold" style="background:var(--primary);">تحميل الصورة</a>
+            <div id="comp-preview-list" class="grid grid-cols-2 gap-2"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <a id="comp-download" class="py-2.5 rounded-xl text-center text-white text-xs font-extrabold" style="background:var(--primary);">تحميل المضغوط</a>
+              <button id="comp-pdf-btn" type="button" class="py-2.5 rounded-xl text-center text-white text-xs font-extrabold" style="background:var(--success);">دمج الصور في PDF</button>
+            </div>
           </div>
         </div>
-        <div id="tool-gpa" class="hidden card p-4 space-y-3">
-          <h3 class="text-sm font-extrabold">حاسبة المعدل</h3>
-          <div id="gpa-rows" class="space-y-2"></div>
-          <button id="gpa-add-btn" class="w-full py-2 rounded-xl surface-2 text-xs font-extrabold">+ إضافة مادة</button>
-          <div class="p-3 rounded-xl text-center" style="background:var(--success-soft);"><p id="gpa-sem-out" class="text-lg font-extrabold" style="color:var(--success);">0.00</p></div>
-        </div>
+
+        <!-- جدول الامتحانات -->
         <div id="tool-exams" class="hidden space-y-3">
-          <div class="card p-4 space-y-2">
-            <h3 class="text-sm font-extrabold">إضافة امتحان</h3>
-            <input id="exam-title-in" type="text" placeholder="اسم الامتحان" class="input-base w-full px-3 py-2 text-xs">
-            <input id="exam-date-in" type="datetime-local" class="input-base w-full px-3 py-2 text-xs">
-            <button id="exam-add-btn" class="w-full py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">حفظ</button>
+          <div class="card p-4 space-y-2.5">
+            <h3 class="text-sm font-black">إضافة / تعديل امتحان</h3>
+            <input id="exam-id-in" type="hidden">
+            <select id="exam-course-in" class="input-base w-full px-3 py-2 text-xs font-bold"></select>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="exam-type-in" class="input-base px-3 py-2 text-xs font-bold">
+                <option value="ميد (Midterm)">ميد (Midterm)</option>
+                <option value="فاينل (Final)">فاينل (Final)</option>
+                <option value="كويز (Quiz)">كويز (Quiz)</option>
+                <option value="عملي / شفوي">عملي / شفوي</option>
+              </select>
+              <select id="exam-mode-in" class="input-base px-3 py-2 text-xs font-bold">
+                <option value="وجاهي">وجاهي</option>
+                <option value="إلكتروني">إلكتروني</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="exam-date-in" type="datetime-local" class="input-base px-3 py-2 text-xs">
+              <input id="exam-room-in" type="text" placeholder="القاعة / الرابط" class="input-base px-3 py-2 text-xs">
+            </div>
+            <select id="exam-remind-in" class="input-base w-full px-3 py-2 text-xs font-bold">
+              <option value="1">تنبيه قبل ساعة</option>
+              <option value="6">تنبيه قبل 6 ساعات</option>
+              <option value="24" selected>تنبيه قبل 24 ساعة</option>
+              <option value="72">تنبيه قبل 3 أيام</option>
+            </select>
+            <textarea id="exam-notes-in" rows="2" placeholder="ملاحظات: المواضيع أو الفصول الداخلة في الاختبار..." class="input-base w-full p-2.5 text-xs"></textarea>
+            <div class="flex gap-2">
+              <button id="exam-add-btn" class="flex-1 py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">حفظ الامتحان</button>
+              <button id="exam-cancel-btn" type="button" class="hidden px-4 py-2.5 rounded-xl surface-2 text-xs font-bold">إلغاء</button>
+            </div>
           </div>
           <div id="exams-manage-list" class="space-y-2"></div>
         </div>
+
+        <!-- مؤقت التركيز -->
         <div id="tool-study" class="hidden card p-4 text-center space-y-3">
-          <h3 class="text-sm font-extrabold">مؤقت بومودورو</h3>
-          <div id="pomo-display" class="text-4xl font-extrabold py-2">25:00</div>
-          <button id="pomo-toggle" class="px-6 py-2 rounded-xl text-white text-xs font-extrabold" style="background:var(--primary);">ابدأ</button>
+          <h3 class="text-sm font-black">مؤقت التركيز الدراسي</h3>
+          <select id="pomo-course" class="input-base w-full px-3 py-2 text-xs font-bold"></select>
+          <div id="pomo-display" class="text-5xl font-black py-2">25:00</div>
+          <p id="pomo-logged" class="text-xs text-muted">دقائق الدراسة المسجلة اليوم: 0 دقيقة</p>
+          <button id="pomo-toggle" class="px-8 py-2.5 rounded-xl text-white text-xs font-extrabold hero-grad">ابدأ</button>
         </div>
       </section>
 
+      <!-- الإعدادات -->
       <section id="tab-settings" class="hidden space-y-3 fade-in">
-        <!-- إعدادات الإشعارات والتذكير -->
         <div class="card p-4 space-y-3">
-          <h3 class="text-sm font-extrabold">🔔 إعدادات الإشعارات والتذكير</h3>
+          <h3 class="text-sm font-black">🔔 إعدادات الإشعارات</h3>
           <label class="flex items-center justify-between text-xs gap-2">
-            <span>إشعار عند نزول واجب / محاضرة / فيديو / إعلان جديد</span>
-            <input id="pref-notif-new" type="checkbox" class="w-4 h-4 accent-blue-600 shrink-0" checked>
+            <span>إشعار عند نزول واجب / محاضرة / إعلان جديد</span>
+            <input id="pref-notif-new" type="checkbox" class="w-4 h-4 accent-blue-600" checked>
           </label>
           <label class="flex items-center justify-between text-xs gap-2">
             <span>تذكير قبل انتهاء موعد الواجب</span>
-            <input id="pref-notif-due" type="checkbox" class="w-4 h-4 accent-blue-600 shrink-0" checked>
+            <input id="pref-notif-due" type="checkbox" class="w-4 h-4 accent-blue-600" checked>
           </label>
-          <div class="space-y-1">
-            <label class="block text-[11px] text-muted">المدة قبل موعد التسليم:</label>
-            <select id="pref-notif-hours" class="input-base w-full px-3 py-2 text-xs font-bold">
-              <option value="2">قبل ساعتين</option>
-              <option value="6">قبل 6 ساعات</option>
-              <option value="24" selected>قبل يوم واحد (24 ساعة)</option>
-              <option value="48">قبل يومين (48 ساعة)</option>
-            </select>
-          </div>
+          <select id="pref-notif-hours" class="input-base w-full px-3 py-2 text-xs font-bold">
+            <option value="2">قبل ساعتين</option>
+            <option value="6">قبل 6 ساعات</option>
+            <option value="24" selected>قبل 24 ساعة</option>
+            <option value="48">قبل 48 ساعة</option>
+          </select>
         </div>
 
         <div class="card p-4 space-y-2.5">
-          <h3 class="text-sm font-extrabold">سجل الاتصال والمزامنة</h3>
-          <div id="conn-log-list" class="space-y-1.5 max-h-56 overflow-y-auto text-[11px]"></div>
+          <h3 class="text-sm font-black">سجل المزامنة (آخر 5)</h3>
+          <div id="conn-log-list" class="space-y-1.5 text-[11px]"></div>
         </div>
+
         <button id="btn-logout-wipe" class="w-full py-3.5 rounded-2xl text-white text-sm font-extrabold" style="background:var(--danger);">تسجيل الخروج ومسح البيانات</button>
       </section>
     </main>
 
-    <!-- الشريط السفلي مع الأيقونات -->
+    <!-- الشريط السفلي -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 safe-bottom" style="background:var(--surface); border-top:1px solid var(--border);">
-      <div class="max-w-2xl mx-auto grid grid-cols-4">
-        <button data-tab="dashboard" class="bnav-btn py-2 flex flex-col items-center justify-center gap-1 font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
-          </svg>
-          <span class="text-[11px]">الرئيسية</span>
-        </button>
-        <button data-tab="courses" class="bnav-btn py-2 flex flex-col items-center justify-center gap-1 font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-          </svg>
-          <span class="text-[11px]">المواد</span>
-        </button>
-        <button data-tab="tools" class="bnav-btn py-2 flex flex-col items-center justify-center gap-1 font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
-          </svg>
-          <span class="text-[11px]">الأدوات</span>
-        </button>
-        <button data-tab="settings" class="bnav-btn py-2 flex flex-col items-center justify-center gap-1 font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-          <span class="text-[11px]">الإعدادات</span>
-        </button>
+      <div class="max-w-2xl mx-auto grid grid-cols-5">
+        <button data-tab="dashboard" class="bnav-btn py-2 flex flex-col items-center gap-0.5 font-bold"><span class="text-base">🏠</span><span class="text-[10px]">الرئيسية</span></button>
+        <button data-tab="courses" class="bnav-btn py-2 flex flex-col items-center gap-0.5 font-bold"><span class="text-base">📚</span><span class="text-[10px]">المواد</span></button>
+        <button data-tab="inbox" class="bnav-btn py-2 flex flex-col items-center gap-0.5 font-bold"><span class="text-base">✉️</span><span class="text-[10px]">الرسائل</span></button>
+        <button data-tab="tools" class="bnav-btn py-2 flex flex-col items-center gap-0.5 font-bold"><span class="text-base">🛠️</span><span class="text-[10px]">الأدوات</span></button>
+        <button data-tab="settings" class="bnav-btn py-2 flex flex-col items-center gap-0.5 font-bold"><span class="text-base">⚙️</span><span class="text-[10px]">الإعدادات</span></button>
       </div>
     </nav>
   </div>
 
+  <!-- فقاعة Gemini -->
+  <div id="gemini-bubble" title="اسحبني أو اضغط لفتح مساعد دراستي">✨</div>
+  <div id="gemini-chat-panel" role="dialog" aria-label="مساعد دراستي الذكي">
+    <div id="gemini-chat-header">
+      <span>✨ مساعد دراستي</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="gemini-save-plan" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface-2">حفظ خطة</button>
+        <button type="button" id="gemini-clear" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface-2">مسح</button>
+        <button type="button" id="gemini-close" class="px-2 py-0.5 rounded-lg text-xs font-extrabold text-white" style="background:var(--danger);">✕</button>
+      </div>
+    </div>
+    <div id="gemini-key-bar">
+      <input id="gemini-key-input" type="password" dir="ltr" placeholder="Gemini API Key (يُحفظ دائماً)" class="input-base flex-1 px-2.5 py-1.5 text-xs">
+      <button type="button" id="gemini-save-key" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white shrink-0" style="background:var(--primary);">حفظ</button>
+    </div>
+    <div id="gemini-quick-prompts" class="no-scrollbar">
+      <button type="button" class="g-chip" data-q="شو علي هاد الأسبوع ورتبلي إياه حسب الأولوية؟">📅 خطة الأسبوع</button>
+      <button type="button" class="g-chip" data-q="شو نزل اليوم من محاضرات أو إعلانات أو واجبات؟">🆕 شو نزل اليوم</button>
+      <button type="button" class="g-chip" data-q="لخص لي أهم النقاط والواجبات القادمة">📝 ملخص سريع</button>
+    </div>
+    <div id="gemini-chat-messages">
+      <div class="g-msg g-ai">أهلاً! مفتاحك يُحفظ تلقائياً بمجرد إدخاله مرة واحدة. اسألني عن واجباتك، امتحاناتك، أو خطة أسبوعك.</div>
+    </div>
+    <form id="gemini-chat-form">
+      <input id="gemini-text" type="text" placeholder="اسأل أي شيء..." required class="input-base flex-1 px-3 py-2 text-xs">
+      <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-extrabold text-white shrink-0" style="background:var(--primary);">إرسال</button>
+    </form>
+  </div>
+
   <script>
     const STORE = {
-      SESSION: 'dirasati_v2_session',
-      PREFS: 'dirasati_v2_prefs',
-      COURSES: 'dirasati_v3_real_courses',
-      NOTES: 'dirasati_v2_notes',
-      ABSENCE: 'dirasati_v2_absence',
-      GPA: 'dirasati_v2_gpa',
-      EXAMS: 'dirasati_v2_exams',
-      LOG: 'dirasati_v2_conn_log',
-      SYNC: 'dirasati_v2_last_sync',
-      NOTIF_PREFS: 'dirasati_v3_notif_prefs',
-      KNOWN_ITEMS: 'dirasati_v3_known_items',
-      ALERTS: 'dirasati_v3_inapp_alerts'
+      SESSION: 'dirasati_v4_session',
+      SAVED_LOGIN: 'dirasati_v4_saved_login',
+      PREFS: 'dirasati_v4_prefs',
+      COURSES: 'dirasati_v4_courses',
+      FAV_COURSES: 'dirasati_v4_fav_courses',
+      SORT_MODE: 'dirasati_v4_sort_mode',
+      NOTES: 'dirasati_v4_notes',
+      CARDS: 'dirasati_v4_cards',
+      EXAMS: 'dirasati_v4_exams',
+      INBOX: 'dirasati_v4_inbox',
+      STUDY_MIN: 'dirasati_v4_study_min',
+      LOG: 'dirasati_v4_conn_log',
+      SYNC: 'dirasati_v4_last_sync',
+      NOTIF_PREFS: 'dirasati_v4_notif_prefs',
+      KNOWN_ITEMS: 'dirasati_v4_known_items',
+      ALERTS: 'dirasati_v4_inapp_alerts',
+      GEMINI_KEY: 'dirasati_gemini_api_key',
+      BUBBLE_POS: 'dirasati_gemini_bubble_pos',
+      CHAT_HIST: 'dirasati_gemini_chat_hist'
     };
 
-    let activeCourseId = null;
+    let activeCourseId = null, lastAiReply = '';
     let pomoTimer = null, pomoSeconds = 25 * 60, pomoRunning = false;
     const $ = id => document.getElementById(id);
     const getJSON = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
     const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
+    function normalizeUrl(raw) {
+      let u = (raw || '').trim();
+      if (!u) return '';
+      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      return u.replace(/\/+$/, '');
+    }
+
+    function openExternalLink(url) {
+      if (!url) return;
+      try {
+        const Browser = window.Capacitor?.Plugins?.Browser;
+        if (Browser && typeof Browser.open === 'function') { Browser.open({ url }); return; }
+      } catch {}
+      const a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
     function toast(msg) {
       $('toast-text').textContent = msg; $('toast').classList.remove('hidden');
-      setTimeout(() => $('toast').classList.add('hidden'), 2800);
+      clearTimeout(toast._t); toast._t = setTimeout(() => $('toast').classList.add('hidden'), 2600);
     }
+
     function addConnLog(message) {
       const logs = getJSON(STORE.LOG, []);
       logs.unshift({ time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }), message });
-      setJSON(STORE.LOG, logs.slice(0, 30));
+      setJSON(STORE.LOG, logs.slice(0, 5));
     }
+
     function updateNetUI() {
       const p = $('net-pill'); if (!p) return;
       p.style.background = navigator.onLine ? 'var(--success-soft)' : 'var(--warning-soft)';
@@ -429,46 +619,57 @@
     }
     $('quick-theme-btn').onclick = () => { const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' }); const o = ['dark', 'amoled', 'light']; p.theme = o[(o.indexOf(p.theme || 'dark') + 1) % o.length]; setJSON(STORE.PREFS, p); applyPrefs(); };
     $('quick-font-btn').onclick = () => { const p = getJSON(STORE.PREFS, { theme: 'dark', font: 'md' }); const o = ['sm', 'md', 'lg']; p.font = o[(o.indexOf(p.font || 'md') + 1) % o.length]; setJSON(STORE.PREFS, p); applyPrefs(); };
+
     $('login-uni').onchange = e => { $('custom-url-box').classList.toggle('hidden', e.target.value !== 'custom'); };
+    $('btn-open-any-moodle').onclick = () => { const u = normalizeUrl($('login-custom-url').value); if (u) openExternalLink(u); };
+
+    function hydrateSavedLogin() {
+      const saved = getJSON(STORE.SAVED_LOGIN, null);
+      if (!saved) return;
+      $('login-remember').checked = true;
+      $('login-user').value = saved.user || '';
+      $('login-pass').value = saved.pass || '';
+      const opts = [...$('login-uni').options].map(o => o.value);
+      if (opts.includes(saved.url)) {
+        $('login-uni').value = saved.url;
+        $('custom-url-box').classList.add('hidden');
+      } else if (saved.url) {
+        $('login-uni').value = 'custom';
+        $('custom-url-box').classList.remove('hidden');
+        $('login-custom-url').value = saved.url;
+      }
+    }
 
     async function smartFetch(url, timeoutMs = 12000, maxRetries = 2, options = {}) {
       let lastErr = null;
       for (let i = 1; i <= maxRetries; i++) {
         const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeoutMs);
         try { const res = await fetch(url, { ...options, signal: ctrl.signal }); clearTimeout(t); return res; }
-        catch (e) { clearTimeout(t); lastErr = e; if (i < maxRetries) await new Promise(r => setTimeout(r, 700 * i)); }
+        catch (e) { clearTimeout(t); lastErr = e; if (i < maxRetries) await new Promise(r => setTimeout(r, 650 * i)); }
       }
       throw lastErr;
     }
 
-    // ===== نظام الإشعارات التلقائي (في الجوال + داخل التطبيق) =====
-    function getNotifPrefs() {
-      return getJSON(STORE.NOTIF_PREFS, { enabledNew: true, enabledDue: true, hoursBefore: 24 });
-    }
     async function ensureNotifPermission() {
       try {
-        if (window.Capacitor?.Plugins?.LocalNotifications) {
-          await window.Capacitor.Plugins.LocalNotifications.requestPermissions();
-        } else if ('Notification' in window && Notification.permission === 'default') {
-          await Notification.requestPermission();
-        }
-      } catch (e) {}
+        if (window.Capacitor?.Plugins?.LocalNotifications) await window.Capacitor.Plugins.LocalNotifications.requestPermissions();
+        else if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission();
+      } catch {}
     }
+
     async function pushPhoneNotification(title, body, id = null, scheduleAt = null) {
       try {
         const LN = window.Capacitor?.Plugins?.LocalNotifications;
-        const notifId = id || Math.floor(Math.random() * 100000);
         if (LN) {
-          const payload = { id: notifId, title, body };
-          if (scheduleAt) payload.schedule = { at: scheduleAt };
+          const payload = { id: id || Math.floor(Math.random() * 100000), title, body };
+          if (scheduleAt && scheduleAt.getTime() > Date.now()) payload.schedule = { at: scheduleAt };
           await LN.schedule({ notifications: [payload] });
           return;
         }
-        if (!scheduleAt && 'Notification' in window && Notification.permission === 'granted') {
-          new Notification(title, { body });
-        }
-      } catch (e) {}
+        if (!scheduleAt && 'Notification' in window && Notification.permission === 'granted') new Notification(title, { body });
+      } catch {}
     }
+
     function renderInAppAlerts() {
       const alerts = getJSON(STORE.ALERTS, []);
       const box = $('inapp-alerts-box');
@@ -479,74 +680,46 @@
     }
     window.dismissInAppAlerts = () => { setJSON(STORE.ALERTS, []); renderInAppAlerts(); };
 
-    function checkNewAndScheduleReminders(courses) {
-      const prefs = getNotifPrefs();
-      const known = new Set(getJSON(STORE.KNOWN_ITEMS, []));
-      const currentKeys = [];
-      const isFirstRun = known.size === 0;
-      const newAlerts = [];
-
-      courses.forEach(c => {
-        (c.files || []).forEach(f => {
-          const key = `f:${c.id}:${f.name}`;
-          currentKeys.push(key);
-          if (!isFirstRun && !known.has(key) && prefs.enabledNew) {
-            const kind = f.type === 'announcement' ? 'إعلان جديد' : (f.type === 'link' ? 'رابط / فيديو جديد' : 'محاضرة / ملف جديد');
-            const msg = `${kind} (${c.code}): ${f.name}`;
-            newAlerts.push(msg);
-            pushPhoneNotification(`${kind} — ${c.code}`, f.name);
-          }
+    async function fetchInboxData(base) {
+      const messages = [], notifs = [];
+      try {
+        const site = await (await smartFetch(`${base}&wsfunction=core_webservice_get_site_info`, 9000, 1)).json();
+        if (site?.userid) {
+          const conv = await (await smartFetch(`${base}&wsfunction=core_message_get_conversations&userid=${site.userid}&limitnum=15`, 9000, 1)).json();
+          (conv?.conversations || []).forEach(c => {
+            const last = c.messages?.[0];
+            messages.push({
+              id: c.id,
+              sender: c.name || 'محادثة مودل',
+              text: (last?.text || '').replace(/<[^>]+>/g, ' ').trim() || 'رسالة جديدة',
+              time: last?.timecreated ? new Date(last.timecreated * 1000).toLocaleString('ar-EG') : ''
+            });
+          });
+        }
+      } catch {}
+      try {
+        const nRes = await (await smartFetch(`${base}&wsfunction=message_popup_get_popup_notifications&limit=15`, 9000, 1)).json();
+        (nRes?.notifications || []).forEach(n => {
+          notifs.push({
+            id: n.id,
+            title: n.subject || 'إشعار مودل',
+            text: (n.text || n.fullmessage || '').replace(/<[^>]+>/g, ' ').trim(),
+            time: n.timecreated ? new Date(n.timecreated * 1000).toLocaleString('ar-EG') : ''
+          });
         });
-        (c.tasks || []).forEach(t => {
-          const key = `t:${c.id}:${t.id}`;
-          currentKeys.push(key);
-          if (!isFirstRun && !known.has(key) && prefs.enabledNew) {
-            const msg = `واجب جديد (${c.code}): ${t.title}`;
-            newAlerts.push(msg);
-            pushPhoneNotification(`واجب جديد — ${c.code}`, `${t.title} (${t.status})`);
-          }
-          if (prefs.enabledDue && t.dueHours != null && t.dueHours > 0) {
-            if (t.dueHours <= prefs.hoursBefore) {
-              newAlerts.push(`⏰ تذكير (${c.code}): ${t.title} — ${t.status}`);
-            }
-            const dueMs = Date.now() + t.dueHours * 3600000;
-            const remindMs = dueMs - prefs.hoursBefore * 3600000;
-            if (remindMs > Date.now()) {
-              pushPhoneNotification(
-                `تذكير تسليم واجب — ${c.code}`,
-                `متبقي ${prefs.hoursBefore} ساعة على تسليم: ${t.title}`,
-                Number(t.id) || null,
-                new Date(remindMs)
-              );
-            }
-          }
-        });
-      });
-
-      setJSON(STORE.KNOWN_ITEMS, currentKeys);
-      if (newAlerts.length) {
-        const old = getJSON(STORE.ALERTS, []);
-        setJSON(STORE.ALERTS, [...new Set([...newAlerts, ...old])].slice(0, 10));
-        toast(`🔔 وصلت ${newAlerts.length} تنبيهات جديدة!`);
-      }
-      renderInAppAlerts();
+      } catch {}
+      setJSON(STORE.INBOX, { messages, notifs });
+      renderInbox();
     }
 
-    function initNotifSettingsUI() {
-      const p = getNotifPrefs();
-      if ($('pref-notif-new')) {
-        $('pref-notif-new').checked = p.enabledNew;
-        $('pref-notif-due').checked = p.enabledDue;
-        $('pref-notif-hours').value = String(p.hoursBefore);
-        const save = () => setJSON(STORE.NOTIF_PREFS, {
-          enabledNew: $('pref-notif-new').checked,
-          enabledDue: $('pref-notif-due').checked,
-          hoursBefore: Number($('pref-notif-hours').value) || 24
-        });
-        $('pref-notif-new').onchange = save;
-        $('pref-notif-due').onchange = save;
-        $('pref-notif-hours').onchange = save;
-      }
+    function renderInbox() {
+      const inbox = getJSON(STORE.INBOX, { messages: [], notifs: [] });
+      $('moodle-messages-list').innerHTML = inbox.messages.length
+        ? inbox.messages.map(m => `<div class="p-3 rounded-xl surface-2 space-y-1"><div class="flex justify-between font-extrabold"><span>${m.sender}</span><span class="text-[10px] text-muted">${m.time}</span></div><p class="text-muted">${m.text}</p></div>`).join('')
+        : '<p class="text-muted">لا توجد رسائل متاحة من سيرفر الجامعة حالياً.</p>';
+      $('moodle-notifs-list').innerHTML = inbox.notifs.length
+        ? inbox.notifs.map(n => `<div class="p-3 rounded-xl surface-2 space-y-1"><div class="flex justify-between font-extrabold"><span>${n.title}</span><span class="text-[10px] text-muted">${n.time}</span></div><p class="text-muted">${n.text}</p></div>`).join('')
+        : '<p class="text-muted">لا توجد إشعارات إضافية حالياً.</p>';
     }
 
     async function fetchRealMoodleData(silent = false) {
@@ -559,208 +732,143 @@
       try {
         const base = `${s.url}/webservice/rest/server.php?wstoken=${encodeURIComponent(s.token)}&moodlewsrestformat=json`;
         const info = await (await smartFetch(`${base}&wsfunction=core_webservice_get_site_info`)).json();
-        if (info && info.exception) throw new Error(info.message || info.errorcode);
+        if (info?.exception) throw new Error(info.message || info.errorcode);
         s.name = info.fullname || s.name; s.userid = info.userid; setJSON(STORE.SESSION, s);
 
         const coursesData = await (await smartFetch(`${base}&wsfunction=core_enrol_get_users_courses&userid=${info.userid}`)).json();
+        const assignMap = {}, scheduledMap = {};
 
-        let assignMap = {};
         try {
           const aRes = await (await smartFetch(`${base}&wsfunction=mod_assign_get_assignments`, 12000, 1)).json();
-          if (aRes && Array.isArray(aRes.courses)) {
-            for (const ac of aRes.courses) {
-              const list = [];
-              for (const a of (ac.assignments || [])) {
-                const dueMs = (a.duedate || 0) * 1000;
-                const hrs = dueMs > 0 ? Math.round((dueMs - Date.now()) / 3600000) : null;
-                if (dueMs > 0 && hrs < 0) continue;
-
-                let isSubmitted = false;
-                try {
-                  const st = await (await smartFetch(`${base}&wsfunction=mod_assign_get_submission_status&assignid=${a.id}`, 6000, 1)).json();
-                  if (st?.lastattempt?.submission?.status === 'submitted') isSubmitted = true;
-                } catch (e) {}
-                if (isSubmitted) continue;
-
-                const attach = (a.introattachments || []).map(f => ({
-                  name: f.filename || 'مرفق',
-                  url: `${f.fileurl}${f.fileurl.includes('?') ? '&' : '?'}token=${encodeURIComponent(s.token)}`
-                }));
-
-                list.push({
-                  id: String(a.id),
-                  title: a.name || 'واجب',
-                  desc: (a.intro || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
-                  files: attach,
-                  dueHours: hrs,
-                  status: dueMs > 0 ? (hrs >= 24 ? `متبقي ${Math.ceil(hrs / 24)} يوم` : `متبقي ${hrs} ساعة`) : 'مطلوب تسليمه',
-                  url: `${s.url}/mod/assign/view.php?id=${a.cmid || ''}`
-                });
+          for (const ac of (aRes?.courses || [])) {
+            const list = [], sched = [];
+            for (const a of (ac.assignments || [])) {
+              const nowSec = Math.floor(Date.now() / 1000);
+              const openSec = a.allowsubmissionsfromdate || 0;
+              const dueSec = a.duedate || 0;
+              if (openSec > nowSec) {
+                sched.push({ id: 'a' + a.id, title: a.name || 'واجب مجدول', openAt: openSec * 1000, kind: 'واجب' });
+                continue;
               }
-              assignMap[String(ac.id)] = list;
+              let submitted = false, graded = false, gradeText = 'غير مقيّم';
+              try {
+                const st = await (await smartFetch(`${base}&wsfunction=mod_assign_get_submission_status&assignid=${a.id}`, 6000, 1)).json();
+                if (st?.lastattempt?.submission?.status === 'submitted') submitted = true;
+                if (st?.feedback?.grade?.grade && st.feedback.grade.grade !== '-') {
+                  graded = true;
+                  gradeText = `مقيّم: ${st.feedback.grade.grade}`;
+                }
+              } catch {}
+              const hrs = dueSec > 0 ? Math.round((dueSec * 1000 - Date.now()) / 3600000) : null;
+              list.push({
+                id: String(a.id),
+                kind: 'واجب',
+                title: a.name || 'واجب',
+                desc: (a.intro || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+                submitted, graded, gradeText,
+                dueHours: hrs,
+                dueDate: dueSec > 0 ? new Date(dueSec * 1000).toISOString() : null,
+                status: submitted ? 'تم الإنجاز' : (dueSec > 0 ? (hrs < 0 ? 'انتهى الموعد' : (hrs >= 24 ? `متبقي ${Math.ceil(hrs / 24)} يوم` : `متبقي ${hrs} ساعة`)) : 'مطلوب'),
+                url: `${s.url}/mod/assign/view.php?id=${a.cmid || ''}`
+              });
             }
+            assignMap[String(ac.id)] = list;
+            scheduledMap[String(ac.id)] = sched;
           }
-          addConnLog('تم سحب الواجبات المطلوبة فقط.');
-        } catch (e) { addConnLog('تنبيه واجبات: ' + e.message); }
-
-        try {
-          const cal = await (await smartFetch(`${base}&wsfunction=core_calendar_get_calendar_upcoming_view`, 10000, 1)).json();
-          if (cal && Array.isArray(cal.events) && cal.events.length) {
-            const evs = cal.events.map(ev => ({ id: 'ev' + ev.id, title: ev.name, date: new Date(ev.timestart * 1000).toISOString() }));
-            setJSON(STORE.EXAMS, evs);
-          }
-        } catch (e) {}
+        } catch {}
 
         if (Array.isArray(coursesData)) {
           const mapped = await Promise.all(coursesData.map(async c => {
-            let files = [], forumIds = [], gradeStr = '--';
+            const files = [], tasks = [...(assignMap[String(c.id)] || [])], scheduled = [...(scheduledMap[String(c.id)] || [])];
+            let gradeStr = '--';
             try {
               const secs = await (await smartFetch(`${base}&wsfunction=core_course_get_contents&courseid=${c.id}`, 10000, 1)).json();
-              if (Array.isArray(secs)) {
-                secs.forEach(sec => (sec.modules || []).forEach(mod => {
-                  if ((mod.modname === 'label' || mod.modname === 'page') && mod.description) {
-                    const cleanText = mod.description.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-                    if (cleanText) {
-                      files.push({
-                        name: mod.name || 'ملاحظة / إعلان',
-                        section: sec.name || '',
-                        type: 'announcement',
-                        text: cleanText
-                      });
-                    }
-                    return;
-                  }
-                  if (mod.modname === 'forum' && mod.instance) {
-                    forumIds.push({ id: mod.instance, name: mod.name || 'إعلانات المادة' });
-                    return;
-                  }
-                  if (mod.modname === 'url') {
-                    const rawUrl = (mod.contents && mod.contents[0] && mod.contents[0].fileurl) ? mod.contents[0].fileurl : mod.url;
-                    if (rawUrl) {
-                      const isYT = /youtube\.com|youtu\.be/i.test(rawUrl);
-                      const isDrive = /drive\.google\.com|docs\.google\.com/i.test(rawUrl);
-                      files.push({
-                        name: mod.name || 'رابط محاضرة',
-                        section: sec.name || '',
-                        type: 'link',
-                        label: isYT ? '▶️ يوتيوب' : (isDrive ? '📁 درايف' : '🔗 رابط'),
-                        sizeMB: isYT ? 'فيديو' : (isDrive ? 'ملف سحابي' : 'رابط خارجي'),
-                        url: rawUrl
-                      });
-                    }
-                    return;
-                  }
-                  (mod.contents || []).forEach(f => {
-                    if (f.fileurl) {
-                      const sep = f.fileurl.includes('?') ? '&' : '?';
-                      const fname = f.filename || mod.name || 'ملف';
-                      files.push({
-                        name: fname,
-                        section: sec.name || '',
-                        type: 'file',
-                        isPdf: /\.pdf$/i.test(fname),
-                        sizeMB: f.filesize ? (f.filesize / 1048576).toFixed(2) : '0.1',
-                        url: `${f.fileurl}${sep}token=${encodeURIComponent(s.token)}`
-                      });
-                    }
-                  });
-                }));
-              }
-            } catch (e) {}
-
-            for (const fm of forumIds) {
-              try {
-                const fRes = await (await smartFetch(`${base}&wsfunction=mod_forum_get_forum_discussions&forumid=${fm.id}&perpage=5`, 8000, 1)).json();
-                if (fRes && Array.isArray(fRes.discussions)) {
-                  fRes.discussions.forEach(d => {
-                    const cleanMsg = (d.message || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-                    files.unshift({
-                      name: `📢 ${d.subject || d.name || 'إعلان'}`,
-                      section: fm.name,
-                      type: 'announcement',
-                      text: cleanMsg || 'إعلان بدون نص إضافي',
-                      date: d.created ? new Date(d.created * 1000).toLocaleDateString('ar-EG') : ''
-                    });
-                  });
+              const nowSec = Math.floor(Date.now() / 1000);
+              (secs || []).forEach((sec, sIdx) => (sec.modules || []).forEach((mod, mIdx) => {
+                const ts = (mod.dates?.[0]?.timestamp || (nowSec - (sIdx * 86400 + mIdx * 3600))) * 1000;
+                const availFrom = mod.dates?.find(d => d.dataid === 'timeopen')?.timestamp;
+                if (availFrom && availFrom > nowSec) {
+                  scheduled.push({ id: 'm' + mod.id, title: mod.name || 'محتوى مجدول', openAt: availFrom * 1000, kind: mod.modname });
+                  return;
                 }
-              } catch (e) {}
-            }
+                if (mod.modname === 'quiz') {
+                  const done = mod.completiondata?.state === 1 || mod.completiondata?.state === 2;
+                  tasks.push({
+                    id: 'q' + mod.id, kind: 'كويز', title: mod.name || 'كويز',
+                    desc: '', submitted: done, graded: done, gradeText: done ? 'مكتمل' : 'غير مقيّم',
+                    status: done ? 'تم الإنجاز' : 'متاح', url: mod.url || `${s.url}/mod/quiz/view.php?id=${mod.id}`, ts
+                  });
+                  return;
+                }
+                if (mod.modname === 'url') {
+                  const rawUrl = mod.contents?.[0]?.fileurl || mod.url;
+                  if (rawUrl) files.push({ name: mod.name || 'رابط', section: sec.name || '', type: 'link', url: rawUrl, ts });
+                  return;
+                }
+                if ((mod.modname === 'label' || mod.modname === 'page') && mod.description) {
+                  files.push({ name: mod.name || 'إعلان', section: sec.name || '', type: 'announcement', text: mod.description.replace(/<[^>]+>/g, ' ').trim(), ts });
+                  return;
+                }
+                (mod.contents || []).forEach(f => {
+                  if (f.fileurl) {
+                    const sep = f.fileurl.includes('?') ? '&' : '?';
+                    const fname = f.filename || mod.name || 'ملف';
+                    files.push({ name: fname, section: sec.name || '', type: 'file', isPdf: /\.pdf$/i.test(fname), sizeMB: f.filesize ? (f.filesize / 1048576).toFixed(2) : '0.1', url: `${f.fileurl}${sep}token=${encodeURIComponent(s.token)}`, ts });
+                  }
+                });
+              }));
+            } catch {}
 
             try {
-              const gr = await (await smartFetch(`${base}&wsfunction=gradereport_user_get_grade_items&courseid=${c.id}&userid=${info.userid}`, 10000, 1)).json();
-              if (gr && gr.usergrades && gr.usergrades[0] && Array.isArray(gr.usergrades[0].gradeitems)) {
-                const totalItem = gr.usergrades[0].gradeitems.find(x => x.itemtype === 'course');
-                if (totalItem && totalItem.gradeformatted && totalItem.gradeformatted !== '-') gradeStr = totalItem.gradeformatted.replace(/<[^>]+>/g, '');
-              }
-            } catch (e) {}
+              const gr = await (await smartFetch(`${base}&wsfunction=gradereport_user_get_grade_items&courseid=${c.id}&userid=${info.userid}`, 9000, 1)).json();
+              const tot = gr?.usergrades?.[0]?.gradeitems?.find(x => x.itemtype === 'course');
+              if (tot?.gradeformatted && tot.gradeformatted !== '-') gradeStr = tot.gradeformatted.replace(/<[^>]+>/g, '');
+            } catch {}
 
-            return {
-              id: String(c.id), code: c.shortname || `ID-${c.id}`, name: c.fullname || 'مادة',
-              instructor: 'مودل الجامعة', grade: gradeStr,
-              url: `${s.url}/course/view.php?id=${c.id}`,
-              files, tasks: assignMap[String(c.id)] || []
-            };
+            return { id: String(c.id), code: c.shortname || `C-${c.id}`, name: c.fullname || 'مساق', grade: gradeStr, url: `${s.url}/course/view.php?id=${c.id}`, files, tasks, scheduled };
           }));
+
+          const prev = new Set(getJSON(STORE.KNOWN_ITEMS, []));
+          const keys = [], alerts = [];
+          mapped.forEach(c => {
+            c.files.forEach(f => { const k = `f:${c.id}:${f.name}`; keys.push(k); if (prev.size && !prev.has(k)) alerts.push(`جديد في ${c.code}: ${f.name}`); });
+            c.tasks.forEach(t => { const k = `t:${c.id}:${t.id}`; keys.push(k); if (prev.size && !prev.has(k)) alerts.push(`${t.kind} جديد في ${c.code}: ${t.title}`); });
+          });
+          setJSON(STORE.KNOWN_ITEMS, keys);
+          if (alerts.length) {
+            setJSON(STORE.ALERTS, [...alerts, ...getJSON(STORE.ALERTS, [])].slice(0, 10));
+            pushPhoneNotification('تحديثات جديدة في مودل', alerts[0]);
+          }
 
           setJSON(STORE.COURSES, mapped);
           setJSON(STORE.SYNC, new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
-          checkNewAndScheduleReminders(mapped);
+          addConnLog(`مزامنة ${mapped.length} مساق بنجاح.`);
           banner.classList.add('hidden');
-          const totalFiles = mapped.reduce((n, x) => n + x.files.length, 0);
-          const totalTasks = mapped.reduce((n, x) => n + x.tasks.length, 0);
-          addConnLog(`تم سحب ${mapped.length} مادة، ${totalFiles} عنصر، ${totalTasks} واجب مطلوب.`);
-          if (!silent) toast(`تم تحديث ${mapped.length} مادة و${totalTasks} واجب مطلوب ✓`);
+          await fetchInboxData(base);
+          if (!silent) toast('تمت المزامنة ✓');
         }
       } catch (err) {
         banner.classList.remove('hidden'); banner.textContent = 'تنبيه: ' + err.message;
-        addConnLog('خطأ سحب: ' + err.message);
+        addConnLog('خطأ مزامنة: ' + err.message);
       } finally {
         $('sync-spinner').classList.remove('spinning');
         renderDashboard(); renderCourses();
       }
     }
 
-    window.submitHomeworkFromApp = async (assignId, courseId, inputId) => {
-      const input = $(inputId);
-      const file = input && input.files && input.files[0];
-      if (!file) { toast('اختَر ملف الحل (PDF أو صورة) أولاً'); return; }
-      const s = getJSON(STORE.SESSION, null);
-      if (!s || !s.token || !s.url) { toast('يجب تسجيل الدخول أولاً'); return; }
-      if (!navigator.onLine) { toast('أنت بدون نت — لا يمكن الرفع الآن'); return; }
-      const btn = $(`btn-sub-${assignId}`), statusEl = $(`sub-status-${assignId}`);
-      if (btn) { btn.disabled = true; btn.textContent = 'جاري الرفع...'; }
-      if (statusEl) { statusEl.classList.remove('hidden'); statusEl.style.color = 'var(--primary)'; statusEl.textContent = '1/3 جاري رفع الملف...'; }
-      try {
-        const fd = new FormData(); fd.append('file_1', file, file.name);
-        const upRes = await smartFetch(`${s.url}/webservice/upload.php?token=${encodeURIComponent(s.token)}&filearea=draft&itemid=0`, 30000, 1, { method: 'POST', body: fd });
-        const upData = await upRes.json();
-        if (!Array.isArray(upData) || !upData[0] || !upData[0].itemid) throw new Error(upData?.error || 'الجامعة لا تسمح برفع الملفات عبر الـ API');
-        const base = `${s.url}/webservice/rest/server.php?wstoken=${encodeURIComponent(s.token)}&moodlewsrestformat=json`;
-        if (statusEl) statusEl.textContent = '2/3 جاري حفظ الواجب...';
-        const saveRes = await (await smartFetch(`${base}&wsfunction=mod_assign_save_submission&assignmentid=${encodeURIComponent(assignId)}&plugindata[files_filemanager]=${encodeURIComponent(upData[0].itemid)}`, 15000, 1)).json();
-        if (saveRes && saveRes.exception) throw new Error(saveRes.message || saveRes.errorcode);
-        if (statusEl) statusEl.textContent = '3/3 جاري تأكيد التسليم...';
-        await smartFetch(`${base}&wsfunction=mod_assign_submit_for_grading&assignmentid=${encodeURIComponent(assignId)}&acceptsubmissionstatement=1`, 15000, 1);
-        toast('تم تسليم الواجب بنجاح! 🎉');
-        fetchRealMoodleData(false);
-      } catch (err) {
-        if (statusEl) { statusEl.style.color = 'var(--danger)'; statusEl.textContent = `تعذر التسليم المباشر: ${err?.message || 'رفض السيرفر'} — استخدم زر "فتح في مودل ↗".`; }
-        toast('تعذر الرفع المباشر — جرّب مودل الرسمي');
-      } finally { if (btn) { btn.disabled = false; btn.textContent = '📤 تسليم من التطبيق'; } }
-    };
-
     $('btn-test-conn').onclick = async () => {
-      const url = ($('login-uni').value === 'custom' ? $('login-custom-url').value.trim() : $('login-uni').value).replace(/\/$/, '');
+      const url = normalizeUrl($('login-uni').value === 'custom' ? $('login-custom-url').value : $('login-uni').value);
       const box = $('conn-test-status');
       box.classList.remove('hidden'); box.style.background = 'var(--primary-soft)'; box.style.color = 'var(--primary)'; box.textContent = 'جاري الفحص...';
-      try { await smartFetch(`${url}/login/token.php`, 8000, 1); box.style.background = 'var(--success-soft)'; box.style.color = 'var(--success)'; box.textContent = 'السيرفر مستجيب وجاهز ✓'; }
-      catch { box.style.background = 'var(--danger-soft)'; box.style.color = 'var(--danger)'; box.textContent = 'تعذر الاتصال من المتصفح.'; }
+      try { await smartFetch(`${url}/login/token.php`, 8000, 1); box.style.background = 'var(--success-soft)'; box.style.color = 'var(--success)'; box.textContent = 'السيرفر متاح ✓'; }
+      catch { box.style.background = 'var(--danger-soft)'; box.style.color = 'var(--danger)'; box.textContent = 'تعذر الاتصال مباشرة من المتصفح.'; }
     };
 
     $('btn-live-login').onclick = async () => {
-      const url = ($('login-uni').value === 'custom' ? $('login-custom-url').value.trim() : $('login-uni').value).replace(/\/$/, '');
+      const url = normalizeUrl($('login-uni').value === 'custom' ? $('login-custom-url').value : $('login-uni').value);
       const user = $('login-user').value.trim(), pass = $('login-pass').value;
       if (!url || !user || !pass) return;
+      $('login-open-official').href = url;
       $('btn-live-login').disabled = true; $('btn-live-login').textContent = 'جاري الدخول...';
       try {
         const res = await smartFetch(`${url}/login/token.php`, 10000, 2, {
@@ -768,147 +876,440 @@
           body: `username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}&service=moodle_mobile_app`
         });
         const data = await res.json();
-        if (data && data.token) {
-          setJSON(STORE.SESSION, { mode: 'live', name: user, uni: $('login-uni').selectedOptions[0].text, url, token: data.token });
+        if (data?.token) {
+          if ($('login-remember').checked) setJSON(STORE.SAVED_LOGIN, { url, user, pass });
+          else localStorage.removeItem(STORE.SAVED_LOGIN);
+          setJSON(STORE.SESSION, { name: user, uni: $('login-uni').selectedOptions[0].text, url, token: data.token });
           enterApp();
-        } else { $('login-err').classList.remove('hidden'); $('login-err-msg').textContent = data.error || 'بيانات خاطئة'; }
+        } else { $('login-err').classList.remove('hidden'); $('login-err-msg').textContent = data?.error || 'بيانات خاطئة'; }
       } catch { $('login-err').classList.remove('hidden'); $('login-err-msg').textContent = 'تعذر الاتصال بالسيرفر'; }
-      finally { $('btn-live-login').disabled = false; $('btn-live-login').textContent = 'دخول ذكي عبر مودل الجامعة'; }
+      finally { $('btn-live-login').disabled = false; $('btn-live-login').textContent = 'دخول ذكي عبر مودل'; }
     };
 
     function switchTab(tab, sub) {
-      ['dashboard', 'courses', 'tools', 'settings'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
+      ['dashboard', 'courses', 'inbox', 'tools', 'settings'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.bnav-btn').forEach(b => b.style.color = b.dataset.tab === tab ? 'var(--primary)' : 'var(--text-muted)');
       if (tab === 'tools' && sub) switchTool(sub);
-      if (tab === 'settings') $('conn-log-list').innerHTML = getJSON(STORE.LOG, []).map(l => `<div class="p-2 rounded-lg surface-2"><b>${l.time}:</b> ${l.message}</div>`).join('');
+      if (tab === 'settings') $('conn-log-list').innerHTML = getJSON(STORE.LOG, []).slice(0, 5).map(l => `<div class="p-2 rounded-lg surface-2"><b>${l.time}:</b> ${l.message}</div>`).join('') || '<p class="text-muted">لا يوجد سجل بعد.</p>';
+      if (tab === 'inbox') renderInbox();
     }
     document.querySelectorAll('.bnav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+    function fmtCountdown(ms) {
+      const d = ms - Date.now();
+      if (d <= 0) return 'مفتوح الآن';
+      const days = Math.floor(d / 86400000), hrs = Math.floor((d % 86400000) / 3600000), mins = Math.floor((d % 3600000) / 60000);
+      return days > 0 ? `${days}ي ${hrs}س` : `${hrs}س ${mins}د`;
+    }
 
     function renderDashboard() {
       const s = getJSON(STORE.SESSION, {});
       $('dash-student-name').textContent = s.name || 'طالب';
-      $('dash-student-uni').textContent = s.uni || '';
+      $('dash-student-uni').textContent = s.uni || s.url || '';
       if (s.url) $('dash-open-moodle').href = s.url;
       $('top-sync-time').textContent = `آخر تحديث: ${getJSON(STORE.SYNC, 'الآن')}`;
       renderInAppAlerts();
 
       const courses = getJSON(STORE.COURSES, []);
+      $('dash-courses-count').textContent = String(courses.length);
+
+      const sched = [];
+      courses.forEach(c => (c.scheduled || []).forEach(x => sched.push({ ...x, courseCode: c.code })));
+      $('scheduled-section').classList.toggle('hidden', !sched.length);
+      $('scheduled-count').textContent = `${sched.length} عنصر`;
+      $('dash-scheduled-list').innerHTML = sched.sort((a,b) => a.openAt - b.openAt).slice(0, 5).map(x => `
+        <div class="card p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0"><p class="text-xs font-extrabold truncate">${x.title}</p><p class="text-[10px] text-muted">${x.courseCode} • يفتح: ${new Date(x.openAt).toLocaleString('ar-EG')}</p></div>
+          <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:var(--warning-soft); color:var(--warning);">${fmtCountdown(x.openAt)}</span>
+        </div>`).join('');
+
       const tasks = [];
       courses.forEach(c => (c.tasks || []).forEach(t => tasks.push({ ...t, courseName: c.name, courseId: c.id })));
-      $('tasks-count-pill').textContent = `${tasks.length} واجب مطلوب`;
+      tasks.sort((a, b) => Number(a.submitted) - Number(b.submitted) || (a.dueHours ?? 9999) - (b.dueHours ?? 9999));
+      $('tasks-count-pill').textContent = `${tasks.length} عنصر`;
       $('dash-tasks-list').innerHTML = tasks.length
-        ? tasks.map(t => `
+        ? tasks.slice(0, 8).map(t => `
           <div onclick="switchTab('courses');openCourse('${t.courseId}');switchCourseSub('tasks');" class="cursor-pointer card p-3.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <p class="text-sm font-bold truncate">${t.title}</p>
-                <p class="text-[11px] text-muted truncate">${t.courseName}</p>
-              </div>
-              <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:var(--primary-soft); color:var(--primary);">${t.status}</span>
+              <div class="min-w-0"><p class="text-sm font-extrabold truncate">${t.title}</p><p class="text-[11px] text-muted truncate">${t.courseName} • ${t.kind || 'واجب'}</p></div>
+              <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:${t.submitted ? 'var(--success-soft)' : 'var(--primary-soft)'}; color:${t.submitted ? 'var(--success)' : 'var(--primary)'};">${t.status}</span>
             </div>
-            ${t.desc ? `<p class="text-[11px] text-muted line-clamp-2 leading-relaxed">${t.desc}</p>` : ''}
+            <div class="flex items-center justify-between text-[10px] text-muted">
+              <span>${t.gradeText || 'غير مقيّم'}</span>
+              ${t.url ? `<button type="button" onclick="event.stopPropagation();openExternalLink('${t.url}')" class="font-extrabold" style="color:var(--primary);">فتح ↗</button>` : ''}
+            </div>
           </div>`).join('')
-        : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات مطلوبة حالياً 🎉</div>`;
+        : '<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات أو كويزات حالياً.</div>';
 
-      const abs = getJSON(STORE.ABSENCE, {});
-      $('dash-schedule-list').innerHTML = courses.map(c => `<div onclick="switchTab('courses');openCourse('${c.id}')" class="cursor-pointer flex items-center justify-between text-xs p-2 rounded-xl surface-2"><div class="min-w-0"><p class="font-bold truncate">${c.name}</p><p class="text-[10px] text-muted">${(c.files||[]).length} عنصر • ${(c.tasks||[]).length} واجب مطلوب</p></div><span class="shrink-0 font-bold px-2 py-0.5 rounded-lg" style="background:var(--primary-soft); color:var(--primary);">غياب: ${abs[c.id]||0}</span></div>`).join('');
       renderExams();
     }
 
     function renderCourses() {
-      const courses = getJSON(STORE.COURSES, []), abs = getJSON(STORE.ABSENCE, {});
-      $('courses-badge').textContent = `${courses.length} مادة`;
+      const q = ($('course-search')?.value || '').trim().toLowerCase();
+      const favs = new Set(getJSON(STORE.FAV_COURSES, []));
+      let courses = getJSON(STORE.COURSES, []);
+      if (q) courses = courses.filter(c => (c.name + c.code + (c.files||[]).map(f=>f.name).join(' ')).toLowerCase().includes(q));
+      courses.sort((a,b) => Number(favs.has(b.id)) - Number(favs.has(a.id)));
+      $('courses-badge').textContent = `${courses.length} مساق`;
       $('courses-grid').innerHTML = courses.map(c => `
-        <div class="card p-4 space-y-2.5">
-          <div onclick="openCourse('${c.id}')" class="cursor-pointer flex items-start justify-between gap-2">
-            <div class="min-w-0"><span class="text-[10px] font-bold" style="color:var(--primary);">${c.code}</span><h3 class="text-base font-extrabold truncate">${c.name}</h3><p class="text-xs text-muted">${(c.files||[]).length} عنصر • ${(c.tasks||[]).length} واجب مطلوب</p></div>
-            <span class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold surface-2">${c.grade || '--'}</span>
-          </div>
-          <div class="flex items-center justify-between pt-2 border-t text-xs" style="border-color:var(--border);">
-            <span class="text-muted">الغياب:</span>
-            <div class="flex items-center gap-2"><button onclick="changeAbsence('${c.id}',-1)" class="w-7 h-7 rounded-lg surface-2 font-bold">-</button><b>${abs[c.id]||0}</b><button onclick="changeAbsence('${c.id}',1)" class="w-7 h-7 rounded-lg surface-2 font-bold">+</button></div>
+        <div class="card p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div onclick="openCourse('${c.id}')" class="cursor-pointer min-w-0 flex-1">
+              <span class="text-[10px] font-extrabold" style="color:var(--primary);">${c.code}</span>
+              <h3 class="text-base font-black truncate">${c.name}</h3>
+              <p class="text-xs text-muted">${(c.files||[]).length} عنصر • ${(c.tasks||[]).length} واجب/كويز</p>
+            </div>
+            <button type="button" onclick="toggleFavCourse('${c.id}')" class="px-2.5 py-1 rounded-xl text-xs font-bold surface-2">${favs.has(c.id) ? '★' : '☆'}</button>
           </div>
         </div>`).join('');
     }
-    window.changeAbsence = (id, d) => { const a = getJSON(STORE.ABSENCE, {}); a[id] = Math.max(0, (a[id]||0)+d); setJSON(STORE.ABSENCE, a); renderCourses(); renderDashboard(); };
+    window.toggleFavCourse = id => {
+      const set = new Set(getJSON(STORE.FAV_COURSES, []));
+      set.has(id) ? set.delete(id) : set.add(id);
+      setJSON(STORE.FAV_COURSES, [...set]);
+      renderCourses();
+    };
+    $('course-search').oninput = renderCourses;
+
+    function applySortToFiles(files, mode) {
+      const arr = [...(files || [])];
+      if (mode === 'newest') return arr.sort((a,b) => (b.ts || 0) - (a.ts || 0));
+      if (mode === 'oldest') return arr.sort((a,b) => (a.ts || 0) - (b.ts || 0));
+      return arr;
+    }
 
     window.openCourse = cid => {
       activeCourseId = cid;
       const c = getJSON(STORE.COURSES, []).find(x => x.id === cid); if (!c) return;
       $('courses-list-wrap').classList.add('hidden'); $('course-detail-wrap').classList.remove('hidden');
       $('cd-code').textContent = c.code; $('cd-name').textContent = c.name; $('cd-grade').textContent = c.grade || '--';
-      $('csub-files').innerHTML = (c.files && c.files.length)
-        ? c.files.map(f => {
-            if (f.type === 'announcement') {
-              return `<div class="card p-3.5 space-y-1.5" style="border-right: 3px solid var(--primary);"><div class="flex items-center justify-between gap-2"><p class="text-xs font-extrabold">${f.name}</p>${f.date ? `<span class="text-[10px] text-muted shrink-0">${f.date}</span>` : ''}</div><p class="text-[11px] leading-relaxed">${f.text}</p>${f.section ? `<span class="inline-block text-[10px] text-muted">${f.section}</span>` : ''}</div>`;
-            }
-            if (f.type === 'link') {
-              return `<div class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xs font-bold truncate">${f.label} ${f.name}</p><p class="text-[10px] text-muted mt-0.5">${f.section ? f.section + ' • ' : ''}${f.sizeMB}</p></div><a href="${f.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:#059669;">فتح ↗</a></div>`;
-            }
-            const previewUrl = f.isPdf ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}` : f.url;
-            return `<div class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xs font-bold truncate">${f.name}</p><p class="text-[10px] text-muted mt-0.5">${f.section ? f.section + ' • ' : ''}${f.sizeMB} MB</p></div><div class="shrink-0 flex items-center gap-1.5">${f.isPdf ? `<a href="${previewUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold surface-2">معاينة 👁</a>` : ''}<a href="${f.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a></div></div>`;
-          }).join('')
-        : `<div class="card p-4 text-center text-xs text-muted">لا توجد ملفات أو إعلانات في هذه المادة.</div>`;
+      const sortMap = getJSON(STORE.SORT_MODE, {});
+      const mode = sortMap[cid] || 'moodle';
+      document.querySelectorAll('.sort-btn').forEach(b => {
+        b.style.background = b.dataset.sort === mode ? 'var(--primary)' : 'transparent';
+        b.style.color = b.dataset.sort === mode ? '#fff' : 'var(--text-muted)';
+        b.onclick = () => { const m = getJSON(STORE.SORT_MODE, {}); m[cid] = b.dataset.sort; setJSON(STORE.SORT_MODE, m); openCourse(cid); };
+      });
 
-      $('csub-tasks').innerHTML = (c.tasks && c.tasks.length)
-        ? c.tasks.map(t => `<div class="card p-3.5 space-y-2.5"><div class="flex justify-between gap-2"><p class="text-xs font-bold">${t.title}</p><span class="shrink-0 text-[10px] font-bold" style="color:var(--primary);">${t.status}</span></div>${t.desc ? `<p class="text-[11px] text-muted leading-relaxed">${t.desc}</p>` : ''}${(t.files || []).map(f => { const isPdf = /\.pdf$/i.test(f.name); const pUrl = isPdf ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}` : f.url; return `<div class="flex items-center gap-2 pt-1"><span class="text-[11px] truncate flex-1">${f.name}</span>${isPdf ? `<a href="${pUrl}" target="_blank" class="px-2 py-1 rounded-lg text-[10px] font-bold surface-2">معاينة 👁</a>` : ''}<a href="${f.url}" target="_blank" class="px-2 py-1 rounded-lg text-[10px] font-bold text-white" style="background:var(--primary);">تحميل ⬇</a></div>`; }).join('')}<div class="pt-2 border-t space-y-2" style="border-color:var(--border);"><input id="file-in-${t.id}" type="file" accept=".pdf,.doc,.docx,image/*" class="block w-full text-[11px] text-muted file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-600 file:text-white"><p id="sub-status-${t.id}" class="hidden text-[11px] font-bold leading-relaxed"></p><div class="grid grid-cols-2 gap-2"><button id="btn-sub-${t.id}" onclick="submitHomeworkFromApp('${t.id}','${c.id}','file-in-${t.id}')" class="py-2 rounded-xl text-center text-xs font-bold text-white" style="background:#059669;">📤 تسليم من التطبيق</button><a href="${t.url}" target="_blank" class="py-2 rounded-xl text-center text-xs font-bold surface-2">فتح في مودل ↗</a></div></div></div>`).join('')
-        : `<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات مطلوبة في هذه المادة حالياً 🎉</div>`;
+      const files = applySortToFiles(c.files, mode);
+      $('csub-files').innerHTML = files.length ? files.map(f => {
+        if (f.type === 'announcement') return `<div class="card p-3.5 space-y-1" style="border-right:3px solid var(--primary);"><p class="text-xs font-extrabold">${f.name}</p><p class="text-[11px] text-muted">${f.text || ''}</p></div>`;
+        const btnLabel = f.type === 'link' ? 'فتح تلقائي ↗' : 'فتح ↗';
+        return `<div class="card p-3.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xs font-bold truncate">${f.name}</p><p class="text-[10px] text-muted">${f.section || ''}</p></div><button type="button" onclick="openExternalLink('${f.url}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-white" style="background:${f.type==='link'?'var(--success)':'var(--primary)'};">${btnLabel}</button></div>`;
+      }).join('') : '<div class="card p-4 text-center text-xs text-muted">لا توجد عناصر.</div>';
+
+      $('csub-tasks').innerHTML = (c.tasks || []).length ? c.tasks.map(t => `
+        <div class="card p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div><p class="text-xs font-extrabold">${t.title}</p><p class="text-[10px] text-muted">${t.kind || 'واجب'} • ${t.gradeText || 'غير مقيّم'}</p></div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:${t.submitted?'var(--success-soft)':'var(--primary-soft)'}; color:${t.submitted?'var(--success)':'var(--primary)'};">${t.status}</span>
+          </div>
+          ${t.desc ? `<p class="text-[11px] text-muted">${t.desc}</p>` : ''}
+          <button type="button" onclick="openExternalLink('${t.url}')" class="w-full py-2 rounded-xl surface-2 text-xs font-extrabold" style="color:var(--primary);">فتح في مودل ↗</button>
+        </div>`).join('') : '<div class="card p-4 text-center text-xs text-muted">لا توجد واجبات أو كويزات.</div>';
 
       $('cd-note-area').value = getJSON(STORE.NOTES, {})[cid] || '';
+      renderCards(cid);
       switchCourseSub('files');
     };
+
     $('btn-back-courses').onclick = () => { $('course-detail-wrap').classList.add('hidden'); $('courses-list-wrap').classList.remove('hidden'); };
     function switchCourseSub(sub) {
-      ['files','tasks','notes'].forEach(s => $('csub-'+s).classList.toggle('hidden', s !== sub));
+      ['files','tasks','notes','cards'].forEach(s => $('csub-'+s).classList.toggle('hidden', s !== sub));
       document.querySelectorAll('.csub-btn').forEach(b => { b.style.background = b.dataset.csub === sub ? 'var(--surface)' : 'transparent'; b.style.color = b.dataset.csub === sub ? 'var(--text)' : 'var(--text-muted)'; });
     }
     document.querySelectorAll('.csub-btn').forEach(b => b.onclick = () => switchCourseSub(b.dataset.csub));
     $('cd-note-area').oninput = e => { const n = getJSON(STORE.NOTES, {}); n[activeCourseId] = e.target.value; setJSON(STORE.NOTES, n); };
 
+    $('btn-gen-cards').onclick = () => {
+      const txt = ($('cd-note-area').value || '').trim();
+      if (!txt) { toast('اكتب ملاحظات أولاً'); return; }
+      const lines = txt.split(/\n+/).map(x => x.trim()).filter(Boolean).slice(0, 8);
+      const cards = getJSON(STORE.CARDS, {});
+      cards[activeCourseId] = lines.map((line, i) => ({ q: `نقطة مراجعة #${i+1}`, a: line }));
+      setJSON(STORE.CARDS, cards);
+      renderCards(activeCourseId);
+      switchCourseSub('cards');
+      toast('تم توليد البطاقات ✓');
+    };
+    function renderCards(cid) {
+      const list = (getJSON(STORE.CARDS, {})[cid]) || [];
+      $('csub-cards').innerHTML = list.length ? list.map(item => `
+        <details class="card p-3.5"><summary class="text-xs font-extrabold cursor-pointer">${item.q}</summary><p class="text-xs text-muted mt-2">${item.a}</p></details>`).join('') : '<div class="card p-4 text-center text-xs text-muted">اضغط «توليد بطاقات مراجعة» من تبويب ملاحظاتي.</div>';
+    }
+
+    // الامتحانات
+    function populateExamCourses() {
+      const courses = getJSON(STORE.COURSES, []);
+      const opts = courses.length ? courses.map(c => `<option value="${c.code} - ${c.name}">${c.code} - ${c.name}</option>`).join('') : '<option value="مساق عام">مساق عام</option>';
+      $('exam-course-in').innerHTML = opts;
+      $('pomo-course').innerHTML = opts;
+    }
+
     function renderExams() {
       const ex = getJSON(STORE.EXAMS, []).sort((a,b) => new Date(a.date) - new Date(b.date));
-      const fmt = ms => { const d = ms - Date.now(); if (d <= 0) return 'انتهى'; const dy = Math.floor(d/86400000), h = Math.floor((d%86400000)/3600000); return dy > 0 ? `${dy}ي ${h}س` : `${h}س`; };
-      $('dash-exams-grid').innerHTML = ex.length ? ex.slice(0,4).map(e => `<div class="card p-3"><p class="text-xs font-bold truncate">${e.title}</p><p class="text-sm font-extrabold mt-1" style="color:var(--primary);">${fmt(new Date(e.date).getTime())}</p></div>`).join('') : `<div class="card p-3 col-span-2 text-center text-xs text-muted">لا توجد أحداث قادمة.</div>`;
-      $('exams-manage-list').innerHTML = ex.map(e => `<div class="card p-3 flex justify-between"><div><p class="text-xs font-bold">${e.title}</p><p class="text-[11px]" style="color:var(--primary);">${fmt(new Date(e.date).getTime())}</p></div></div>`).join('');
-    }
-    $('exam-add-btn').onclick = () => { const t = $('exam-title-in').value.trim(), d = $('exam-date-in').value; if (!t || !d) return; const ex = getJSON(STORE.EXAMS, []); ex.push({ id: 'ex'+Date.now(), title: t, date: new Date(d).toISOString() }); setJSON(STORE.EXAMS, ex); renderExams(); toast('تم الحفظ'); };
+      $('dash-exams-grid').innerHTML = ex.length ? ex.slice(0, 4).map(e => `
+        <div class="card p-3 space-y-1">
+          <p class="text-xs font-extrabold truncate">${e.course || ''} • ${e.type || 'امتحان'}</p>
+          <p class="text-sm font-black" style="color:var(--primary);">${fmtCountdown(new Date(e.date).getTime())}</p>
+          <p class="text-[10px] text-muted truncate">${e.mode || ''} ${e.room ? '• ' + e.room : ''}</p>
+        </div>`).join('') : '<div class="card p-3 col-span-2 text-center text-xs text-muted">لا توجد امتحانات مجدولة.</div>';
 
-    function switchTool(tool) { ['compress','gpa','exams','study'].forEach(t => $('tool-'+t).classList.toggle('hidden', t !== tool)); }
-    document.querySelectorAll('.tool-pill').forEach(b => b.onclick = () => switchTool(b.dataset.tool));
-    $('comp-file-input').onchange = e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => {
-        const c = document.createElement('canvas'); c.width = Math.min(img.width, 1280); c.height = Math.round(img.height * (c.width / img.width));
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        const url = c.toDataURL('image/jpeg', Number($('comp-quality').value)/100);
-        $('comp-before').textContent = (f.size/1024).toFixed(0)+'KB'; $('comp-after').textContent = Math.round((url.length-22)*3/4/1024)+'KB';
-        $('comp-preview').src = url; $('comp-download').href = url; $('comp-download').download = 'hw.jpg'; $('comp-result-box').classList.remove('hidden');
-      }; img.src = ev.target.result; }; r.readAsDataURL(f);
-    };
-    $('gpa-add-btn').onclick = () => { const d = getJSON(STORE.GPA, { rows: [] }); d.rows.push({ name: 'مادة', hours: 3, grade: 85 }); setJSON(STORE.GPA, d); renderGPA(); };
-    function renderGPA() {
-      const g = getJSON(STORE.GPA, { rows: [] });
-      $('gpa-rows').innerHTML = g.rows.map((r,i) => `<div class="grid grid-cols-3 gap-1"><input value="${r.name}" class="input-base p-1 text-xs"><input type="number" value="${r.hours}" class="input-base p-1 text-xs"><input type="number" value="${r.grade}" class="input-base p-1 text-xs"></div>`).join('');
+      $('exams-manage-list').innerHTML = ex.map(e => `
+        <div class="card p-3.5 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-black">${e.course || ''} — ${e.type || ''}</p>
+              <p class="text-[11px] text-muted">${new Date(e.date).toLocaleString('ar-EG')} • ${e.mode || ''} ${e.room ? '• قاعة: ' + e.room : ''}</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="editExam('${e.id}')" class="px-2 py-1 rounded-lg surface-2 text-[10px] font-bold">تعديل</button>
+              <button type="button" onclick="deleteExam('${e.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold text-white" style="background:var(--danger);">حذف</button>
+            </div>
+          </div>
+          ${e.notes ? `<p class="text-[11px] text-muted">الداخل: ${e.notes}</p>` : ''}
+        </div>`).join('');
     }
+
+    $('exam-add-btn').onclick = () => {
+      const course = $('exam-course-in').value, type = $('exam-type-in').value, mode = $('exam-mode-in').value;
+      const date = $('exam-date-in').value, room = $('exam-room-in').value.trim(), notes = $('exam-notes-in').value.trim();
+      const remindHours = Number($('exam-remind-in').value) || 24;
+      if (!date) { toast('اختر تاريخ الامتحان'); return; }
+      const ex = getJSON(STORE.EXAMS, []);
+      const editId = $('exam-id-in').value;
+      const item = { id: editId || ('ex' + Date.now()), course, type, mode, date: new Date(date).toISOString(), room, notes, remindHours };
+      const next = editId ? ex.map(x => x.id === editId ? item : x) : [...ex, item];
+      setJSON(STORE.EXAMS, next);
+      const remindAt = new Date(new Date(date).getTime() - remindHours * 3600000);
+      pushPhoneNotification(`تذكير امتحان ${type}`, `${course} (${mode})`, Number(item.id.replace(/\D/g,'')) || null, remindAt);
+      $('exam-id-in').value = ''; $('exam-cancel-btn').classList.add('hidden');
+      renderExams(); renderDashboard(); toast('تم حفظ الامتحان وجدولة التنبيه ✓');
+    };
+    window.editExam = id => {
+      const e = getJSON(STORE.EXAMS, []).find(x => x.id === id); if (!e) return;
+      $('exam-id-in').value = e.id; $('exam-course-in').value = e.course || ''; $('exam-type-in').value = e.type || 'ميد (Midterm)';
+      $('exam-mode-in').value = e.mode || 'وجاهي'; $('exam-room-in').value = e.room || ''; $('exam-notes-in').value = e.notes || '';
+      $('exam-remind-in').value = String(e.remindHours || 24);
+      const dt = new Date(e.date); dt.setMinutes(dt.getMinutes() - dt.getTimezoneOffset());
+      $('exam-date-in').value = dt.toISOString().slice(0, 16);
+      $('exam-cancel-btn').classList.remove('hidden');
+    };
+    window.deleteExam = id => { setJSON(STORE.EXAMS, getJSON(STORE.EXAMS, []).filter(x => x.id !== id)); renderExams(); renderDashboard(); };
+    $('exam-cancel-btn').onclick = () => { $('exam-id-in').value = ''; $('exam-cancel-btn').classList.add('hidden'); };
+
+    // ضغط الصور والملفات + دمج PDF
+    function switchTool(tool) {
+      ['compress','exams','study'].forEach(t => $('tool-'+t).classList.toggle('hidden', t !== tool));
+      document.querySelectorAll('.tool-pill').forEach(b => {
+        b.style.background = b.dataset.tool === tool ? 'var(--primary)' : 'var(--surface-2)';
+        b.style.color = b.dataset.tool === tool ? '#fff' : 'var(--text)';
+      });
+    }
+    document.querySelectorAll('.tool-pill').forEach(b => b.onclick = () => switchTool(b.dataset.tool));
+    $('comp-quality').oninput = () => $('comp-quality-val').textContent = $('comp-quality').value + '%';
+
+    let compressedImages = [];
+    $('comp-file-input').onchange = async e => {
+      const files = [...(e.target.files || [])]; if (!files.length) return;
+      compressedImages = [];
+      let totalBefore = 0, totalAfter = 0;
+      $('comp-preview-list').innerHTML = '';
+      const q = Number($('comp-quality').value) / 100;
+
+      for (const f of files) {
+        totalBefore += f.size;
+        if (f.type.startsWith('image/')) {
+          const dataUrl = await new Promise(res => {
+            const r = new FileReader(); r.onload = ev => {
+              const img = new Image(); img.onload = () => {
+                const c = document.createElement('canvas');
+                const scale = Math.min(1, 1400 / Math.max(img.width, img.height));
+                c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                res(c.toDataURL('image/jpeg', q));
+              }; img.src = ev.target.result;
+            }; r.readAsDataURL(f);
+          });
+          const approxBytes = Math.round((dataUrl.length - 23) * 0.75);
+          totalAfter += approxBytes;
+          compressedImages.push({ name: f.name.replace(/\.[^.]+$/, '.jpg'), dataUrl });
+          $('comp-preview-list').innerHTML += `<img src="${dataUrl}" class="w-full h-28 object-cover rounded-xl surface-2">`;
+        } else {
+          const blob = new Blob([await f.arrayBuffer()], { type: f.type || 'application/octet-stream' });
+          totalAfter += blob.size;
+          compressedImages.push({ name: f.name, blob });
+          $('comp-preview-list').innerHTML += `<div class="p-3 rounded-xl surface-2 text-[11px] font-bold truncate">${f.name}</div>`;
+        }
+      }
+      $('comp-before').textContent = (totalBefore / 1024).toFixed(0) + ' KB';
+      $('comp-after').textContent = (totalAfter / 1024).toFixed(0) + ' KB';
+      if (compressedImages[0]?.dataUrl) {
+        $('comp-download').href = compressedImages[0].dataUrl;
+        $('comp-download').download = compressedImages[0].name;
+      } else if (compressedImages[0]?.blob) {
+        $('comp-download').href = URL.createObjectURL(compressedImages[0].blob);
+        $('comp-download').download = compressedImages[0].name;
+      }
+      $('comp-result-box').classList.remove('hidden');
+    };
+
+    $('comp-pdf-btn').onclick = () => {
+      const imgs = compressedImages.filter(x => x.dataUrl);
+      if (!imgs.length) { toast('اختر صوراً أولاً'); return; }
+      const w = window.open('', '_blank');
+      w.document.write(`<html><body style="margin:0;background:#111">${imgs.map(i => `<img src="${i.dataUrl}" style="width:100%;page-break-after:always;display:block">`).join('')}<script>window.onload=()=>{window.print();}</script></body></html>`);
+    };
+
+    // مؤقت التركيز
     $('pomo-toggle').onclick = () => {
       if (pomoRunning) { clearInterval(pomoTimer); pomoRunning = false; $('pomo-toggle').textContent = 'استكمال'; return; }
       pomoRunning = true; $('pomo-toggle').textContent = 'إيقاف';
-      pomoTimer = setInterval(() => { if (pomoSeconds > 0) { pomoSeconds--; $('pomo-display').textContent = `${String(Math.floor(pomoSeconds/60)).padStart(2,'0')}:${String(pomoSeconds%60).padStart(2,'0')}`; } }, 1000);
+      pomoTimer = setInterval(() => {
+        if (pomoSeconds > 0) {
+          pomoSeconds--;
+          $('pomo-display').textContent = `${String(Math.floor(pomoSeconds/60)).padStart(2,'0')}:${String(pomoSeconds%60).padStart(2,'0')}`;
+          if (pomoSeconds % 60 === 0) {
+            const key = new Date().toISOString().slice(0, 10);
+            const st = getJSON(STORE.STUDY_MIN, {});
+            st[key] = (st[key] || 0) + 1;
+            setJSON(STORE.STUDY_MIN, st);
+            $('pomo-logged').textContent = `دقائق الدراسة المسجلة اليوم: ${st[key]} دقيقة`;
+          }
+        }
+      }, 1000);
+    };
+
+    $('btn-share-summary').onclick = async () => {
+      const courses = getJSON(STORE.COURSES, []);
+      const pending = [];
+      courses.forEach(c => (c.tasks||[]).filter(t=>!t.submitted).forEach(t => pending.push(`- ${c.code}: ${t.title} (${t.status})`));
+      const text = `ملخص دراستي:\n${pending.length ? pending.join('\n') : 'لا توجد واجبات معلقة.'}`;
+      try { await navigator.clipboard.writeText(text); toast('تم نسخ ملخص اليوم ✓'); } catch { toast('تعذر النسخ'); }
     };
 
     window.scrollToNearestTask = () => $('urgent-tasks-section').scrollIntoView({ behavior: 'smooth' });
-    window.openQuickNoteAction = () => { const c = getJSON(STORE.COURSES, []); if (c.length) { switchTab('courses'); openCourse(c[0].id); switchCourseSub('notes'); } };
     $('btn-sync').onclick = () => fetchRealMoodleData(false);
-    $('btn-text-only-sync').onclick = () => fetchRealMoodleData(false);
-    $('btn-logout-wipe').onclick = () => { localStorage.clear(); location.reload(); };
+    $('btn-refresh-inbox').onclick = () => {
+      const s = getJSON(STORE.SESSION, null);
+      if (s?.token && s?.url) fetchInboxData(`${s.url}/webservice/rest/server.php?wstoken=${encodeURIComponent(s.token)}&moodlewsrestformat=json`);
+    };
+    $('btn-logout-wipe').onclick = () => {
+      const keepKey = localStorage.getItem(STORE.GEMINI_KEY);
+      const savedLogin = localStorage.getItem(STORE.SAVED_LOGIN);
+      localStorage.clear();
+      if (keepKey) localStorage.setItem(STORE.GEMINI_KEY, keepKey);
+      if (savedLogin) localStorage.setItem(STORE.SAVED_LOGIN, savedLogin);
+      location.reload();
+    };
+
+    // فقاعة Gemini
+    function initGeminiBubble() {
+      const bubble = $('gemini-bubble'), panel = $('gemini-chat-panel');
+      const keyInput = $('gemini-key-input'), msgsEl = $('gemini-chat-messages');
+      const form = $('gemini-chat-form'), textInput = $('gemini-text');
+
+      bubble.style.display = 'flex';
+      keyInput.value = localStorage.getItem(STORE.GEMINI_KEY) || '';
+
+      const pos = getJSON(STORE.BUBBLE_POS, null);
+      if (pos && typeof pos.left === 'number') {
+        bubble.style.left = Math.max(8, Math.min(window.innerWidth - 68, pos.left)) + 'px';
+        bubble.style.top = Math.max(8, Math.min(window.innerHeight - 68, pos.top)) + 'px';
+        bubble.style.right = 'auto'; bubble.style.bottom = 'auto';
+      }
+
+      let dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      bubble.addEventListener('pointerdown', e => { dragging = true; moved = false; const r = bubble.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; bubble.setPointerCapture(e.pointerId); });
+      bubble.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.hypot(dx, dy) > 7) moved = true;
+        bubble.style.left = Math.max(8, Math.min(window.innerWidth - 68, ox + dx)) + 'px';
+        bubble.style.top = Math.max(8, Math.min(window.innerHeight - 68, oy + dy)) + 'px';
+        bubble.style.right = 'auto'; bubble.style.bottom = 'auto';
+      });
+      bubble.addEventListener('pointerup', () => {
+        if (!dragging) return; dragging = false;
+        const r = bubble.getBoundingClientRect();
+        setJSON(STORE.BUBBLE_POS, { left: r.left, top: r.top });
+        if (!moved) panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+      });
+
+      $('gemini-close').onclick = () => panel.style.display = 'none';
+      $('gemini-save-key').onclick = () => {
+        const k = keyInput.value.trim();
+        if (k) localStorage.setItem(STORE.GEMINI_KEY, k); else localStorage.removeItem(STORE.GEMINI_KEY);
+        toast('تم حفظ مفتاح Gemini دائماً ✓');
+      };
+      $('gemini-save-plan').onclick = () => {
+        if (!lastAiReply) { toast('لا يوجد رد لحفظه'); return; }
+        const cid = getJSON(STORE.COURSES, [])[0]?.id || 'general';
+        const notes = getJSON(STORE.NOTES, {});
+        notes[cid] = (notes[cid] ? notes[cid] + '\n\n' : '') + '--- خطة Gemini ---\n' + lastAiReply;
+        setJSON(STORE.NOTES, notes);
+        toast('تم حفظ الخطة في الملاحظات ✓');
+      };
+
+      const appendMsg = (text, role) => { const d = document.createElement('div'); d.className = 'g-msg ' + (role === 'user' ? 'g-user' : 'g-ai'); d.textContent = text; msgsEl.appendChild(d); msgsEl.scrollTop = msgsEl.scrollHeight; return d; };
+      getJSON(STORE.CHAT_HIST, []).forEach(m => appendMsg(m.text, m.role));
+
+      $('gemini-clear').onclick = () => { localStorage.removeItem(STORE.CHAT_HIST); msgsEl.innerHTML = '<div class="g-msg g-ai">تم مسح المحادثة.</div>'; };
+      document.querySelectorAll('.g-chip').forEach(ch => ch.onclick = () => { textInput.value = ch.dataset.q; form.requestSubmit(); });
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const apiKey = (localStorage.getItem(STORE.GEMINI_KEY) || keyInput.value || '').trim();
+        const prompt = textInput.value.trim();
+        if (!prompt) return;
+        if (!apiKey) { appendMsg('أدخل مفتاح Gemini مرة واحدة واضغط حفظ.', 'ai'); return; }
+        localStorage.setItem(STORE.GEMINI_KEY, apiKey);
+
+        textInput.value = '';
+        appendMsg(prompt, 'user');
+        const loading = appendMsg('جاري التفكير...', 'ai');
+
+        const ctx = {
+          now: new Date().toISOString(),
+          courses: getJSON(STORE.COURSES, []).map(c => ({ code: c.code, name: c.name, tasks: (c.tasks||[]).slice(0,6), scheduled: c.scheduled||[] })),
+          exams: getJSON(STORE.EXAMS, [])
+        };
+        const hist = getJSON(STORE.CHAT_HIST, []);
+        const contents = hist.slice(-6).map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
+        contents.push({ role: 'user', parts: [{ text: `بيانات مودل:\n${JSON.stringify(ctx)}\n\nسؤال:\n${prompt}` }] });
+
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ system_instruction: { parts: [{ text: 'أنت مساعد دراسي ذكي داخل تطبيق دراستي. أجب بالعربية بوضوح واختصار.' }] }, contents })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data?.error?.message || 'فشل الطلب');
+          const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || 'لا يوجد رد.';
+          lastAiReply = reply;
+          loading.textContent = reply;
+          hist.push({ role: 'user', text: prompt }, { role: 'ai', text: reply });
+          setJSON(STORE.CHAT_HIST, hist.slice(-16));
+        } catch (err) {
+          loading.textContent = 'خطأ Gemini: ' + err.message;
+        }
+      });
+    }
 
     function enterApp() {
       $('login-screen').classList.add('hidden'); $('app-shell').classList.remove('hidden');
-      updateNetUI(); initNotifSettingsUI(); ensureNotifPermission();
-      renderDashboard(); renderCourses(); renderGPA(); switchTab('dashboard');
+      updateNetUI(); ensureNotifPermission(); initGeminiBubble();
+      populateExamCourses(); renderDashboard(); renderCourses(); renderInbox();
+      const todayKey = new Date().toISOString().slice(0, 10);
+      $('pomo-logged').textContent = `دقائق الدراسة المسجلة اليوم: ${(getJSON(STORE.STUDY_MIN, {})[todayKey] || 0)} دقيقة`;
+      switchTab('dashboard');
       fetchRealMoodleData(true);
     }
-    window.addEventListener('DOMContentLoaded', () => { applyPrefs(); if (getJSON(STORE.SESSION, null)) enterApp(); });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyPrefs(); hydrateSavedLogin(); initGeminiBubble();
+      if (getJSON(STORE.SESSION, null)) enterApp();
+    });
   </script>
 </body>
 </html>
