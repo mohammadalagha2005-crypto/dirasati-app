@@ -1018,6 +1018,7 @@
       ['files','tasks','notes','cards'].forEach(s => $('csub-'+s).classList.toggle('hidden', s !== sub));
       document.querySelectorAll('.csub-btn').forEach(b => { b.style.background = b.dataset.csub === sub ? 'var(--surface)' : 'transparent'; b.style.color = b.dataset.csub === sub ? 'var(--text)' : 'var(--text-muted)'; });
     }
+    window.switchCourseSub = switchCourseSub;
     document.querySelectorAll('.csub-btn').forEach(b => b.onclick = () => switchCourseSub(b.dataset.csub));
     $('cd-note-area').oninput = e => { const n = getJSON(STORE.NOTES, {}); n[activeCourseId] = e.target.value; setJSON(STORE.NOTES, n); };
 
